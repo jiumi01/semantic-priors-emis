@@ -1,0 +1,13 @@
+{
+ "acc": {
+  "count": 0.928,
+  "level": 0.94,
+  "shape": 0.297,
+  "cell": 0.6579999999999996
+ },
+ "params": 271583,
+ "epochs": 40,
+ "seconds": 7608.6,
+ "sample": "one rectangular target located at the right middle, low contrast.",
+ "truth": "one rectangular target located at the right middle, low contrast."
+}

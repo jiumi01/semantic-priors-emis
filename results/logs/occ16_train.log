@@ -1,0 +1,21 @@
+occupancy training ids 4450 (held out 50)
+prepared bp in 1s
+occ params 139.2k
+  ep  0 train 0.1369 val 0.0428 3s
+  ep  1 train 0.0399 val 0.0381 3s
+  ep  2 train 0.0377 val 0.0383 4s
+  ep  3 train 0.0397 val 0.0372 4s
+  ep  4 train 0.0367 val 0.0354 5s
+  ep  5 train 0.0353 val 0.0342 5s
+  ep  6 train 0.0343 val 0.0331 6s
+  ep  7 train 0.0335 val 0.0330 6s
+  ep  8 train 0.0345 val 0.0329 6s
+  ep  9 train 0.0330 val 0.0323 7s
+  ep 10 train 0.0330 val 0.0326 7s
+  ep 11 train 0.0326 val 0.0317 8s
+occupancy on test: IoU 0.682 P 0.782 R 0.809 cell 0.992
+  po16 prob: test30 0.6843 test20 0.6862 test10 0.7103
+  po16 bin: test30 0.0795 test20 0.0871 test10 0.1487
+  po8 prob: test30 0.0668 test20 0.0742 test10 0.1320
+  po8 bin: test30 0.0714 test20 0.0779 test10 0.1319
+[occ16_0] done in 7.9s

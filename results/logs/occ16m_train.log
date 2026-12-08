@@ -1,0 +1,43 @@
+occupancy training ids 4450 (held out 50)
+prepared bp in 1s
+occ params 139.5k in_ch 3
+冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\code\train\train_occ.py:99: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:823.)
+  return float((1.0 - num / den).mean())
+  ep  0 train 0.4245 val 0.0491 3s
+  ep  1 train 0.2653 val 0.0380 3s
+  ep  2 train 0.2500 val 0.0442 4s
+  ep  3 train 0.2468 val 0.0357 4s
+  ep  4 train 0.2312 val 0.0345 5s
+  ep  5 train 0.5248 val 0.0457 5s
+  ep  6 train 0.2617 val 0.0388 6s
+  ep  7 train 0.2465 val 0.0379 6s
+  ep  8 train 0.2417 val 0.0379 7s
+  ep  9 train 0.2396 val 0.0364 7s
+  ep 10 train 0.2367 val 0.0359 8s
+  ep 11 train 0.2329 val 0.0356 8s
+  ep 12 train 0.2326 val 0.0351 9s
+  ep 13 train 0.2281 val 0.0343 9s
+  ep 14 train 0.2260 val 0.0346 10s
+  ep 15 train 0.2256 val 0.0348 10s
+  ep 16 train 0.2225 val 0.0355 11s
+  ep 17 train 0.2201 val 0.0335 11s
+  ep 18 train 0.2191 val 0.0334 12s
+  ep 19 train 0.2166 val 0.0327 12s
+  ep 20 train 0.2159 val 0.0323 13s
+  ep 21 train 0.2153 val 0.0324 13s
+  ep 22 train 0.2153 val 0.0324 14s
+  ep 23 train 0.2141 val 0.0321 14s
+  ep 24 train 0.2129 val 0.0322 15s
+  ep 25 train 0.2126 val 0.0323 15s
+  ep 26 train 0.2120 val 0.0319 16s
+  ep 27 train 0.2117 val 0.0318 16s
+  ep 28 train 0.2107 val 0.0315 17s
+  ep 29 train 0.2097 val 0.0316 17s
+occupancy on test: IoU 0.692 P 0.782 R 0.816 cell 0.993
+  thr sweep on val: 0.4:0.0808 0.5:0.0786 0.6:0.0796 0.7:0.0808 -> 0.5
+  po16 prob: test30 0.0697 test20 0.0770 test10 0.1356
+  po16 bin: test30 0.0796 test20 0.0874 test10 0.1489
+  po8 prob: test30 0.0668 test20 0.0743 test10 0.1329
+  po8 bin: test30 0.0668 test20 0.0743 test10 0.1329
+[occ16m_0] done in 17.3s

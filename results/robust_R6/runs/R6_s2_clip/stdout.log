@@ -1,0 +1,19 @@
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.6025 valNMSE 0.4008 best@250 7s
+  step   500 loss 0.2659 valNMSE 0.2896 best@500 14s
+  step   750 loss 0.1639 valNMSE 0.1602 best@750 21s
+  step  1000 loss 0.1231 valNMSE 0.1173 best@1000 28s
+  step  1250 loss 0.1112 valNMSE 0.1032 best@1250 35s
+  step  1500 loss 0.0938 valNMSE 0.0964 best@1500 42s
+  step  1750 loss 0.0830 valNMSE 0.1003 best@1500 48s
+  step  2000 loss 0.0702 valNMSE 0.0787 best@2000 55s
+  step  2250 loss 0.0614 valNMSE 0.0842 best@2000 62s
+  step  2500 loss 0.0574 valNMSE 0.0753 best@2500 69s
+  step  2750 loss 0.0501 valNMSE 0.0704 best@2750 76s
+  step  3000 loss 0.0429 valNMSE 0.0672 best@3000 83s
+  step  3250 loss 0.0382 valNMSE 0.0641 best@3250 90s
+  step  3500 loss 0.0349 valNMSE 0.0643 best@3250 96s
+  step  3750 loss 0.0351 valNMSE 0.0637 best@3750 103s
+  step  4000 loss 0.0345 valNMSE 0.0635 best@4000 110s
+[R6_clip_B_4500_2] steps 4000 best@4000 | test30 NMSE 0.0618 SSIM 0.9780 | test20 0.0688 | test10 0.1195 | 110.1s | 2.56M

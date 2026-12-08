@@ -1,0 +1,69 @@
+scenes 1000  count-aligned 898  shape already correct among aligned 101
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 196/196 [00:00<00:00, 20075.30it/s]
+[transformers] CLIPTextModel LOAD REPORT from: openai/clip-vit-base-patch32
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+visual_projection.weight                                       | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.pre_layrnorm.bias                                 | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+vision_model.pre_layrnorm.weight                               | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+vision_model.embeddings.class_embedding                        | UNEXPECTED |  | 
+text_projection.weight                                         | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+encoded est (1000, 512)
+encoded estfix (1000, 512)
+encoded estcell (1000, 512)
+encoded estsc (1000, 512)
+encoded gtshp (1000, 512)
+encoded gt (1000, 512)
+cosine(rebuilt gt, published clip32 test) 0.9948
+cosine(rebuilt est, published est) 1.0000
+gt published embedding   0.0660
+est      0.0666  vs gt +1.01%
+estfix   0.0664  vs gt +0.65%
+estcell  0.0669  vs gt +1.41%
+estsc    0.0667  vs gt +1.06%
+gtshp    0.0661  vs gt +0.19%
+
+count-aligned subset:
+  est      0.0666
+  estfix   0.0663
+  estcell  0.0669
+  estsc    0.0666
+  gtshp    0.0661
+  gt       0.0659
+
+est - gt on aligned +0.00065
+recovery estfix   R 0.414 CI [0.021,1.123]
+estfix - est   -0.00027 [-0.00055,+0.00002] p 0.0635
+recovery estcell  R -0.446 CI [-2.396,-0.134]
+estcell - est  +0.00029 [+0.00012,+0.00046] p 0.00102
+recovery estsc    R -0.050 CI [-1.778,0.352]
+estsc - est    +0.00003 [-0.00030,+0.00036] p 0.848
+gtshp - gt     +0.00014 [-0.00017,+0.00045] p 0.388
+est - gt       +0.00065 [+0.00009,+0.00120] p 0.022
+saved results/N8_shape_swap_deploy.json

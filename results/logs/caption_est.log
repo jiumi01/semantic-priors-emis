@@ -1,0 +1,83 @@
+bp prepared 2s
+caption net 271.6k
+  ep  0 train 12.968 val 1.459 10s
+  ep  1 train 12.759 val 1.331 12s
+  ep  2 train 12.694 val 1.286 14s
+  ep  3 train 12.628 val 1.121 16s
+  ep  4 train 12.645 val 1.161 18s
+  ep  5 train 12.389 val 0.985 21s
+  ep  6 train 12.217 val 1.170 23s
+  ep  7 train 11.941 val 0.887 25s
+  ep  8 train 11.551 val 0.872 28s
+  ep  9 train 11.284 val 0.874 30s
+  ep 10 train 10.979 val 0.732 32s
+  ep 11 train 10.776 val 0.703 34s
+  ep 12 train 10.595 val 0.713 36s
+  ep 13 train 10.415 val 0.666 38s
+  ep 14 train 10.272 val 0.675 40s
+  ep 15 train 10.195 val 0.638 42s
+  ep 16 train 10.137 val 0.502 44s
+  ep 17 train 10.012 val 0.504 46s
+  ep 18 train 9.934 val 0.733 48s
+  ep 19 train 9.915 val 0.469 50s
+  ep 20 train 9.792 val 0.551 52s
+  ep 21 train 9.723 val 0.680 54s
+  ep 22 train 9.660 val 0.473 56s
+  ep 23 train 9.554 val 0.470 58s
+  ep 24 train 9.458 val 0.429 60s
+  ep 25 train 9.371 val 0.447 62s
+  ep 26 train 9.308 val 0.444 64s
+  ep 27 train 9.278 val 0.466 66s
+  ep 28 train 9.271 val 0.432 68s
+  ep 29 train 9.076 val 0.414 70s
+  ep 30 train 9.090 val 0.417 73s
+  ep 31 train 9.044 val 0.415 75s
+  ep 32 train 9.006 val 0.581 77s
+  ep 33 train 8.877 val 0.417 78s
+  ep 34 train 8.854 val 0.412 80s
+  ep 35 train 8.826 val 0.422 82s
+  ep 36 train 8.766 val 0.433 84s
+  ep 37 train 8.658 val 0.395 86s
+  ep 38 train 8.630 val 0.431 88s
+  ep 39 train 8.675 val 0.449 90s
+estimated caption accuracy: count 0.896 level 0.939 shape 0.286 cell 0.634
+  sample: one rectangular target located at the right middle, low contrast.
+  truth : one rectangular target located at the right middle, low contrast.
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 196/196 [00:00<00:00, 11786.65it/s]
+[transformers] CLIPTextModel LOAD REPORT from: openai/clip-vit-base-patch32
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+text_projection.weight                                         | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.pre_layrnorm.bias                                 | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+visual_projection.weight                                       | UNEXPECTED |  | 
+vision_model.embeddings.class_embedding                        | UNEXPECTED |  | 
+vision_model.pre_layrnorm.weight                               | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+train_pool: saved (4450, 512)
+val: saved (500, 512)
+test: saved (1000, 512)

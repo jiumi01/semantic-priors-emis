@@ -1,0 +1,48 @@
+# R5 robustness reassessment, pre-registered configuration.
+# Every value below is copied from results/preX_A_4500_0_config.json and
+# code/train/train_run.py. Do not edit after the first run; changes go to an
+# appendix with a date and a reason.
+
+version: R5-v1.0
+protocol: results/PROTOCOL-R5-结论稳健性复核.md
+out_root: results/robust_R5
+
+train:
+  script: code/train/train_run.py
+  n: 4500              # pool size; 50 are then held out below
+  exclude_n: 50        # few-shot subset excluded from pretraining
+  exclude_seed: 0      # fixed, independent of --seed
+  steps: 4000
+  patience: 2000
+  eval_steps: 250
+  lr: 0.001
+  bs: 32
+  beta: 0.001
+  snr: 30.0
+  oracle: 0
+  emb_tag_default: clip32
+
+# Four conditions, one command each. The tag becomes part of the run name.
+conditions:
+  A:      {cond: A, emb_tag: clip32}
+  clip:   {cond: B, emb_tag: clip32}
+  struct: {cond: B, emb_tag: struct}
+  rand:   {cond: B, emb_tag: rand}
+
+gate0:
+  seeds: [0]
+  conditions: [A, clip]
+  expect: {A: 0.0662, clip: 0.0616}
+  tol: 1.0e-6
+
+main:
+  seeds: [0, 1, 2, 3, 4, 5]
+  conditions: [A, clip, struct, rand]
+
+stats:
+  bootstrap_b: 2000
+  bootstrap_seed_base: 9000
+  t975_df4: 2.776
+  alpha: 0.05
+  comparisons: [[clip, A], [struct, clip], [rand, A]]
+  min_relative_d1: 0.02   # 2% threshold for "CLIP adds a stable extra"

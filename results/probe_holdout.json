@@ -1,0 +1,28 @@
+{
+ "protocol": "train on 4450 pool, C on 500 val, score once on 1000 test",
+ "C_count": 10.0,
+ "C_contrast": 10.0,
+ "C_default": 10.0,
+ "count_acc": 1.0,
+ "contrast_acc": 1.0,
+ "shape_acc": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "shape_mean": 1.0,
+ "cell_acc": [
+  0.998,
+  1.0,
+  0.999,
+  1.0,
+  1.0,
+  1.0,
+  0.999,
+  1.0,
+  0.999
+ ],
+ "shuffled_count_acc": 0.339
+}

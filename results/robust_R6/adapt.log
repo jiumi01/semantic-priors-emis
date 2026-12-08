@@ -1,0 +1,24 @@
+[start] R6fc_A 0
+[done ] R6fc_A 0 0 |   PCA fitted on 4450 pretraining captions / [R6fc_A_A_50_0] steps 500 best@250 | test30 NMSE 0.0675 SSIM 0.9755 | test20 0.0746 | test10 0.1339 | 9.6s | 0.09M
+[start] R6fs_A 0
+[done ] R6fs_A 0 0 |   PCA fitted on 4450 pretraining captions / [R6fs_A_A_50_0] steps 500 best@250 | test30 NMSE 0.1011 SSIM 0.9663 | test20 0.1081 | test10 0.1677 | 14.2s | 2.56M
+[start] R6fc_A 1
+[done ] R6fc_A 1 0 |   PCA fitted on 4450 pretraining captions / [R6fc_A_A_50_1] steps 500 best@250 | test30 NMSE 0.0675 SSIM 0.9755 | test20 0.0745 | test10 0.1320 | 9.5s | 0.09M
+[start] R6fs_A 1
+[done ] R6fs_A 1 0 |   PCA fitted on 4450 pretraining captions / [R6fs_A_A_50_1] steps 500 best@250 | test30 NMSE 0.1008 SSIM 0.9668 | test20 0.1071 | test10 0.1634 | 14.2s | 2.56M
+[start] R6fc_A 2
+[done ] R6fc_A 2 0 |   PCA fitted on 4450 pretraining captions / [R6fc_A_A_50_2] steps 500 best@250 | test30 NMSE 0.0675 SSIM 0.9755 | test20 0.0747 | test10 0.1339 | 9.5s | 0.09M
+[start] R6fs_A 2
+[done ] R6fs_A 2 0 |   PCA fitted on 4450 pretraining captions / [R6fs_A_A_50_2] steps 500 best@250 | test30 NMSE 0.1008 SSIM 0.9663 | test20 0.1075 | test10 0.1668 | 14.1s | 2.56M
+[start] R6fc_B 0
+[done ] R6fc_B 0 0 |   PCA fitted on 4450 pretraining captions / [R6fc_B_B_50_0] steps 500 best@250 | test30 NMSE 0.0637 SSIM 0.9772 | test20 0.0690 | test10 0.1127 | 9.6s | 0.09M
+[start] R6fs_B 0
+[done ] R6fs_B 0 0 |   PCA fitted on 4450 pretraining captions / [R6fs_B_B_50_0] steps 500 best@250 | test30 NMSE 0.0879 SSIM 0.9710 | test20 0.0931 | test10 0.1360 | 14.3s | 2.56M
+[start] R6fc_B 1
+[done ] R6fc_B 1 0 |   PCA fitted on 4450 pretraining captions / [R6fc_B_B_50_1] steps 500 best@250 | test30 NMSE 0.0634 SSIM 0.9772 | test20 0.0685 | test10 0.1102 | 9.6s | 0.09M
+[start] R6fs_B 1
+[done ] R6fs_B 1 0 |   PCA fitted on 4450 pretraining captions / [R6fs_B_B_50_1] steps 500 best@250 | test30 NMSE 0.0875 SSIM 0.9717 | test20 0.0922 | test10 0.1330 | 14.3s | 2.56M
+[start] R6fc_B 2
+[done ] R6fc_B 2 0 |   PCA fitted on 4450 pretraining captions / [R6fc_B_B_50_2] steps 500 best@250 | test30 NMSE 0.0636 SSIM 0.9772 | test20 0.0691 | test10 0.1126 | 9.6s | 0.09M
+[start] R6fs_B 2
+[done ] R6fs_B 2 0 |   PCA fitted on 4450 pretraining captions / [R6fs_B_B_50_2] steps 500 best@250 | test30 NMSE 0.0879 SSIM 0.9714 | test20 0.0931 | test10 0.1358 | 14.3s | 2.56M

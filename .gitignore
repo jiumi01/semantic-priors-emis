@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/*.npz
+data/*.npy
+data/*.bak
+results/**/*.pt
+results/**/*.npz
+figs/*.png
+build/
+dist/
+.DS_Store
+Thumbs.db

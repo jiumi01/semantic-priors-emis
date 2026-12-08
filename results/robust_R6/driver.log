@@ -1,0 +1,49 @@
+[start] R6_s0_A  --cond A --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s0_A test30 0.0675 in 123.9s
+[start] R6_s0_clip  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s0_clip test30 0.0625 in 124.3s
+[start] R6_s0_struct  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s0_struct test30 0.0625 in 124.4s
+[start] R6_s0_rand  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s0_rand test30 0.0672 in 123.5s
+[start] R6_s1_A  --cond A --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s1_A test30 0.0673 in 123.6s
+[start] R6_s1_clip  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s1_clip test30 0.0650 in 123.5s
+[start] R6_s1_struct  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s1_struct test30 0.0620 in 124.2s
+[start] R6_s1_rand  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s1_rand test30 0.0677 in 123.5s
+[start] R6_s2_A  --cond A --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s2_A test30 0.0660 in 124.3s
+[start] R6_s2_clip  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s2_clip test30 0.0618 in 123.8s
+[start] R6_s2_struct  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s2_struct test30 0.0620 in 123.7s
+[start] R6_s2_rand  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s2_rand test30 0.0668 in 123.6s
+[start] R6_s3_A  --cond A --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s3_A test30 0.0647 in 124.0s
+[start] R6_s3_clip  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s3_clip test30 0.0621 in 123.5s
+[start] R6_s3_struct  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s3_struct test30 0.0611 in 123.3s
+[start] R6_s3_rand  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s3_rand test30 0.0660 in 123.2s
+[start] R6_s4_A  --cond A --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s4_A test30 0.0662 in 123.4s
+[start] R6_s4_clip  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s4_clip test30 0.0598 in 123.3s
+[start] R6_s4_struct  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s4_struct test30 0.0605 in 123.0s
+[start] R6_s4_rand  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s4_rand test30 0.0664 in 123.5s
+[start] R6_s5_A  --cond A --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s5_A test30 0.0680 in 123.7s
+[start] R6_s5_clip  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s5_clip test30 0.0629 in 123.7s
+[start] R6_s5_struct  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s5_struct test30 0.0637 in 123.4s
+[start] R6_s5_rand  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R6_s5_rand test30 0.0685 in 123.4s
+[summary] 24 jobs, 0 failed

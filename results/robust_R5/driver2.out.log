@@ -1,0 +1,55 @@
+[skip] R5_s0_A already has results
+[gate0] DRIFT on A: got 0.066359, expected 0.0662 (tol 1e-06) ... recorded, continuing by explicit flag
+[start] R5_s0_clip  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s0_clip test30 0.0625 in 275.9s
+[gate0] DRIFT on clip: got 0.062499, expected 0.0616 (tol 1e-06) ... recorded, continuing by explicit flag
+[skip] R5_s0_A already has results
+[skip] R5_s0_clip already has results
+[start] R5_s0_struct  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s0_struct test30 0.0616 in 167.5s
+[start] R5_s0_rand  --cond B --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s0_rand test30 0.0673 in 168.8s
+[start] R5_s1_A  --cond A --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s1_A test30 0.0691 in 173.3s
+[start] R5_s1_clip  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s1_clip test30 0.0632 in 187.7s
+[start] R5_s1_struct  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s1_struct test30 0.0634 in 171.9s
+[start] R5_s1_rand  --cond B --n 4500 --seed 1 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s1_rand test30 0.0700 in 170.4s
+[start] R5_s2_A  --cond A --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s2_A test30 0.0661 in 178.2s
+[start] R5_s2_clip  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s2_clip test30 0.0611 in 183.0s
+[start] R5_s2_struct  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s2_struct test30 0.0606 in 167.2s
+[start] R5_s2_rand  --cond B --n 4500 --seed 2 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s2_rand test30 0.0686 in 167.5s
+[start] R5_s3_A  --cond A --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s3_A test30 0.0652 in 169.1s
+[start] R5_s3_clip  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s3_clip test30 0.0602 in 161.3s
+[start] R5_s3_struct  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s3_struct test30 0.0611 in 134.8s
+[start] R5_s3_rand  --cond B --n 4500 --seed 3 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s3_rand test30 0.0683 in 127.2s
+[start] R5_s4_A  --cond A --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s4_A test30 0.0649 in 135.3s
+[start] R5_s4_clip  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s4_clip test30 0.0612 in 144.2s
+[start] R5_s4_struct  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s4_struct test30 0.0606 in 149.8s
+[start] R5_s4_rand  --cond B --n 4500 --seed 4 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s4_rand test30 0.0661 in 142.8s
+[start] R5_s5_A  --cond A --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s5_A test30 0.0685 in 162.1s
+[start] R5_s5_clip  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s5_clip test30 0.0634 in 170.7s
+[start] R5_s5_struct  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s5_struct test30 0.0614 in 170.4s
+[start] R5_s5_rand  --cond B --n 4500 --seed 5 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s5_rand test30 0.0673 in 171.2s
+[gate0] FAIL R5_s0_A=0.066359(exp 0.0662)  R5_s0_clip=0.062499(exp 0.0616)
+[gate0] pipeline drift: do not interpret the main sweep
+[gate0] 2 drift record(s) written to gate0_drift.json
+[summary] 26 jobs, 0 failed

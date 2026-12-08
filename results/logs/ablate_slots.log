@@ -1,0 +1,51 @@
+
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 196/196 [00:00<00:00, 27949.67it/s]
+[transformers] CLIPTextModel LOAD REPORT from: openai/clip-vit-base-patch32
+Key                                                            | Status     |  | 
+---------------------------------------------------------------+------------+--+-
+vision_model.embeddings.patch_embedding.weight                 | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.bias   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.v_proj.bias     | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.bias     | UNEXPECTED |  | 
+vision_model.embeddings.class_embedding                        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.out_proj.weight | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.k_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm1.bias          | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.self_attn.q_proj.weight   | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.weight        | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc2.bias              | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.mlp.fc1.weight            | UNEXPECTED |  | 
+vision_model.encoder.layers.{0...11}.layer_norm2.bias          | UNEXPECTED |  | 
+vision_model.embeddings.position_embedding.weight              | UNEXPECTED |  | 
+vision_model.pre_layrnorm.bias                                 | UNEXPECTED |  | 
+vision_model.post_layernorm.weight                             | UNEXPECTED |  | 
+text_projection.weight                                         | UNEXPECTED |  | 
+vision_model.post_layernorm.bias                               | UNEXPECTED |  | 
+visual_projection.weight                                       | UNEXPECTED |  | 
+logit_scale                                                    | UNEXPECTED |  | 
+vision_model.pre_layrnorm.weight                               | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+loc/train_pool: (4500, 512) | two quadrilateral targets and one circular target located at the lower right and the upper left, high contrast.
+    orig: two quadrilateral targets and one circular target located at the left middle, the lower left and the lower middle, high contrast.
+loc/val: (500, 512) | one triangular target and one rectangular target located at the upper middle and the center, low contrast.
+loc/test: (1000, 512) | one rectangular target located at the upper middle, low contrast.
+shape/train_pool: (4500, 512) | two targets located at the left middle, the lower left and the lower middle, high contrast.
+    orig: two quadrilateral targets and one circular target located at the left middle, the lower left and the lower middle, high contrast.
+shape/val: (500, 512) | two targets located at the center and the lower right, low contrast.
+shape/test: (1000, 512) | one targets located at the right middle, low contrast.
+count/train_pool: (4500, 512) | quadrilateral and circular targets located at the left middle, the lower left and the lower middle, high contrast.
+    orig: two quadrilateral targets and one circular target located at the left middle, the lower left and the lower middle, high contrast.
+count/val: (500, 512) | triangular and rectangular targets located at the center and the lower right, low contrast.
+count/test: (1000, 512) | rectangular target located at the right middle, low contrast.
+contrast/train_pool: (4500, 512) | two quadrilateral targets and one circular target located at the left middle, the lower left and the lower middle, unknown contrast.
+    orig: two quadrilateral targets and one circular target located at the left middle, the lower left and the lower middle, high contrast.
+contrast/val: (500, 512) | one triangular target and one rectangular target located at the center and the lower right, unknown contrast.
+contrast/test: (1000, 512) | one rectangular target located at the right middle, unknown contrast.

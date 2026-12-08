@@ -1,0 +1,432 @@
+  CuVAE params 1673554
+    250 loss 0.2880 rec 0.2879 kl 0.027 val 0.2915
+    500 loss 0.1787 rec 0.1787 kl 0.003 val 0.2560
+    750 loss 0.1511 rec 0.1511 kl 0.002 val 0.1670
+   1000 loss 0.1232 rec 0.1232 kl 0.002 val 0.1207
+   1250 loss 0.0936 rec 0.0936 kl 0.001 val 0.1212
+   1500 loss 0.1375 rec 0.1375 kl 0.002 val 0.1293
+   1750 loss 0.0953 rec 0.0953 kl 0.002 val 0.1162
+   2000 loss 0.0871 rec 0.0871 kl 0.002 val 0.1054
+   2250 loss 0.1012 rec 0.1012 kl 0.002 val 0.1016
+   2500 loss 0.0892 rec 0.0892 kl 0.003 val 0.1114
+   2750 loss 0.0851 rec 0.0851 kl 0.002 val 0.1025
+   3000 loss 0.0825 rec 0.0825 kl 0.002 val 0.0981
+   3250 loss 0.0609 rec 0.0609 kl 0.002 val 0.0916
+   3500 loss 0.0745 rec 0.0745 kl 0.002 val 0.0844
+   3750 loss 0.0552 rec 0.0552 kl 0.001 val 0.0840
+   4000 loss 0.0641 rec 0.0641 kl 0.002 val 0.0959
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_0  test30 0.0841
+  CuVAE params 1673554
+    250 loss 0.2928 rec 0.2928 kl 0.010 val 0.2693
+    500 loss 0.1514 rec 0.1514 kl 0.002 val 0.1923
+    750 loss 0.1507 rec 0.1506 kl 0.015 val 0.1729
+   1000 loss 0.1343 rec 0.1343 kl 0.001 val 0.1341
+   1250 loss 0.1139 rec 0.1139 kl 0.002 val 0.1345
+   1500 loss 0.1219 rec 0.1219 kl 0.002 val 0.1092
+   1750 loss 0.0867 rec 0.0867 kl 0.002 val 0.1120
+   2000 loss 0.0972 rec 0.0972 kl 0.002 val 0.1001
+   2250 loss 0.0843 rec 0.0843 kl 0.003 val 0.0939
+   2500 loss 0.0843 rec 0.0843 kl 0.002 val 0.1107
+   2750 loss 0.0731 rec 0.0731 kl 0.001 val 0.0985
+   3000 loss 0.0959 rec 0.0959 kl 0.002 val 0.1032
+   3250 loss 0.0801 rec 0.0801 kl 0.002 val 0.1061
+   3500 loss 0.0574 rec 0.0574 kl 0.001 val 0.0890
+   3750 loss 0.0636 rec 0.0636 kl 0.001 val 0.0845
+   4000 loss 0.0556 rec 0.0556 kl 0.001 val 0.0912
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_0  test30 0.0823
+  CuVAE params 1673554
+    250 loss 0.2589 rec 0.2589 kl 0.003 val 0.2798
+    500 loss 0.1846 rec 0.1846 kl 0.003 val 0.2224
+    750 loss 0.1511 rec 0.1511 kl 0.003 val 0.1573
+   1000 loss 0.1587 rec 0.1587 kl 0.001 val 0.1318
+   1250 loss 0.1087 rec 0.1087 kl 0.002 val 0.1201
+   1500 loss 0.1812 rec 0.1812 kl 0.006 val 0.1870
+   1750 loss 0.0944 rec 0.0944 kl 0.001 val 0.1078
+   2000 loss 0.1128 rec 0.1128 kl 0.001 val 0.1350
+   2250 loss 0.0876 rec 0.0876 kl 0.001 val 0.0982
+   2500 loss 0.0855 rec 0.0855 kl 0.001 val 0.0891
+   2750 loss 0.0758 rec 0.0758 kl 0.001 val 0.0926
+   3000 loss 0.0820 rec 0.0820 kl 0.002 val 0.0890
+   3250 loss 0.0734 rec 0.0734 kl 0.002 val 0.0946
+   3500 loss 0.0587 rec 0.0587 kl 0.003 val 0.0883
+   3750 loss 0.0554 rec 0.0554 kl 0.002 val 0.0804
+   4000 loss 0.0573 rec 0.0573 kl 0.001 val 0.0804
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_0  test30 0.0779
+  CuVAE params 1673554
+    250 loss 0.2883 rec 0.2883 kl 0.004 val 0.3313
+    500 loss 0.1992 rec 0.1992 kl 0.003 val 0.2195
+    750 loss 0.1545 rec 0.1544 kl 0.002 val 0.1615
+   1000 loss 0.1594 rec 0.1594 kl 0.002 val 0.1587
+   1250 loss 0.0999 rec 0.0999 kl 0.004 val 0.1068
+   1500 loss 0.0912 rec 0.0912 kl 0.003 val 0.1165
+   1750 loss 0.0885 rec 0.0885 kl 0.003 val 0.0951
+   2000 loss 0.0970 rec 0.0970 kl 0.002 val 0.1162
+   2250 loss 0.0756 rec 0.0756 kl 0.002 val 0.0877
+   2500 loss 0.0734 rec 0.0734 kl 0.001 val 0.0898
+   2750 loss 0.0726 rec 0.0726 kl 0.001 val 0.0908
+   3000 loss 0.0555 rec 0.0555 kl 0.001 val 0.0817
+   3250 loss 0.0567 rec 0.0567 kl 0.001 val 0.0800
+   3500 loss 0.0623 rec 0.0623 kl 0.001 val 0.0945
+   3750 loss 0.0605 rec 0.0605 kl 0.001 val 0.0881
+   4000 loss 0.0463 rec 0.0463 kl 0.001 val 0.0844
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_1  test30 0.0803
+  CuVAE params 1673554
+    250 loss 0.2410 rec 0.2410 kl 0.006 val 0.3127
+    500 loss 0.1912 rec 0.1912 kl 0.002 val 0.2173
+    750 loss 0.1515 rec 0.1515 kl 0.002 val 0.1368
+   1000 loss 0.1244 rec 0.1244 kl 0.002 val 0.1364
+   1250 loss 0.0950 rec 0.0950 kl 0.004 val 0.1109
+   1500 loss 0.1295 rec 0.1295 kl 0.001 val 0.1235
+   1750 loss 0.1205 rec 0.1205 kl 0.002 val 0.1237
+   2000 loss 0.0947 rec 0.0947 kl 0.002 val 0.0969
+   2250 loss 0.0783 rec 0.0782 kl 0.002 val 0.0918
+   2500 loss 0.0723 rec 0.0723 kl 0.001 val 0.0902
+   2750 loss 0.0757 rec 0.0757 kl 0.001 val 0.0850
+   3000 loss 0.0510 rec 0.0510 kl 0.001 val 0.0794
+   3250 loss 0.0508 rec 0.0508 kl 0.001 val 0.0770
+   3500 loss 0.0536 rec 0.0536 kl 0.001 val 0.0801
+   3750 loss 0.0508 rec 0.0508 kl 0.001 val 0.0796
+   4000 loss 0.0405 rec 0.0405 kl 0.001 val 0.0755
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_1  test30 0.0748
+  CuVAE params 1673554
+    250 loss 0.2925 rec 0.2925 kl 0.005 val 0.2934
+    500 loss 0.1968 rec 0.1968 kl 0.004 val 0.2144
+    750 loss 0.1580 rec 0.1580 kl 0.002 val 0.1405
+   1000 loss 0.1278 rec 0.1278 kl 0.002 val 0.1242
+   1250 loss 0.1045 rec 0.1045 kl 0.002 val 0.1132
+   1500 loss 0.0959 rec 0.0959 kl 0.002 val 0.1089
+   1750 loss 0.1106 rec 0.1106 kl 0.001 val 0.1184
+   2000 loss 0.0816 rec 0.0816 kl 0.002 val 0.0889
+   2250 loss 0.0649 rec 0.0649 kl 0.002 val 0.0883
+   2500 loss 0.0758 rec 0.0758 kl 0.001 val 0.0907
+   2750 loss 0.0777 rec 0.0777 kl 0.001 val 0.0813
+   3000 loss 0.0591 rec 0.0591 kl 0.001 val 0.0773
+   3250 loss 0.0463 rec 0.0463 kl 0.001 val 0.0785
+   3500 loss 0.0567 rec 0.0567 kl 0.001 val 0.0833
+   3750 loss 0.0530 rec 0.0530 kl 0.001 val 0.0809
+   4000 loss 0.0416 rec 0.0416 kl 0.001 val 0.0772
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_1  test30 0.0756
+  CuVAE params 1673554
+    250 loss 0.2933 rec 0.2933 kl 0.006 val 0.3075
+    500 loss 0.2450 rec 0.2450 kl 0.003 val 0.2198
+    750 loss 0.1499 rec 0.1499 kl 0.005 val 0.1720
+   1000 loss 0.1339 rec 0.1339 kl 0.003 val 0.1345
+   1250 loss 0.1309 rec 0.1309 kl 0.003 val 0.1383
+   1500 loss 0.1373 rec 0.1373 kl 0.001 val 0.1443
+   1750 loss 0.1119 rec 0.1119 kl 0.001 val 0.1160
+   2000 loss 0.1129 rec 0.1129 kl 0.001 val 0.1156
+   2250 loss 0.0854 rec 0.0854 kl 0.001 val 0.0964
+   2500 loss 0.0925 rec 0.0925 kl 0.001 val 0.0985
+   2750 loss 0.0977 rec 0.0977 kl 0.001 val 0.0950
+   3000 loss 0.0833 rec 0.0833 kl 0.001 val 0.0965
+   3250 loss 0.0762 rec 0.0762 kl 0.001 val 0.0959
+   3500 loss 0.0647 rec 0.0647 kl 0.001 val 0.0905
+   3750 loss 0.0634 rec 0.0634 kl 0.001 val 0.0883
+   4000 loss 0.0540 rec 0.0540 kl 0.001 val 0.0840
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_2  test30 0.0818
+  CuVAE params 1673554
+    250 loss 0.3211 rec 0.3211 kl 0.004 val 0.3597
+    500 loss 0.2053 rec 0.2053 kl 0.002 val 0.1886
+    750 loss 0.1706 rec 0.1706 kl 0.003 val 0.1680
+   1000 loss 0.1345 rec 0.1345 kl 0.001 val 0.1329
+   1250 loss 0.1165 rec 0.1165 kl 0.001 val 0.1200
+   1500 loss 0.1820 rec 0.1820 kl 0.001 val 0.1460
+   1750 loss 0.1091 rec 0.1091 kl 0.001 val 0.1169
+   2000 loss 0.1057 rec 0.1057 kl 0.003 val 0.1146
+   2250 loss 0.0877 rec 0.0877 kl 0.001 val 0.1017
+   2500 loss 0.0805 rec 0.0805 kl 0.002 val 0.0929
+   2750 loss 0.1021 rec 0.1021 kl 0.001 val 0.0938
+   3000 loss 0.0805 rec 0.0805 kl 0.001 val 0.0991
+   3250 loss 0.0650 rec 0.0650 kl 0.001 val 0.0841
+   3500 loss 0.0569 rec 0.0569 kl 0.001 val 0.0967
+   3750 loss 0.0609 rec 0.0609 kl 0.001 val 0.0897
+   4000 loss 0.0516 rec 0.0516 kl 0.001 val 0.0810
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_2  test30 0.0782
+  CuVAE params 1673554
+    250 loss 0.3052 rec 0.3052 kl 0.010 val 0.4161
+    500 loss 0.2177 rec 0.2177 kl 0.003 val 0.2212
+    750 loss 0.1583 rec 0.1583 kl 0.003 val 0.1530
+   1000 loss 0.1220 rec 0.1220 kl 0.004 val 0.1298
+   1250 loss 0.1183 rec 0.1183 kl 0.002 val 0.1263
+   1500 loss 0.0932 rec 0.0932 kl 0.002 val 0.1077
+   1750 loss 0.0994 rec 0.0994 kl 0.002 val 0.1016
+   2000 loss 0.0821 rec 0.0821 kl 0.001 val 0.0974
+   2250 loss 0.1006 rec 0.1006 kl 0.002 val 0.1158
+   2500 loss 0.1072 rec 0.1072 kl 0.001 val 0.1184
+   2750 loss 0.0890 rec 0.0889 kl 0.001 val 0.0855
+   3000 loss 0.0726 rec 0.0726 kl 0.002 val 0.0893
+   3250 loss 0.0582 rec 0.0582 kl 0.002 val 0.0879
+   3500 loss 0.0578 rec 0.0578 kl 0.001 val 0.0835
+   3750 loss 0.0618 rec 0.0618 kl 0.001 val 0.0824
+   4000 loss 0.0473 rec 0.0473 kl 0.001 val 0.0819
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_2  test30 0.0786
+  CuVAE params 1673554
+    250 loss 0.2708 rec 0.2708 kl 0.030 val 0.3578
+    500 loss 0.2184 rec 0.2184 kl 0.006 val 0.2185
+    750 loss 0.1637 rec 0.1637 kl 0.010 val 0.1989
+   1000 loss 0.1177 rec 0.1177 kl 0.003 val 0.1209
+   1250 loss 0.1199 rec 0.1199 kl 0.001 val 0.1233
+   1500 loss 0.1043 rec 0.1043 kl 0.003 val 0.1139
+   1750 loss 0.0949 rec 0.0949 kl 0.002 val 0.0974
+   2000 loss 0.0822 rec 0.0822 kl 0.002 val 0.0987
+   2250 loss 0.0868 rec 0.0868 kl 0.002 val 0.0883
+   2500 loss 0.1075 rec 0.1075 kl 0.002 val 0.0898
+   2750 loss 0.0692 rec 0.0692 kl 0.002 val 0.0886
+   3000 loss 0.0783 rec 0.0783 kl 0.002 val 0.0929
+   3250 loss 0.0628 rec 0.0628 kl 0.002 val 0.0883
+   3500 loss 0.0624 rec 0.0624 kl 0.001 val 0.0798
+   3750 loss 0.0476 rec 0.0476 kl 0.001 val 0.0788
+   4000 loss 0.0831 rec 0.0831 kl 0.001 val 0.1014
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_3  test30 0.0776
+  CuVAE params 1673554
+    250 loss 0.2861 rec 0.2861 kl 0.011 val 0.3650
+    500 loss 0.2056 rec 0.2056 kl 0.014 val 0.2049
+    750 loss 0.1548 rec 0.1548 kl 0.004 val 0.1686
+   1000 loss 0.1268 rec 0.1268 kl 0.001 val 0.1317
+   1250 loss 0.1234 rec 0.1234 kl 0.001 val 0.1444
+   1500 loss 0.1105 rec 0.1105 kl 0.001 val 0.1297
+   1750 loss 0.0912 rec 0.0912 kl 0.001 val 0.0982
+   2000 loss 0.0951 rec 0.0951 kl 0.001 val 0.1090
+   2250 loss 0.0773 rec 0.0773 kl 0.001 val 0.0869
+   2500 loss 0.0841 rec 0.0841 kl 0.001 val 0.0881
+   2750 loss 0.0922 rec 0.0922 kl 0.001 val 0.0955
+   3000 loss 0.0666 rec 0.0666 kl 0.001 val 0.0839
+   3250 loss 0.0582 rec 0.0582 kl 0.001 val 0.0827
+   3500 loss 0.0570 rec 0.0570 kl 0.001 val 0.0757
+   3750 loss 0.0505 rec 0.0505 kl 0.001 val 0.0799
+   4000 loss 0.0420 rec 0.0420 kl 0.001 val 0.0773
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_3  test30 0.0744
+  CuVAE params 1673554
+    250 loss 0.2890 rec 0.2890 kl 0.004 val 0.3806
+    500 loss 0.1991 rec 0.1990 kl 0.005 val 0.1923
+    750 loss 0.1475 rec 0.1475 kl 0.003 val 0.1771
+   1000 loss 0.1311 rec 0.1311 kl 0.001 val 0.1374
+   1250 loss 0.1434 rec 0.1434 kl 0.002 val 0.1176
+   1500 loss 0.1121 rec 0.1121 kl 0.005 val 0.1086
+   1750 loss 0.0890 rec 0.0890 kl 0.002 val 0.1013
+   2000 loss 0.0868 rec 0.0868 kl 0.003 val 0.0972
+   2250 loss 0.0908 rec 0.0908 kl 0.019 val 0.0927
+   2500 loss 0.0878 rec 0.0878 kl 0.002 val 0.0864
+   2750 loss 0.0799 rec 0.0799 kl 0.002 val 0.0973
+   3000 loss 0.0564 rec 0.0564 kl 0.001 val 0.0816
+   3250 loss 0.0646 rec 0.0646 kl 0.001 val 0.0859
+   3500 loss 0.0623 rec 0.0623 kl 0.001 val 0.0810
+   3750 loss 0.0492 rec 0.0492 kl 0.001 val 0.0821
+   4000 loss 0.0493 rec 0.0493 kl 0.001 val 0.0742
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_3  test30 0.0728
+  CuVAE params 1673554
+    250 loss 0.2674 rec 0.2673 kl 0.017 val 0.2872
+    500 loss 0.2090 rec 0.2090 kl 0.006 val 0.2180
+    750 loss 0.1535 rec 0.1535 kl 0.004 val 0.1456
+   1000 loss 0.1252 rec 0.1252 kl 0.009 val 0.1656
+   1250 loss 0.1401 rec 0.1401 kl 0.003 val 0.1344
+   1500 loss 0.1122 rec 0.1122 kl 0.002 val 0.1267
+   1750 loss 0.1069 rec 0.1069 kl 0.003 val 0.1166
+   2000 loss 0.0992 rec 0.0992 kl 0.002 val 0.1081
+   2250 loss 0.0972 rec 0.0972 kl 0.002 val 0.0947
+   2500 loss 0.1370 rec 0.1370 kl 0.002 val 0.1264
+   2750 loss 0.0865 rec 0.0865 kl 0.001 val 0.0888
+   3000 loss 0.0929 rec 0.0929 kl 0.001 val 0.0906
+   3250 loss 0.0754 rec 0.0754 kl 0.001 val 0.0907
+   3500 loss 0.0745 rec 0.0745 kl 0.001 val 0.0841
+   3750 loss 0.0987 rec 0.0987 kl 0.002 val 0.1073
+   4000 loss 0.0716 rec 0.0716 kl 0.001 val 0.0984
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_4  test30 0.0835
+  CuVAE params 1673554
+    250 loss 0.3139 rec 0.3139 kl 0.032 val 0.3095
+    500 loss 0.1921 rec 0.1921 kl 0.004 val 0.2519
+    750 loss 0.1283 rec 0.1283 kl 0.005 val 0.1497
+   1000 loss 0.1446 rec 0.1446 kl 0.011 val 0.1330
+   1250 loss 0.1215 rec 0.1215 kl 0.002 val 0.1212
+   1500 loss 0.1139 rec 0.1139 kl 0.002 val 0.1232
+   1750 loss 0.0899 rec 0.0899 kl 0.002 val 0.1136
+   2000 loss 0.0897 rec 0.0897 kl 0.000 val 0.1095
+   2250 loss 0.0870 rec 0.0870 kl 0.001 val 0.0892
+   2500 loss 0.0920 rec 0.0920 kl 0.000 val 0.1006
+   2750 loss 0.1084 rec 0.1084 kl 0.001 val 0.1009
+   3000 loss 0.0857 rec 0.0857 kl 0.002 val 0.0893
+   3250 loss 0.0912 rec 0.0912 kl 0.001 val 0.0927
+   3500 loss 0.0699 rec 0.0699 kl 0.001 val 0.0816
+   3750 loss 0.0664 rec 0.0664 kl 0.001 val 0.0848
+   4000 loss 0.0544 rec 0.0544 kl 0.001 val 0.0857
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_4  test30 0.0774
+  CuVAE params 1673554
+    250 loss 0.2422 rec 0.2422 kl 0.004 val 0.2678
+    500 loss 0.1690 rec 0.1690 kl 0.003 val 0.1790
+    750 loss 0.1470 rec 0.1470 kl 0.006 val 0.1443
+   1000 loss 0.1251 rec 0.1251 kl 0.003 val 0.1361
+   1250 loss 0.1142 rec 0.1142 kl 0.001 val 0.1107
+   1500 loss 0.1074 rec 0.1074 kl 0.001 val 0.1042
+   1750 loss 0.0966 rec 0.0966 kl 0.001 val 0.1198
+   2000 loss 0.0842 rec 0.0842 kl 0.001 val 0.0945
+   2250 loss 0.0873 rec 0.0873 kl 0.001 val 0.0857
+   2500 loss 0.0943 rec 0.0943 kl 0.001 val 0.0923
+   2750 loss 0.0934 rec 0.0934 kl 0.001 val 0.0921
+   3000 loss 0.0755 rec 0.0755 kl 0.001 val 0.0815
+   3250 loss 0.0716 rec 0.0716 kl 0.003 val 0.0869
+   3500 loss 0.0660 rec 0.0660 kl 0.003 val 0.0770
+   3750 loss 0.0573 rec 0.0573 kl 0.001 val 0.0853
+   4000 loss 0.0469 rec 0.0469 kl 0.002 val 0.0777
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_4  test30 0.0750
+  CuVAE params 1673554
+    250 loss 0.2438 rec 0.2438 kl 0.013 val 0.2343
+    500 loss 0.1729 rec 0.1729 kl 0.013 val 0.1882
+    750 loss 0.1405 rec 0.1405 kl 0.005 val 0.1658
+   1000 loss 0.1335 rec 0.1335 kl 0.002 val 0.1462
+   1250 loss 0.1127 rec 0.1127 kl 0.001 val 0.1290
+   1500 loss 0.1250 rec 0.1250 kl 0.003 val 0.1233
+   1750 loss 0.1129 rec 0.1129 kl 0.004 val 0.1048
+   2000 loss 0.0905 rec 0.0905 kl 0.003 val 0.1088
+   2250 loss 0.0683 rec 0.0683 kl 0.001 val 0.0936
+   2500 loss 0.0755 rec 0.0755 kl 0.001 val 0.0911
+   2750 loss 0.0694 rec 0.0694 kl 0.002 val 0.0920
+   3000 loss 0.0656 rec 0.0656 kl 0.002 val 0.0858
+   3250 loss 0.0825 rec 0.0825 kl 0.001 val 0.0831
+   3500 loss 0.1011 rec 0.1011 kl 0.002 val 0.1100
+   3750 loss 0.0589 rec 0.0589 kl 0.001 val 0.0796
+   4000 loss 0.0636 rec 0.0636 kl 0.001 val 0.0918
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_5  test30 0.0789
+  CuVAE params 1673554
+    250 loss 0.2020 rec 0.2020 kl 0.014 val 0.2020
+    500 loss 0.1667 rec 0.1666 kl 0.010 val 0.1642
+    750 loss 0.1627 rec 0.1627 kl 0.003 val 0.1480
+   1000 loss 0.1165 rec 0.1165 kl 0.002 val 0.1328
+   1250 loss 0.1210 rec 0.1210 kl 0.002 val 0.1088
+   1500 loss 0.1099 rec 0.1099 kl 0.007 val 0.1036
+   1750 loss 0.1173 rec 0.1173 kl 0.003 val 0.1074
+   2000 loss 0.0870 rec 0.0870 kl 0.003 val 0.1066
+   2250 loss 0.0668 rec 0.0668 kl 0.002 val 0.0930
+   2500 loss 0.0716 rec 0.0716 kl 0.002 val 0.0899
+   2750 loss 0.0570 rec 0.0570 kl 0.002 val 0.0818
+   3000 loss 0.0609 rec 0.0609 kl 0.001 val 0.0812
+   3250 loss 0.0778 rec 0.0778 kl 0.002 val 0.0939
+   3500 loss 0.0485 rec 0.0485 kl 0.002 val 0.0783
+   3750 loss 0.0510 rec 0.0510 kl 0.001 val 0.0781
+   4000 loss 0.0441 rec 0.0441 kl 0.001 val 0.0795
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_5  test30 0.0753
+  CuVAE params 1673554
+    250 loss 0.2249 rec 0.2249 kl 0.005 val 0.2869
+    500 loss 0.1987 rec 0.1987 kl 0.008 val 0.1965
+    750 loss 0.1237 rec 0.1237 kl 0.013 val 0.1367
+   1000 loss 0.1228 rec 0.1228 kl 0.002 val 0.1321
+   1250 loss 0.1068 rec 0.1068 kl 0.004 val 0.1140
+   1500 loss 0.1152 rec 0.1152 kl 0.003 val 0.1080
+   1750 loss 0.0972 rec 0.0972 kl 0.004 val 0.0975
+   2000 loss 0.0820 rec 0.0820 kl 0.002 val 0.1045
+   2250 loss 0.0714 rec 0.0714 kl 0.004 val 0.1010
+   2500 loss 0.0982 rec 0.0982 kl 0.003 val 0.1037
+   2750 loss 0.0655 rec 0.0655 kl 0.003 val 0.0922
+   3000 loss 0.0659 rec 0.0659 kl 0.002 val 0.0908
+   3250 loss 0.0820 rec 0.0820 kl 0.001 val 0.0946
+   3500 loss 0.0533 rec 0.0533 kl 0.001 val 0.0842
+   3750 loss 0.0499 rec 0.0499 kl 0.001 val 0.0782
+   4000 loss 0.0421 rec 0.0421 kl 0.001 val 0.0793
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_5  test30 0.0762
+  CuVAE params 1673554
+    250 loss 0.3434 rec 0.3434 kl 0.006 val 0.4290
+    500 loss 0.3300 rec 0.3300 kl 0.002 val 0.3783
+    750 loss 0.1717 rec 0.1717 kl 0.006 val 0.1808
+   1000 loss 0.1783 rec 0.1783 kl 0.006 val 0.2268
+   1250 loss 0.1222 rec 0.1222 kl 0.001 val 0.1340
+   1500 loss 0.1471 rec 0.1471 kl 0.003 val 0.1533
+   1750 loss 0.1038 rec 0.1038 kl 0.001 val 0.1169
+   2000 loss 0.0821 rec 0.0821 kl 0.002 val 0.1121
+   2250 loss 0.1092 rec 0.1092 kl 0.002 val 0.1062
+   2500 loss 0.0740 rec 0.0740 kl 0.001 val 0.0956
+   2750 loss 0.0813 rec 0.0813 kl 0.001 val 0.0907
+   3000 loss 0.0836 rec 0.0836 kl 0.001 val 0.0888
+   3250 loss 0.0694 rec 0.0694 kl 0.001 val 0.0837
+   3500 loss 0.0607 rec 0.0607 kl 0.002 val 0.0820
+   3750 loss 0.0783 rec 0.0783 kl 0.001 val 0.0877
+   4000 loss 0.0588 rec 0.0588 kl 0.001 val 0.0822
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_6  test30 0.0807
+  CuVAE params 1673554
+    250 loss 0.3910 rec 0.3910 kl 0.015 val 0.6276
+    500 loss 0.2315 rec 0.2315 kl 0.019 val 0.2496
+    750 loss 0.1723 rec 0.1722 kl 0.007 val 0.1747
+   1000 loss 0.1541 rec 0.1541 kl 0.005 val 0.1824
+   1250 loss 0.1355 rec 0.1355 kl 0.001 val 0.1253
+   1500 loss 0.1053 rec 0.1053 kl 0.001 val 0.1294
+   1750 loss 0.1023 rec 0.1023 kl 0.001 val 0.1095
+   2000 loss 0.0763 rec 0.0763 kl 0.002 val 0.1074
+   2250 loss 0.1148 rec 0.1148 kl 0.003 val 0.0977
+   2500 loss 0.0716 rec 0.0716 kl 0.001 val 0.0936
+   2750 loss 0.0780 rec 0.0780 kl 0.002 val 0.0860
+   3000 loss 0.0781 rec 0.0781 kl 0.003 val 0.0843
+   3250 loss 0.0602 rec 0.0602 kl 0.001 val 0.0798
+   3500 loss 0.0535 rec 0.0535 kl 0.001 val 0.0892
+   3750 loss 0.0780 rec 0.0780 kl 0.002 val 0.0911
+   4000 loss 0.0495 rec 0.0495 kl 0.001 val 0.0763
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_6  test30 0.0744
+  CuVAE params 1673554
+    250 loss 0.3050 rec 0.3050 kl 0.003 val 0.3547
+    500 loss 0.2248 rec 0.2248 kl 0.002 val 0.2939
+    750 loss 0.1609 rec 0.1609 kl 0.002 val 0.1992
+   1000 loss 0.1515 rec 0.1515 kl 0.002 val 0.1590
+   1250 loss 0.1223 rec 0.1223 kl 0.003 val 0.1285
+   1500 loss 0.1073 rec 0.1073 kl 0.002 val 0.1210
+   1750 loss 0.1026 rec 0.1026 kl 0.002 val 0.1190
+   2000 loss 0.0812 rec 0.0812 kl 0.002 val 0.1145
+   2250 loss 0.0970 rec 0.0970 kl 0.002 val 0.0977
+   2500 loss 0.0621 rec 0.0621 kl 0.001 val 0.0880
+   2750 loss 0.0998 rec 0.0998 kl 0.002 val 0.0964
+   3000 loss 0.0787 rec 0.0787 kl 0.002 val 0.0861
+   3250 loss 0.0785 rec 0.0785 kl 0.002 val 0.0828
+   3500 loss 0.0522 rec 0.0522 kl 0.002 val 0.0764
+   3750 loss 0.0719 rec 0.0719 kl 0.001 val 0.0835
+   4000 loss 0.0629 rec 0.0629 kl 0.001 val 0.0931
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_6  test30 0.0737
+  CuVAE params 1673554
+    250 loss 0.1913 rec 0.1913 kl 0.003 val 0.2081
+    500 loss 0.2990 rec 0.2990 kl 0.002 val 0.1725
+    750 loss 0.1200 rec 0.1200 kl 0.007 val 0.1456
+   1000 loss 0.1599 rec 0.1598 kl 0.001 val 0.1371
+   1250 loss 0.1298 rec 0.1298 kl 0.003 val 0.1734
+   1500 loss 0.1091 rec 0.1091 kl 0.002 val 0.1285
+   1750 loss 0.1414 rec 0.1414 kl 0.002 val 0.1251
+   2000 loss 0.0815 rec 0.0815 kl 0.001 val 0.0959
+   2250 loss 0.0818 rec 0.0818 kl 0.002 val 0.0944
+   2500 loss 0.0741 rec 0.0741 kl 0.001 val 0.0964
+   2750 loss 0.0829 rec 0.0829 kl 0.001 val 0.0866
+   3000 loss 0.0824 rec 0.0824 kl 0.001 val 0.0942
+   3250 loss 0.0556 rec 0.0556 kl 0.001 val 0.0874
+   3500 loss 0.0608 rec 0.0608 kl 0.001 val 0.0858
+   3750 loss 0.0535 rec 0.0535 kl 0.001 val 0.0830
+   4000 loss 0.0500 rec 0.0500 kl 0.001 val 0.0811
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_A_null_4500_7  test30 0.0810
+  CuVAE params 1673554
+    250 loss 0.2163 rec 0.2163 kl 0.007 val 0.2479
+    500 loss 0.2103 rec 0.2103 kl 0.003 val 0.1848
+    750 loss 0.1432 rec 0.1432 kl 0.003 val 0.1388
+   1000 loss 0.1220 rec 0.1220 kl 0.001 val 0.1266
+   1250 loss 0.1054 rec 0.1054 kl 0.002 val 0.1232
+   1500 loss 0.1226 rec 0.1226 kl 0.001 val 0.1530
+   1750 loss 0.1177 rec 0.1177 kl 0.001 val 0.1114
+   2000 loss 0.0872 rec 0.0872 kl 0.002 val 0.1075
+   2250 loss 0.0983 rec 0.0983 kl 0.001 val 0.0956
+   2500 loss 0.0744 rec 0.0744 kl 0.001 val 0.0894
+   2750 loss 0.0675 rec 0.0675 kl 0.002 val 0.0806
+   3000 loss 0.0624 rec 0.0624 kl 0.001 val 0.0836
+   3250 loss 0.0571 rec 0.0571 kl 0.001 val 0.0852
+   3500 loss 0.0660 rec 0.0660 kl 0.001 val 0.0773
+   3750 loss 0.0448 rec 0.0448 kl 0.001 val 0.0855
+   4000 loss 0.0498 rec 0.0498 kl 0.001 val 0.0857
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_clip32_4500_7  test30 0.0746
+  CuVAE params 1673554
+    250 loss 0.1783 rec 0.1783 kl 0.002 val 0.2024
+    500 loss 0.2002 rec 0.2002 kl 0.003 val 0.1697
+    750 loss 0.1295 rec 0.1295 kl 0.002 val 0.1355
+   1000 loss 0.1280 rec 0.1280 kl 0.001 val 0.1301
+   1250 loss 0.1189 rec 0.1189 kl 0.001 val 0.1559
+   1500 loss 0.0908 rec 0.0908 kl 0.002 val 0.1047
+   1750 loss 0.1097 rec 0.1097 kl 0.003 val 0.1030
+   2000 loss 0.0832 rec 0.0832 kl 0.002 val 0.1019
+   2250 loss 0.0824 rec 0.0824 kl 0.002 val 0.0981
+   2500 loss 0.0770 rec 0.0770 kl 0.002 val 0.0903
+   2750 loss 0.0812 rec 0.0812 kl 0.002 val 0.0854
+   3000 loss 0.0781 rec 0.0781 kl 0.003 val 0.0904
+   3250 loss 0.0498 rec 0.0498 kl 0.002 val 0.0829
+   3500 loss 0.0742 rec 0.0742 kl 0.001 val 0.0858
+   3750 loss 0.0491 rec 0.0491 kl 0.001 val 0.0834
+   4000 loss 0.0539 rec 0.0539 kl 0.001 val 0.0824
+  saved 冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法\results\CU4c16\CU4c16_B_struct_4500_7  test30 0.0801

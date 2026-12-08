@@ -1,0 +1,56 @@
+[start] R6slot_loc
+[done ] R6slot_loc 0 | [R6slot_loc_B_4500_0] steps 4000 best@3500 | test30 NMSE 0.0609 SSIM 0.9774 | test20 0.0668 | test10 0.1137 | 109.3s | 2.56M
+[start] R6slot_shape
+[done ] R6slot_shape 0 | [R6slot_shape_B_4500_0] steps 4000 best@4000 | test30 NMSE 0.0651 SSIM 0.9770 | test20 0.0723 | test10 0.1273 | 109.4s | 2.56M
+[start] R6slot_count
+[done ] R6slot_count 0 | [R6slot_count_B_4500_0] steps 4000 best@4000 | test30 NMSE 0.0613 SSIM 0.9776 | test20 0.0674 | test10 0.1159 | 109.7s | 2.56M
+[start] R6slot_contrast
+[done ] R6slot_contrast 0 | [R6slot_contrast_B_4500_0] steps 4000 best@4000 | test30 NMSE 0.0640 SSIM 0.9761 | test20 0.0702 | test10 0.1222 | 109.6s | 2.56M
+[start] R6swA_100_0
+[done ] R6swA_100_0 0 | [R6swA_100_0_A_100_0] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9754 | test20 0.0745 | test10 0.1340 | 9.5s | 0.09M
+[start] R6swA_100_1
+[done ] R6swA_100_1 0 | [R6swA_100_1_A_100_1] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9754 | test20 0.0744 | test10 0.1321 | 9.5s | 0.09M
+[start] R6swA_100_2
+[done ] R6swA_100_2 0 | [R6swA_100_2_A_100_2] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9754 | test20 0.0746 | test10 0.1340 | 9.5s | 0.09M
+[start] R6swB_100_0
+[done ] R6swB_100_0 0 | [R6swB_100_0_B_100_0] steps 500 best@250 | test30 NMSE 0.0624 SSIM 0.9774 | test20 0.0679 | test10 0.1131 | 9.5s | 0.09M
+[start] R6swB_100_1
+[done ] R6swB_100_1 0 | [R6swB_100_1_B_100_1] steps 500 best@250 | test30 NMSE 0.0623 SSIM 0.9774 | test20 0.0676 | test10 0.1107 | 9.5s | 0.09M
+[start] R6swB_100_2
+[done ] R6swB_100_2 0 | [R6swB_100_2_B_100_2] steps 500 best@250 | test30 NMSE 0.0625 SSIM 0.9774 | test20 0.0683 | test10 0.1129 | 9.5s | 0.09M
+[start] R6swA_250_0
+[done ] R6swA_250_0 0 | [R6swA_250_0_A_250_0] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9752 | test20 0.0746 | test10 0.1342 | 9.4s | 0.09M
+[start] R6swA_250_1
+[done ] R6swA_250_1 0 | [R6swA_250_1_A_250_1] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9752 | test20 0.0744 | test10 0.1323 | 9.4s | 0.09M
+[start] R6swA_250_2
+[done ] R6swA_250_2 0 | [R6swA_250_2_A_250_2] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9752 | test20 0.0746 | test10 0.1343 | 9.4s | 0.09M
+[start] R6swB_250_0
+[done ] R6swB_250_0 0 | [R6swB_250_0_B_250_0] steps 500 best@250 | test30 NMSE 0.0628 SSIM 0.9773 | test20 0.0686 | test10 0.1161 | 9.4s | 0.09M
+[start] R6swB_250_1
+[done ] R6swB_250_1 0 | [R6swB_250_1_B_250_1] steps 500 best@250 | test30 NMSE 0.0627 SSIM 0.9773 | test20 0.0683 | test10 0.1137 | 9.5s | 0.09M
+[start] R6swB_250_2
+[done ] R6swB_250_2 0 | [R6swB_250_2_B_250_2] steps 500 best@250 | test30 NMSE 0.0629 SSIM 0.9773 | test20 0.0691 | test10 0.1161 | 9.5s | 0.09M
+[start] R6swA_500_0
+[done ] R6swA_500_0 0 | [R6swA_500_0_A_500_0] steps 500 best@250 | test30 NMSE 0.0675 SSIM 0.9750 | test20 0.0746 | test10 0.1342 | 9.4s | 0.09M
+[start] R6swA_500_1
+[done ] R6swA_500_1 0 | [R6swA_500_1_A_500_1] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9750 | test20 0.0744 | test10 0.1323 | 9.4s | 0.09M
+[start] R6swA_500_2
+[done ] R6swA_500_2 0 | [R6swA_500_2_A_500_2] steps 500 best@250 | test30 NMSE 0.0674 SSIM 0.9751 | test20 0.0746 | test10 0.1342 | 9.5s | 0.09M
+[start] R6swB_500_0
+[done ] R6swB_500_0 0 | [R6swB_500_0_B_500_0] steps 500 best@250 | test30 NMSE 0.0627 SSIM 0.9773 | test20 0.0686 | test10 0.1167 | 9.5s | 0.09M
+[start] R6swB_500_1
+[done ] R6swB_500_1 0 | [R6swB_500_1_B_500_1] steps 500 best@250 | test30 NMSE 0.0627 SSIM 0.9773 | test20 0.0684 | test10 0.1146 | 9.4s | 0.09M
+[start] R6swB_500_2
+[done ] R6swB_500_2 0 | [R6swB_500_2_B_500_2] steps 500 best@500 | test30 NMSE 0.0629 SSIM 0.9773 | test20 0.0691 | test10 0.1167 | 9.4s | 0.09M
+[start] R6swA_1000_0
+[done ] R6swA_1000_0 0 | [R6swA_1000_0_A_1000_0] steps 500 best@500 | test30 NMSE 0.0674 SSIM 0.9751 | test20 0.0746 | test10 0.1341 | 9.4s | 0.09M
+[start] R6swA_1000_1
+[done ] R6swA_1000_1 0 | [R6swA_1000_1_A_1000_1] steps 500 best@500 | test30 NMSE 0.0674 SSIM 0.9751 | test20 0.0744 | test10 0.1323 | 9.4s | 0.09M
+[start] R6swA_1000_2
+[done ] R6swA_1000_2 0 | [R6swA_1000_2_A_1000_2] steps 500 best@500 | test30 NMSE 0.0674 SSIM 0.9752 | test20 0.0746 | test10 0.1342 | 9.4s | 0.09M
+[start] R6swB_1000_0
+[done ] R6swB_1000_0 0 | [R6swB_1000_0_B_1000_0] steps 500 best@500 | test30 NMSE 0.0626 SSIM 0.9773 | test20 0.0686 | test10 0.1167 | 9.4s | 0.09M
+[start] R6swB_1000_1
+[done ] R6swB_1000_1 0 | [R6swB_1000_1_B_1000_1] steps 500 best@250 | test30 NMSE 0.0627 SSIM 0.9773 | test20 0.0684 | test10 0.1146 | 9.4s | 0.09M
+[start] R6swB_1000_2
+[done ] R6swB_1000_2 0 | [R6swB_1000_2_B_1000_2] steps 500 best@250 | test30 NMSE 0.0628 SSIM 0.9773 | test20 0.0691 | test10 0.1166 | 9.4s | 0.09M

@@ -1,0 +1,11 @@
+occ 2000 | body 2463
+  occ trained in 8s
+  priors (2463, 1, 16, 16) mean 0.027
+  step  1000 valNMSE 0.1141 38s
+  step  2000 valNMSE 0.0871 68s
+  step  3000 valNMSE 0.0837 97s
+  step  4000 valNMSE 0.0850 127s
+  test30 NMSE 0.0811
+  test20 NMSE 0.0883
+  test10 NMSE 0.1475
+[po16p_A_2463_0] done in 127.3s

@@ -1,0 +1,46 @@
+# R6: PCA fitted on the 4450 pretraining captions only, so the 50 adaptation
+# captions no longer take part in the projection. Everything else repeats R5.
+
+version: R6-v1.0
+protocol: results/PROTOCOL-R6-PCA隔离重算.md
+out_root: results/robust_R6
+
+train:
+  script: code/train/train_run.py
+  n: 4500
+  exclude_n: 50
+  exclude_seed: 0
+  steps: 4000
+  patience: 2000
+  eval_steps: 250
+  lr: 0.001
+  bs: 32
+  beta: 0.001
+  snr: 30.0
+  oracle: 0
+  emb_tag_default: clip32
+  pca_pool: 0          # 0 = PCA excludes the held-out captions
+
+conditions:
+  A:      {cond: A, emb_tag: clip32}
+  clip:   {cond: B, emb_tag: clip32}
+  struct: {cond: B, emb_tag: struct}
+  rand:   {cond: B, emb_tag: rand}
+
+gate0:
+  seeds: [0]
+  conditions: [A, clip]
+  expect: {A: 0.0662, clip: 0.0616}
+  tol: 1.0e-6
+
+main:
+  seeds: [0, 1, 2, 3, 4, 5]
+  conditions: [A, clip, struct, rand]
+
+stats:
+  bootstrap_b: 2000
+  bootstrap_seed_base: 9000
+  t975_df4: 2.776
+  alpha: 0.05
+  comparisons: [[clip, A], [struct, clip], [rand, A]]
+  min_relative_d1: 0.02

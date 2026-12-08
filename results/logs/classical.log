@@ -1,0 +1,3 @@
+scaled BP  test30 NMSE 0.7128
+operator scale c 2.1707e+03
+Born lam 0.05 n 100: NMSE 0.5535

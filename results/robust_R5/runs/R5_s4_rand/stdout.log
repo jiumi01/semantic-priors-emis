@@ -1,0 +1,18 @@
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.2825 valNMSE 0.2317 best@250 10s
+  step   500 loss 0.1679 valNMSE 0.1648 best@500 20s
+  step   750 loss 0.1327 valNMSE 0.1248 best@750 28s
+  step  1000 loss 0.1183 valNMSE 0.1164 best@1000 35s
+  step  1250 loss 0.1137 valNMSE 0.1249 best@1000 43s
+  step  1500 loss 0.0926 valNMSE 0.1184 best@1000 50s
+  step  1750 loss 0.0863 valNMSE 0.0875 best@1750 58s
+  step  2000 loss 0.0743 valNMSE 0.0962 best@1750 65s
+  step  2250 loss 0.0767 valNMSE 0.1168 best@1750 73s
+  step  2500 loss 0.0610 valNMSE 0.0746 best@2500 80s
+  step  2750 loss 0.0542 valNMSE 0.0746 best@2500 88s
+  step  3000 loss 0.0474 valNMSE 0.0722 best@3000 95s
+  step  3250 loss 0.0409 valNMSE 0.0694 best@3250 103s
+  step  3500 loss 0.0392 valNMSE 0.0683 best@3500 110s
+  step  3750 loss 0.0380 valNMSE 0.0680 best@3750 118s
+  step  4000 loss 0.0375 valNMSE 0.0680 best@4000 125s
+[R5_rand_B_4500_4] steps 4000 best@4000 | test30 NMSE 0.0661 SSIM 0.9772 | test20 0.0744 | test10 0.1340 | 125.1s | 2.56M

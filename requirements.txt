@@ -1,0 +1,8 @@
+numpy>=2.0
+scipy>=1.13
+torch>=2.2
+matplotlib>=3.8
+pandas>=2.0
+scikit-learn>=1.4
+transformers>=4.40
+PyYAML>=6.0

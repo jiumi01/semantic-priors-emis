@@ -1,0 +1,24 @@
+[start] R6est
+[done ] R6est 0 |   PCA fitted on 4450 pretraining captions / [R6est_B_4500_0] steps 4000 best@3750 | test30 NMSE 0.0666 SSIM 0.9765 | test20 0.0742 | test10 0.1338 | 109.9s | 2.56M
+[start] R6slot_loc
+[done ] R6slot_loc 1 | 
+[err]  text embeddings missing, run code/probe/semantic_probe.py
+[start] R6slot_shape
+[done ] R6slot_shape 1 | 
+[err]  text embeddings missing, run code/probe/semantic_probe.py
+[start] R6slot_count
+[done ] R6slot_count 1 | 
+[err]  text embeddings missing, run code/probe/semantic_probe.py
+[start] R6slot_contrast
+[done ] R6slot_contrast 1 | 
+[err]  text embeddings missing, run code/probe/semantic_probe.py
+[start] R6po2
+[done ] R6po2 0 |   PCA fitted on 4450 pretraining captions / [R6po2_A_4500_0] steps 4000 best@4000 | test30 NMSE 0.0666 SSIM 0.9758 | test20 0.0736 | test10 0.1307 | 110.4s | 2.56M
+[start] R6po4
+[done ] R6po4 0 |   PCA fitted on 4450 pretraining captions / [R6po4_A_4500_0] steps 4000 best@4000 | test30 NMSE 0.0651 SSIM 0.9763 | test20 0.0727 | test10 0.1336 | 110.9s | 2.56M
+[start] R6po8
+[done ] R6po8 0 |   PCA fitted on 4450 pretraining captions / [R6po8_A_4500_0] steps 4000 best@4000 | test30 NMSE 0.0657 SSIM 0.9761 | test20 0.0729 | test10 0.1329 | 110.6s | 2.56M
+[start] R6po16
+[done ] R6po16 0 |   PCA fitted on 4450 pretraining captions / [R6po16_A_4500_0] steps 4000 best@4000 | test30 NMSE 0.0624 SSIM 0.9773 | test20 0.0687 | test10 0.1226 | 110.4s | 2.56M
+[start] R6po32
+[done ] R6po32 0 |   PCA fitted on 4450 pretraining captions / [R6po32_A_4500_0] steps 4000 best@4000 | test30 NMSE 0.0196 SSIM 0.9928 | test20 0.0197 | test10 0.0220 | 109.8s | 2.56M

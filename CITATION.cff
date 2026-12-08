@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article it accompanies."
+title: "Understanding Semantic Priors in Learning-Based Electromagnetic Inverse Scattering: Attribution, Adaptation, and Generalization"
+abstract: >-
+  Code, configuration files and result files for a study that attributes the
+  gain of a pretrained vision-language caption in conditional generative
+  full-wave inverse scattering, adapts the frozen text branch with a handful of
+  labels, and tests generalization across architectures, shapes and contrast.
+authors:
+  - family-names: Wang
+    given-names: Longgang
+    orcid: "https://orcid.org/0009-0008-1394-7953"
+    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    email: longgangwang@lit.edu.cn
+  - family-names: Wang
+    given-names: Guoqiang
+    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    email: wgq@lit.edu.cn
+  - family-names: Li
+    given-names: Chuanfeng
+    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    email: lcf@lit.edu.cn
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/jiumi01/semantic-priors-emis"
+keywords:
+  - electromagnetic inverse scattering
+  - semantic prior
+  - contrastive language-image pretraining
+  - conditional generative model
+  - few-shot adaptation
+  - generalization

@@ -1,0 +1,1 @@
+[start] R5_s0_A  --cond A --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex

@@ -1,0 +1,74 @@
+
+== Layer 1: formula ==
+  [PASS] formula :: metrics.nmse equals re-derived definition max abs diff 2.76e-07
+  [PASS] formula :: scale invariant under common factor max abs diff 2.62e-07
+
+== Layer 2: raw data recomputation ==
+  [PASS] raw :: every run recomputed 96/96
+  [PASS] raw :: recorded means within 1e-5 max rel 1.38e-07
+  [PASS] raw :: per-sample table reproduced within 1e-6 max abs 7.61e-08 on 66 runs
+  wrote 96000 rows -> Statistical_Audit\01_Raw_Data\full_reaudit_per_sample.csv
+
+== Layer 3: statistics recomputed from scratch ==
+  seed-level means (recomputed):
+    CU2     Constant    n=8 mean 0.095920778 sd 1.30e-03
+    CU2     Text        n=8 mean 0.086878113 sd 2.26e-03
+    CU2     Hand-coded  n=8 mean 0.084387344 sd 2.37e-03
+    CU4     Constant    n=8 mean 0.077388546 sd 2.08e-03
+    CU4     Text        n=8 mean 0.071955419 sd 2.36e-03
+    CU4     Hand-coded  n=8 mean 0.071785174 sd 2.88e-03
+    CU4c16  Constant    n=8 mean 0.080971311 sd 2.18e-03
+    CU4c16  Text        n=8 mean 0.076435180 sd 2.78e-03
+    CU4c16  Hand-coded  n=8 mean 0.076247363 sd 2.49e-03
+    CVAE    Constant    n=6 mean 0.066586668 sd 1.21e-03
+    CVAE    Text        n=6 mean 0.062344461 sd 1.70e-03
+    CVAE    Hand-coded  n=6 mean 0.061964055 sd 1.13e-03
+  [PASS] stats :: CU2 Text vs Constant matches stored table worst t_stat rel 1.2e-06; p 3.37825e-05 vs 3.378224513e-05
+  [PASS] stats :: CU2 Hand-coded vs Constant matches stored table worst t_stat rel 8.0e-07; p 1.44555e-06 vs 1.445541593e-06
+  [PASS] stats :: CU2 Text vs Hand-coded matches stored table worst t_stat rel 6.4e-07; p 0.0652752 vs 0.06527510003
+  [PASS] stats :: CU4 Text vs Constant matches stored table worst t_stat rel 8.3e-07; p 0.00054393 vs 0.0005439327684
+  [PASS] stats :: CU4 Hand-coded vs Constant matches stored table worst t_stat rel 8.2e-07; p 0.00304715 vs 0.003047161353
+  [PASS] stats :: CU4 Text vs Hand-coded matches stored table worst t_stat rel 2.3e-05; p 0.89508 vs 0.8950818832
+  [info] CU4c16 Text vs Constant: no stored row, recomputed p 0.000146897
+  [info] CU4c16 Hand-coded vs Constant: no stored row, recomputed p 0.00100889
+  [info] CU4c16 Text vs Hand-coded: no stored row, recomputed p 0.861023
+  [PASS] stats :: CVAE Text vs Constant matches stored table worst t_stat rel 8.5e-07; p 0.00124904 vs 0.001249031273
+  [PASS] stats :: CVAE Hand-coded vs Constant matches stored table worst t_stat rel 2.2e-06; p 3.19347e-05 vs 3.193430678e-05
+  [PASS] stats :: CVAE Text vs Hand-coded matches stored table worst t_stat rel 7.3e-06; p 0.547032 vs 0.5470294877
+  [PASS] stats :: Holm CVAE: Hand-coded vs Constant recomputed 0.000127738604 stored 0.0001277372271
+  [PASS] stats :: Holm CVAE: Text vs Constant recomputed 0.00249807223 stored 0.002498062547
+  [PASS] stats :: Holm CU4: Text vs Constant recomputed 0.0016317902 stored 0.001631798305
+  [PASS] stats :: Holm CU4: Hand-coded vs Constant recomputed 0.00304714805 stored 0.003047161353
+  [PASS] stats :: Welch CU4 minus CVAE Text gain t 0.416063 vs 0.4160658835, p 0.684709 vs 0.6847064439
+  [PASS] stats :: Welch CU4 minus CVAE Hand-coded gain t 0.144052 vs 0.1440490638, p 0.888946 vs 0.8889477991
+  [PASS] stats :: Welch CU2 minus CVAE Text gain t 2.207982 vs 2.207988312, p 0.047907 vs 0.04790642157
+  [PASS] stats :: Welch CU2 minus CVAE Hand-coded gain t 5.424014 vs 5.42402022, p 0.000217851 vs 0.0002178493257
+  [PASS] stats :: Welch CU2 minus CU4 Text gain t 1.600951 vs 1.600950625, p 0.1322 vs 0.132200172
+  [PASS] stats :: Welch CU2 minus CU4 Hand-coded gain t 2.679234 vs 2.679236152, p 0.0225968 vs 0.02259669393
+  [info] TOST CU2 delta=0.5: no stored row, recomputed p 0.939296 (90% CI [-4.884, -0.341])
+  [info] TOST CU2 delta=1.0: no stored row, recomputed p 0.88974 (90% CI [-4.884, -0.341])
+  [info] TOST CU2 delta=2.0: no stored row, recomputed p 0.687472 (90% CI [-4.884, -0.341])
+  [PASS] stats :: TOST CU4 delta=0.5 p 0.428079 vs 0.4280779644
+  [PASS] stats :: TOST CU4 delta=1.0 p 0.318121 vs 0.3181200151
+  [PASS] stats :: TOST CU4 delta=2.0 p 0.152501 vs 0.1525001683
+  [info] TOST CU4c16 delta=0.5: no stored row, recomputed p 0.410285 (90% CI [-2.594, 2.189])
+  [info] TOST CU4c16 delta=1.0: no stored row, recomputed p 0.273866 (90% CI [-2.594, 2.189])
+  [info] TOST CU4c16 delta=2.0: no stored row, recomputed p 0.0987683 (90% CI [-2.594, 2.189])
+  [PASS] stats :: TOST CVAE delta=0.5 p 0.531885 vs 0.5318865092
+  [PASS] stats :: TOST CVAE delta=1.0 p 0.32409 vs 0.3240918635
+  [PASS] stats :: TOST CVAE delta=2.0 p 0.0827354 vs 0.08273587959
+
+== Layer 4: paper numbers vs recomputed ==
+  [PASS] paper :: 4-dp value 0.0666 recomputed 0.066587
+  [PASS] paper :: 4-dp value 0.0623 recomputed 0.062344
+  [PASS] paper :: 4-dp value 0.0620 recomputed 0.061964
+  [PASS] paper :: 4-dp value 0.0774 recomputed 0.077389
+  [PASS] paper :: 4-dp value 0.0720 recomputed 0.071955
+  [PASS] paper :: 4-dp value 0.0718 recomputed 0.071785
+  [PASS] paper :: 4-dp value 0.0959 recomputed 0.095921
+  [PASS] paper :: 4-dp value 0.0869 recomputed 0.086878
+  [PASS] paper :: 4-dp value 0.0844 recomputed 0.084387
+  [PASS] paper :: CU2 gain 9.4% 9.43
+  [PASS] paper :: CVAE Holm primary p 0.000128 1.277e-04
+
+==== TOTAL FAILURES: 0 ====

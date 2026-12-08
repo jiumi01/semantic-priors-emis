@@ -1,0 +1,3 @@
+[start] R5_s0_A  --cond A --n 4500 --seed 0 --steps 4000 --patience 2000 --eval_steps 250 --lr 0.001 --bs 32 --beta 0.001 --snr 30.0 --ex
+[done ] R5_s0_A test30 0.0664 in 172.6s
+[gate0] DRIFT on A: got 0.066359, expected 0.0662 (tol 1e-06); main sweep not started

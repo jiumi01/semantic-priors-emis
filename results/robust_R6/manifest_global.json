@@ -1,0 +1,34 @@
+{
+ "protocol": "results/PROTOCOL-R6-PCA\u9694\u79bb\u91cd\u7b97.md",
+ "version": "R6-v1.0",
+ "started": "2026-11-27T09:17:04",
+ "python": "3.11.15",
+ "argv": [
+  "code\\robust\\run_r6.py",
+  "--skip-gate0"
+ ],
+ "torch": "2.13.0+cu126",
+ "cuda": "12.6",
+ "gpu": "NVIDIA GeForce RTX 3080 Ti",
+ "code_sha256": {
+  "code/train/train_run.py": "c9e74672fa0a91c147ed0f7fee681cc70925bfbf2895938f901076c82e5243b1",
+  "code/models/condvae.py": "be0dafbf683adb80cc632c82edcfb83840cc027cdd7bf16f4553d7035294eff8",
+  "code/data/dataset.py": "e3bdac19f7ec88eb8efe003d033cc726c8b43ee2e93d9c13c723beca71299432",
+  "code/data/bp.py": "aaa83c761eccdb66135771433588f7dba60312ffd29488784f4a84aa2eb7b953",
+  "code/eval/metrics.py": "ece13b5d03c7f07108c53a410dd3c41a90316dfb84f019a490658636571ea383"
+ },
+ "data_sha256": {
+  "data/train_pool.npz": "b97c9b8514bcd13d1f1f2b66c7a34f9f98cad5e39868c5eac75c1044ea2bac50",
+  "data/val.npz": "55b90ae0f66219b68f9583fe8dbc74273faad12009113a2f634e8eaaf7de700e",
+  "data/test.npz": "3f8e0feccca500f18ceb4dbc161589021efb11a8a5d54002cc738a6cc21919d7",
+  "data/emb_clip32_train_pool.npy": "f0b934afeb214942f8ff650b46ed6ba6f6c52a1a0b0ad1c0b65ca2e346ba6efc",
+  "data/emb_clip32_val.npy": "08bab9ae2aff72434aa4112971d73804737bda1565cd3f131d5177cafbe41546",
+  "data/emb_clip32_test.npy": "108dec6b59f7157e86f9b1401c19530317369d7fac5d9e84b29e2fc34a5764e7",
+  "data/emb_struct_train_pool.npy": "0b56afeebce16d334b329adb7edbcfe3b67f3559e0144e8395ff8bf4c43a64f5",
+  "data/emb_struct_val.npy": "1aadf9b68422996c3e3db9b4b142de2fd9068d8b1d3b00b5f60d6c1a8342d540",
+  "data/emb_struct_test.npy": "12f722947f0b9a46ecca5459b9e51bda14705accb946d1def818834a50b613ed",
+  "data/emb_rand_train_pool.npy": "55a91ab115cfe90e9ac67b622808b03c93e68b1efb3090bd29ba3f31a96ddd52",
+  "data/emb_rand_val.npy": "0668abca34c4e4092e70759771f3c732629ab198587550051340f512689940cd",
+  "data/emb_rand_test.npy": "afb5df7a2b0bbeafdc13e0ee2e69c32324bf818bd7c4edcfdc01dace85c7963a"
+ }
+}

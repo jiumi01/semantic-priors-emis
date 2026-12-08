@@ -1,0 +1,17 @@
+{
+  "title": "Understanding Semantic Priors in Learning-Based Electromagnetic Inverse Scattering: Attribution, Adaptation, and Generalization",
+  "description": "<p>Data generation, forward solver, training, adaptation, evaluation and figure code for the accompanying article, together with the result files the tables and figures read and the checkpoints of the twenty-four primary runs.</p>",
+  "creators": [
+    {"name": "Wang, Longgang", "orcid": "0009-0008-1394-7953", "affiliation": "Luoyang Institute of Science and Technology"},
+    {"name": "Wang, Guoqiang", "affiliation": "Luoyang Institute of Science and Technology"},
+    {"name": "Li, Chuanfeng", "affiliation": "Luoyang Institute of Science and Technology"}
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["electromagnetic inverse scattering", "semantic prior",
+               "vision-language model", "conditional generative model",
+               "few-shot adaptation", "generalization"],
+  "related_identifiers": []
+}
