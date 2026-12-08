@@ -69,8 +69,9 @@ hit. `data/README.md` records the size of every generated array, so a rebuild ca
 be checked without re-downloading anything.
 
 Trained weights for the twenty-four primary runs are attached to the release
-rather than committed: `checkpoints_primary.zip` holds
-`results/robust_R6/runs/<run>/checkpoint.pt` for the six seeds and four
+rather than committed: `checkpoints_primary.zip` in
+[release v1.0.0](https://github.com/jiumi01/semantic-priors-emis/releases/tag/v1.0.0)
+holds `results/robust_R6/runs/<run>/checkpoint.pt` for the six seeds and four
 conditioning arms.
 
 ## Reproducing the paper
@@ -102,11 +103,10 @@ python code/figs/make_fig4_v2.py
 python code/figs/make_fig5_training.py
 ```
 
-`run_r6.py` is serial by default and accepts `--jobs N`; on the 3080 Ti a single
-arm takes about an hour, so the full six-seed grid is a overnight job. Every run
-lands in its own directory with `config.json`, `checkpoint.pt`, `metrics.csv`,
-`test_results.json` and `manifest.json`, instead of scattering files over
-`results/`.
+`run_r6.py` is serial by default and accepts `--jobs N`; the full six-seed grid
+carries the bulk of the compute. Every run lands in its own directory with
+`config.json`, `checkpoint.pt`, `metrics.csv`, `test_results.json` and
+`manifest.json`, instead of scattering files over `results/`.
 
 ## Where each result lives
 
