@@ -47,6 +47,6 @@ python code/data/gen_ood.py
 python code/data/bp.py --help
 ```
 
-`gen_dataset.py` runs the MoM forward solve on the GPU and takes a few minutes per
-thousand scenes on the 3080 Ti. `encode_text.py` needs the CLIP ViT-B/32 weights;
-`bp.py` produces the back-projection arrays used as the classical baseline.
+`gen_dataset.py` runs the MoM forward solve on the GPU and writes about 0.9 GB of
+arrays. `encode_text.py` needs the CLIP ViT-B/32 weights; `bp.py` produces the
+back-projection arrays used as the classical baseline.
