@@ -72,14 +72,14 @@ dfd121e18ceab7ae8ea9a1e7d14c6ed7  code/train/run_pilot.py
 203784324b3f80cf1424eb3f02a86f5f  code/train/train_occ.py
 542eb892092015df954a9008bdcbb372  code/train/train_run.py
 48fce38900e5dd5cb19cd93f35a14db5  code/train/train_unet_cond.py
-a50a018ce0d8e3dd8b6b95bf1ba880cc  data/README.md
+597996b85255af7ba1db45fe7ee5844d  data/README.md
 2e7ca0e5b41ce1c4d7869c6285c52a63  figs/fig1_framework.pdf
 3f1457e83f9ba51059883b9a3c073dc8  figs/fig2_label_efficiency.pdf
 5c3c0011317f6c476170f86b93b72cb2  figs/fig3_slot_ablation.pdf
 bb683c5f3483c61bb84b54b8339caae4  figs/fig4_resolution.pdf
 59da64f335ddd093eb3809c2db967f1f  figs/fig5_training.pdf
 0be16afd0332c89d32a179a3c8968ccc  LICENSE
-3647805ed60e5bdaebd7664063c2983d  README.md
+5be714f9ef141e3daec6eff478c6615d  README.md
 2c43d47a16b7036a95cae7425deee158  requirements.txt
 740cf4a0168eb67650b6ec903646879a  results/attr_groups_estS1.json
 f2961c448ff9a28761660b3cd3e3281d  results/attr_groups_estS2.json
