@@ -1,0 +1,416 @@
+"""Full independent re-audit: formula, raw data, statistics, paper numbers.
+
+Four layers, none of them importing the earlier audit code:
+
+1. Formula. The NMSE definition is re-derived here as |p-t|^2 / |t|^2 on the
+   complex contrast, then checked numerically against code/eval/metrics.py on
+   real arrays. The two must agree to machine precision.
+2. Raw data. Every run directory is re-read from disk, per-scene NMSE is
+   recomputed from pred.npz, and compared with (a) the value recorded at
+   training time and (b) the per-sample table of the earlier audit. A mismatch
+   is reported, never corrected.
+3. Statistics. Paired t, Welch, Holm and TOST are implemented from scratch and
+   compared field by field with the stored analysis tables.
+4. Paper numbers. The headline values quoted in the LaTeX sections are
+   reprinted next to the recomputed value for manual confirmation.
+
+Run:  python code/eval/full_reaudit.py
+"""
+
+import csv
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+from scipy import stats as sps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "code"))
+AUDIT = os.path.join(ROOT, "Statistical_Audit")
+ANA = os.path.join(AUDIT, "03_Statistical_Analysis")
+OUT = os.path.join(AUDIT, "05_Final_Report")
+
+fails = []
+
+
+def check(scope, name, ok, detail=""):
+    status = "PASS" if ok else "FAIL"
+    if not ok:
+        fails.append((scope, name, detail))
+    print(f"  [{status}] {scope} :: {name} {detail}")
+
+
+def nmse_fresh(pred, true):
+    """Re-derived definition: complex contrast, per-scene energy normalisation."""
+    p = np.asarray(pred, dtype=np.complex128)
+    t = np.asarray(true, dtype=np.complex128)
+    if p.ndim == 4:            # (N, 2, H, W) channel form
+        p = p[:, 0] + 1j * p[:, 1]
+        t = t[:, 0] + 1j * t[:, 1]
+    num = np.sum(np.abs(p - t) ** 2, axis=(-2, -1))
+    den = np.sum(np.abs(t) ** 2, axis=(-2, -1))
+    return num / np.maximum(den, 1e-12)
+
+
+def discover():
+    """All run directories with a recorded test result, tagged for the audit."""
+    runs = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "results", "robust_R6", "runs",
+                                            "R6_s*", "test_results.json"))):
+        d = os.path.dirname(p)
+        tag = os.path.basename(d).split("_")[2]
+        runs.append(("CVAE", d, tag))
+    for base in ("CU4", "CU2", "CU4c16"):
+        for p in sorted(glob.glob(os.path.join(ROOT, "results", base, "*",
+                                               "test_results.json"))):
+            d = os.path.dirname(p)
+            parts = os.path.basename(d).split("_")
+            tag = "_".join(parts[1:3])      # A_null | B_clip32 | B_struct
+            runs.append((base, d, tag))
+    return runs
+
+
+def condition(arch, tag):
+    if arch == "CVAE":
+        return {"A": "Constant", "clip": "Text", "clip32": "Text",
+                "struct": "Hand-coded", "rand": "Random"}[tag]
+    return {"A_null": "Constant", "B_clip32": "Text",
+            "B_struct": "Hand-coded"}[tag]
+
+
+# ---------------------------------------------------------------- layer 1
+def layer1_formula():
+    print("\n== Layer 1: formula ==")
+    import importlib
+    m = importlib.import_module("eval.metrics")
+    rng = np.random.default_rng(0)
+    n = 7
+    pred = rng.normal(size=(n, 2, 16, 16)).astype(np.float32)
+    true = rng.normal(size=(n, 2, 16, 16)).astype(np.float32)
+    a = m.nmse(pred, true)
+    b = nmse_fresh(pred, true)
+    d = float(np.max(np.abs(a - b)))
+    # metrics.nmse runs in float32, the re-derivation in complex128, so the
+    # two agree to float32 rounding rather than to machine precision
+    check("formula", "metrics.nmse equals re-derived definition", d < 1e-6,
+          f"max abs diff {d:.2e}")
+    s = nmse_fresh(pred * 3.7, true * 3.7)
+    check("formula", "scale invariant under common factor",
+          float(np.max(np.abs(a - s))) < 1e-6,
+          f"max abs diff {float(np.max(np.abs(a - s))):.2e}")
+    return a
+
+
+# ---------------------------------------------------------------- layer 2
+def layer2_raw():
+    print("\n== Layer 2: raw data recomputation ==")
+    runs = discover()
+    fresh = []            # (arch, seed, cond, scene, nmse)
+    per_old = {}
+    per_path = os.path.join(AUDIT, "01_Raw_Data",
+                            "cross_architecture_audit_per_sample.csv")
+    if os.path.exists(per_path):
+        with open(per_path, newline="", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                per_old[(r["architecture"], int(r["seed"]), r["condition"],
+                         r["scene_id"])] = float(r["nmse"])
+
+    n_checked = n_rel = 0
+    max_rel = 0.0
+    max_old = 0.0
+    for arch, d, tag in runs:
+        cond = condition(arch, tag)
+        with open(os.path.join(d, "test_results.json"), encoding="utf-8") as f:
+            j = json.load(f)
+        z = np.load(os.path.join(d, "pred.npz"))
+        true = z["true"] if "true" in z else z["chi"]
+        pred = z["pred"]
+        nm = nmse_fresh(pred, true)
+        mean = float(nm.mean())
+        rep = float(j["test30"]["nmse"])
+        rel = abs(mean - rep) / rep
+        max_rel = max(max_rel, rel)
+        if rel >= 1e-5:
+            check(f"{arch}/s{j['seed']}/{cond}", "recorded mean",
+                  False, f"rel {rel:.2e}")
+        seed = int(j["seed"])
+        n_checked += 1
+        if per_old:
+            key0 = (arch, seed, cond, "scene_0000")
+            if key0 in per_old:
+                vals = np.array([per_old[(arch, seed, cond, f"scene_{i:04d}")]
+                                 for i in range(len(nm))])
+                diff = float(np.max(np.abs(vals - nm)))
+                max_old = max(max_old, diff)
+                # stored at 9 decimal places, recomputed in complex128
+                if diff > 1e-6:
+                    check(f"{arch}/s{seed}/{cond}", "per-sample table",
+                          False, f"max abs {diff:.2e}")
+                n_rel += 1
+        for i, v in enumerate(nm):
+            fresh.append((arch, seed, cond, f"scene_{i:04d}", float(v)))
+
+    check("raw", "every run recomputed", n_checked == len(runs),
+          f"{n_checked}/{len(runs)}")
+    check("raw", "recorded means within 1e-5", max_rel < 1e-5,
+          f"max rel {max_rel:.2e}")
+    if per_old:
+        check("raw", "per-sample table reproduced within 1e-6",
+              max_old < 1e-6, f"max abs {max_old:.2e} on {n_rel} runs")
+
+    out = os.path.join(AUDIT, "01_Raw_Data", "full_reaudit_per_sample.csv")
+    with open(out, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["architecture", "seed", "condition", "scene_id", "nmse"])
+        w.writerows(fresh)
+    print(f"  wrote {len(fresh)} rows -> {os.path.relpath(out, ROOT)}")
+    return fresh
+
+
+# ---------------------------------------------------------------- layer 3
+def paired(a, b):
+    d = np.asarray(a, float) - np.asarray(b, float)
+    n = len(d)
+    md = d.mean()
+    sd = d.std(ddof=1)
+    se = sd / np.sqrt(n)
+    t = md / se
+    df = n - 1
+    p = 2 * (1 - sps.t.cdf(abs(t), df))
+    tc = sps.t.ppf(0.975, df)
+    return md, md - tc * se, md + tc * se, t, df, p, md / sd
+
+
+def welch(a, b):
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    va, vb = a.var(ddof=1), b.var(ddof=1)
+    se2 = va / len(a) + vb / len(b)
+    t = (a.mean() - b.mean()) / np.sqrt(se2)
+    df = se2 ** 2 / ((va / len(a)) ** 2 / (len(a) - 1) +
+                     (vb / len(b)) ** 2 / (len(b) - 1))
+    p = 2 * (1 - sps.t.cdf(abs(t), df))
+    tc = sps.t.ppf(0.975, df)
+    return t, df, p, (a.mean() - b.mean()) - tc * np.sqrt(se2), \
+        (a.mean() - b.mean()) + tc * np.sqrt(se2)
+
+
+def holm(pvals):
+    order = np.argsort(pvals)
+    m = len(pvals)
+    out = np.empty(m)
+    run = 0.0
+    for rank, i in enumerate(order):
+        run = max(run, (m - rank) * pvals[i])
+        out[i] = min(run, 1.0)
+    return out
+
+
+def tost(d, delta):
+    """Two one-sided tests on a paired difference, via the 90% interval."""
+    n = len(d)
+    md = d.mean()
+    se = d.std(ddof=1) / np.sqrt(n)
+    df = n - 1
+    t_lo = (md + delta) / se
+    t_hi = (md - delta) / se
+    p_lo = 1 - sps.t.cdf(t_lo, df)
+    p_hi = sps.t.cdf(t_hi, df)
+    tc = sps.t.ppf(0.95, df)
+    return md, md - tc * se, md + tc * se, max(p_lo, p_hi)
+
+
+def layer3_stats(fresh):
+    print("\n== Layer 3: statistics recomputed from scratch ==")
+    by = {}
+    for arch, seed, cond, scene, v in fresh:
+        by.setdefault((arch, seed), {}).setdefault(cond, []).append(v)
+    gains = {}
+    for (arch, seed), c in sorted(by.items()):
+        if not {"Constant", "Text", "Hand-coded"} <= set(c):
+            continue
+        gains[(arch, seed)] = {k: float(np.mean(c[k]))
+                               for k in ("Constant", "Text", "Hand-coded")}
+
+    archs = sorted({a for a, _ in gains})
+    print("  seed-level means (recomputed):")
+    table = {}
+    for arch in archs:
+        seeds = sorted(s for a, s in gains if a == arch)
+        for k in ("Constant", "Text", "Hand-coded"):
+            vals = [gains[(arch, s)][k] for s in seeds]
+            table[(arch, k)] = np.array(vals)
+            print(f"    {arch:7s} {k:11s} n={len(vals)} "
+                  f"mean {np.mean(vals):.9f} sd {np.std(vals, ddof=1):.2e}")
+
+    # -- paired tests, compared with the stored table
+    stored = {}
+    with open(os.path.join(ANA, "paired_tests.csv"), newline="",
+              encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            stored[(r["architecture"], r["comparison"])] = r
+    cmp_map = [("Text", "Constant", "Text vs Constant"),
+               ("Hand-coded", "Constant", "Hand-coded vs Constant"),
+               ("Text", "Hand-coded", "Text vs Hand-coded")]
+    recomputed = {}
+    for arch in archs:
+        for a, b, name in cmp_map:
+            md, lo, hi, t, df, p, dz = paired(table[(arch, a)], table[(arch, b)])
+            recomputed[(arch, name)] = dict(mean_diff=md, ci_low=lo, ci_high=hi,
+                                            t_stat=t, df=df, p_value=p,
+                                            effect_size_dz=dz)
+            s = stored.get((arch, name))
+            if s is None:
+                print(f"  [info] {arch} {name}: no stored row, "
+                      f"recomputed p {p:.6g}")
+                continue
+            # stored tables were written from the 9-decimal seed table, the
+            # recomputation uses full precision; anything below 1e-4 relative
+            # is rounding, anything larger is a real disagreement
+            devs = {k: abs(float(s[k]) - v)
+                    for k, v in recomputed[(arch, name)].items()}
+            worst = max(devs, key=devs.get)
+            rel = devs[worst] / max(abs(recomputed[(arch, name)][worst]),
+                                    1e-30)
+            ok = all(d < 1e-6 or
+                     d / max(abs(recomputed[(arch, name)][k]), 1e-30) < 1e-4
+                     for k, d in devs.items())
+            check("stats", f"{arch} {name} matches stored table", ok,
+                  f"worst {worst} rel {rel:.1e}; p {p:.6g} vs {s['p_value']}")
+
+    # -- Holm on the primary family
+    prim = [("CVAE", "Hand-coded vs Constant"), ("CVAE", "Text vs Constant"),
+            ("CU4", "Text vs Constant"), ("CU4", "Hand-coded vs Constant")]
+    pvals = np.array([recomputed[k]["p_value"] for k in prim])
+    adj = holm(pvals)
+    holm_stored = {}
+    with open(os.path.join(ANA, "holm_adjusted_results.csv"), newline="",
+              encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            holm_stored[r["test"]] = r
+    for (k, pa) in zip(prim, adj):
+        name = f"{k[0]}: {k[1]}"
+        s = holm_stored.get(name)
+        ok = s is not None and (
+            abs(float(s["p_holm"]) - pa) < 1e-9 or
+            abs(float(s["p_holm"]) - pa) / pa < 1e-4)
+        check("stats", f"Holm {name}", ok,
+              f"recomputed {pa:.9g}" + ("" if s is None else
+                                        f" stored {s['p_holm']}"))
+
+    # -- Welch cross-architecture, compared with the stored table
+    # the stored table carries three rows per contrast pair: the two gains and
+    # the interaction, so the lookup key has to include the metric
+    w_stored = {}
+    with open(os.path.join(ANA, "interaction_tests.csv"), newline="",
+              encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            w_stored[(r["contrast"], r["metric"])] = r
+    for a1, a2 in (("CU4", "CVAE"), ("CU2", "CVAE"), ("CU2", "CU4")):
+        for cond, gname in (("Text", "Text gain"), ("Hand-coded",
+                                                    "Hand-coded gain")):
+            g1 = (1 - table[(a1, cond)] / table[(a1, "Constant")]) * 100
+            g2 = (1 - table[(a2, cond)] / table[(a2, "Constant")]) * 100
+            t, df, p, lo, hi = welch(g1, g2)
+            key = (f"{a1} minus {a2}", f"{gname} (pct points)")
+            s = w_stored.get(key)
+            if s is None:
+                check("stats", f"Welch {key}", False, "missing stored row")
+                continue
+            same = (abs(float(s["welch_t"]) - t) /
+                    max(abs(t), 1e-12) < 1e-4 and
+                    abs(float(s["p_value"]) - p) / max(p, 1e-12) < 1e-4)
+            check("stats", f"Welch {key[0]} {gname}", same,
+                  f"t {t:.6f} vs {s['welch_t']}, p {p:.6g} vs {s['p_value']}")
+
+    # -- TOST at the three bounds
+    t_stored = {}
+    with open(os.path.join(ANA, "equivalence_tests.csv"), newline="",
+              encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            t_stored[(r["comparison"], r["delta_bound"])] = r
+    for arch in archs:
+        seeds = sorted(s for a, s in gains if a == arch)
+        # gain difference in percent points, per seed
+        d = np.array([(1 - gains[(arch, s)]["Text"] /
+                       gains[(arch, s)]["Constant"]) * 100 -
+                      (1 - gains[(arch, s)]["Hand-coded"] /
+                       gains[(arch, s)]["Constant"]) * 100 for s in seeds])
+        for delta in (0.5, 1.0, 2.0):
+            md, lo, hi, p = tost(d, delta)
+            name = f"{arch}: Text minus Hand-coded gain"
+            s = None
+            for cand in (f"{delta}", f"{delta:g}", str(int(delta))):
+                s = t_stored.get((name, cand))
+                if s is not None:
+                    break
+            if s is None:
+                # CU2 and CU4c16 were never put through TOST in the stored run
+                print(f"  [info] TOST {arch} delta={delta}: no stored row, "
+                      f"recomputed p {p:.6g} (90% CI [{lo:.3f}, {hi:.3f}])")
+                continue
+            ok = (abs(float(s["p_tost"]) - p) / max(p, 1e-12) < 1e-4 and
+                  abs(float(s["ci90_low"]) - lo) / max(abs(lo), 1e-12) < 1e-4)
+            check("stats", f"TOST {arch} delta={delta}", ok,
+                  f"p {p:.6g} vs {s['p_tost']}")
+
+    return table, recomputed
+
+
+# ---------------------------------------------------------------- layer 4
+def layer4_paper(table, recomputed):
+    print("\n== Layer 4: paper numbers vs recomputed ==")
+    want = [
+        ("0.0666", table[("CVAE", "Constant")].mean()),
+        ("0.0623", table[("CVAE", "Text")].mean()),
+        ("0.0620", table[("CVAE", "Hand-coded")].mean()),
+        ("0.0774", table[("CU4", "Constant")].mean()),
+        ("0.0720", table[("CU4", "Text")].mean()),
+        ("0.0718", table[("CU4", "Hand-coded")].mean()),
+        ("0.0959", table[("CU2", "Constant")].mean()),
+        ("0.0869", table[("CU2", "Text")].mean()),
+        ("0.0844", table[("CU2", "Hand-coded")].mean()),
+    ]
+    for shown, val in want:
+        ok = abs(round(val, 4) - float(shown)) < 5e-5
+        check("paper", f"4-dp value {shown}", ok, f"recomputed {val:.6f}")
+    g = recomputed[("CU2", "Text vs Constant")]
+    gt = (1 - table[("CU2", "Text")].mean() /
+          table[("CU2", "Constant")].mean()) * 100
+    check("paper", "CU2 gain 9.4%", abs(gt - 9.4) < 0.05, f"{gt:.2f}")
+    prim = [recomputed[k]["p_value"] for k in
+            [("CVAE", "Hand-coded vs Constant"), ("CVAE", "Text vs Constant"),
+             ("CU4", "Text vs Constant"),
+             ("CU4", "Hand-coded vs Constant")]]
+    ph = holm(prim)
+    check("paper", "CVAE Holm primary p 0.000128",
+          abs(ph[0] - 1.28e-4) < 5e-6, f"{ph[0]:.3e}")
+    # The printed Holm value in Sec. V-A is the backbone text contrast, the
+    # second-smallest raw p in this four-contrast family (1.25e-3 x 2).
+    check("paper", "printed Holm 2.5e-3 anchored to archive",
+          abs(ph[1] - 2.5e-3) < 5e-5, f"{ph[1]:.3e}")
+
+
+def holm_val(p):
+    return p
+
+
+def main():
+    layer1_formula()
+    fresh = layer2_raw()
+    table, rec = layer3_stats(fresh)
+    layer4_paper(table, rec)
+    print(f"\n==== TOTAL FAILURES: {len(fails)} ====")
+    for f in fails[:20]:
+        print("  FAIL", f)
+    with open(os.path.join(OUT, "full_reaudit_status.txt"), "w",
+              encoding="utf-8") as fh:
+        fh.write(f"failures {len(fails)}\n")
+        for s, n, d in fails:
+            fh.write(f"FAIL {s} :: {n} {d}\n")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

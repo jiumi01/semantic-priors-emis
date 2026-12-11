@@ -28,7 +28,7 @@ N_GRID = 64
 N_TX, N_RX = 16, 32
 
 
-def build(split, n, seed, out_dir):
+def build(split, n, seed, out_dir, chi_sign=-1):
     rng = np.random.default_rng(seed)
     mom = MoM2D(n=N_GRID, n_tx=N_TX, n_rx=N_RX, rx_phase=np.pi / N_RX)
     fwd = MoM2DTorch(mom, dtype=torch.complex64)
@@ -36,7 +36,7 @@ def build(split, n, seed, out_dir):
     chis, masks, covs, ess, texts, metas = [], [], [], [], [], []
     t0 = time.time()
     for i in range(n):
-        sc = build_scene(rng, mom.X, mom.Y, mom.h, mom.L)
+        sc = build_scene(rng, mom.X, mom.Y, mom.h, mom.L, chi_sign=chi_sign)
         if sc is None:
             continue
         chi, mask, cov, meta = sc
@@ -92,12 +92,14 @@ def main():
     ap.add_argument("--split", default="all", choices=["train_pool", "val", "test", "all"])
     ap.add_argument("--n", type=int, default=0, help="override sample count, for smoke tests")
     ap.add_argument("--out", default=os.path.join(ROOT, "data"))
+    ap.add_argument("--chi_sign", type=int, default=-1, choices=[1, -1],
+                    help="-1 = released record (absorptive/passive under -j/4 H0^(1)); +1 = active (emitting) counterpart")
     a = ap.parse_args()
     plan = {"train_pool": (4500, 1001), "val": (500, 1002), "test": (1000, 1003)}
     if a.split != "all":
         plan = {a.split: plan[a.split]}
     for split, (n, seed) in plan.items():
-        build(split, a.n or n, seed, a.out)
+        build(split, a.n or n, seed, a.out, a.chi_sign)
 
 
 if __name__ == "__main__":

@@ -70,5 +70,7 @@
   [PASS] paper :: 4-dp value 0.0844 recomputed 0.084387
   [PASS] paper :: CU2 gain 9.4% 9.43
   [PASS] paper :: CVAE Holm primary p 0.000128 1.277e-04
+  [PASS] paper :: printed Holm 2.5e-3 anchored to archive 2.498e-03
 
 ==== TOTAL FAILURES: 0 ====
+RC=0

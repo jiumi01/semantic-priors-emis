@@ -1,0 +1,18 @@
+# Normalise text files to LF in the repository and on every checkout, so that
+# the MD5 values in MANIFEST-md5.txt match on Windows, Linux and macOS.
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.log text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.zip binary
+*.npz binary
+*.npy binary
+*.pt binary
+*.png binary
+*.pdf binary

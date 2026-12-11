@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article it accompanies."
-title: "Understanding Semantic Priors in Learning-Based Electromagnetic Inverse Scattering: Attribution, Adaptation, and Generalization"
+title: "Semantic Conditioning in Electromagnetic Inverse Scattering: Attribution, Deployment Limitations, and Generalization Boundaries"
 abstract: >-
   Code, configuration files and result files for a study that attributes the
   gain of a pretrained vision-language caption in conditional generative
@@ -10,15 +10,19 @@ authors:
   - family-names: Wang
     given-names: Longgang
     orcid: "https://orcid.org/0009-0008-1394-7953"
-    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    affiliation: "School of Computer Science and Internet of Things, Luoyang Institute of Science and Technology, Luoyang 471023, China"
     email: longgangwang@lit.edu.cn
+  - family-names: Guo
+    given-names: Haifeng
+    affiliation: "Beijing Tuzhi Huaqing Intelligent Technology Co., Ltd., Beijing, China"
+    email: guohaifeng868@163.com
   - family-names: Wang
     given-names: Guoqiang
-    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    affiliation: "School of Computer Science and Internet of Things, Luoyang Institute of Science and Technology, Luoyang 471023, China"
     email: wgq@lit.edu.cn
   - family-names: Li
     given-names: Chuanfeng
-    affiliation: "School of Computer Science, Luoyang Institute of Science and Technology, Luoyang 471023, China"
+    affiliation: "School of Computer Science and Internet of Things, Luoyang Institute of Science and Technology, Luoyang 471023, China"
     email: lcf@lit.edu.cn
 version: 1.0.0
 date-released: "2026-12-07"

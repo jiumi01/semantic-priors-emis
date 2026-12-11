@@ -168,12 +168,17 @@ spread = max(max(c[k] for c in caps) - min(c[k] for c in caps) for k in ("count"
 check("caption acc spread <= 3.2 points", spread <= 3.2 + 1e-9, f"{spread:.1f} pt")
 
 CONST = 0.0675
+CONST6 = [0.0675, 0.0673, 0.0660, 0.0647, 0.0662, 0.0680]
 ests = [T30(n) for n in ("R6est_B_4500_0.json", "R6est_B_4500_1.json", "R6est_B_4500_2.json",
                          "R6estS1_B_4500_1.json", "R6estS2_B_4500_2.json")]
 m = st.mean(ests)
 check("deployment est 0.0666 over five runs", approx(m, 0.0666, 5e-5), f"{m:.4f}")
 check("deployment est sd 0.0004", approx(st.stdev(ests), 0.0004, 1e-4), f"{st.stdev(ests):.4f}")
-check("deployment retention 1.3%", approx((CONST - m) / CONST * 100, 1.3, 0.05),
+check("deployment vs six-run constant, percent",
+      approx((st.mean(CONST6) - m) / st.mean(CONST6) * 100, 0.0, 0.02),
+      f"{(st.mean(CONST6) - m) / st.mean(CONST6) * 100:.3f}%")
+check("deployment seed-0 read, percent (legacy)",
+      approx((CONST - m) / CONST * 100, 1.31, 0.02),
       f"{(CONST - m) / CONST * 100:.2f}%")
 check("deployment runs within 0.0660-0.0670",
       approx(min(ests), 0.0660, 5e-5) and approx(max(ests), 0.0670, 5e-5),

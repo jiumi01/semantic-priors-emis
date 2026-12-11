@@ -23,7 +23,7 @@ import matplotlib.patheffects as pe
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(CODE)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, r"C:\Users\up\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\matplotlib\scripts")
 
 from ieee_style import apply_ieee_style, save_fig
 
@@ -84,7 +84,7 @@ def main():
     ax.errorbar(xx, vv, yerr=errs, fmt="-o", color="#0072B2", ms=4.4, lw=1.3,
                 mfc="white", mew=1.0, capsize=1.9, elinewidth=0.7, zorder=4)
     ax.axhline(base, color="0.55", ls=(0, (5, 2)), lw=0.8, zorder=2)
-    ax.set_ylim(0.0, 0.082)
+    ax.set_ylim(0.0, 0.092)
     ax.set_yticks([0.0, 0.02, 0.04, 0.06, 0.08])
     ax.set_yticklabels(["0", "0.02", "0.04", "0.06", "0.08"], fontsize=8.0)
     ax.set_xticks(xx)
@@ -100,12 +100,12 @@ def main():
         ax.spines[s].set_visible(False)
     ax.tick_params(top=False, right=False, length=2.0, width=0.6, pad=1.5)
     ax.axvspan(4.05, 4.95, color="#D55E00", alpha=0.07, lw=0)
-    ax.text(4.50, 0.0300, "observed\ntransition", fontsize=7.0, color="#8a3b00",
-            ha="center", va="center", linespacing=1.05)
+    ax.text(4.50, 0.0035, "observed\ntransition", fontsize=6.4, color="#8a3b00",
+            ha="center", va="bottom", linespacing=1.0)
     for i, v in enumerate(vv):
-        ax.annotate("%.4f" % v, xy=(xx[i], v), xytext=(0, (-5.5 if i < 6 else 6.0)),
-                    textcoords="offset points", ha="center",
-                    va=("top" if i < 6 else "bottom"), fontsize=8.0, color="0.15",
+        ax.annotate("%.4f" % v, xy=(xx[i], v), xytext=(0, 4.5),
+                    textcoords="offset points", ha="center", va="bottom",
+                    fontsize=8.0, color="0.15",
                     bbox=dict(boxstyle="square,pad=0.05", fc="white", ec="none"), zorder=6)
     ax.text(0.02, 0.06, "(a)", transform=ax.transAxes, fontsize=9.0, ha="left", va="bottom")
 

@@ -1,8 +1,9 @@
 {
-  "title": "Understanding Semantic Priors in Learning-Based Electromagnetic Inverse Scattering: Attribution, Adaptation, and Generalization",
+  "title": "Semantic Conditioning in Electromagnetic Inverse Scattering: Attribution, Deployment Limitations, and Generalization Boundaries",
   "description": "<p>Data generation, forward solver, training, adaptation, evaluation and figure code for the accompanying article, together with the result files the tables and figures read and the checkpoints of the twenty-four primary runs.</p>",
   "creators": [
     {"name": "Wang, Longgang", "orcid": "0009-0008-1394-7953", "affiliation": "Luoyang Institute of Science and Technology"},
+    {"name": "Guo, Haifeng", "affiliation": "Beijing Tuzhi Huaqing Intelligent Technology Co., Ltd.", "comment": "corresponding author"},
     {"name": "Wang, Guoqiang", "affiliation": "Luoyang Institute of Science and Technology"},
     {"name": "Li, Chuanfeng", "affiliation": "Luoyang Institute of Science and Technology"}
   ],

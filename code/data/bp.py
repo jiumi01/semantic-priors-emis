@@ -69,6 +69,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits", default="train_pool,val,test")
     a = ap.parse_args()
+    out_dir = os.environ.get("SEM_DATA_DIR") or os.path.join(ROOT, "data")
     ref = None
     for split in a.splits.split(","):
         d, meta = load_split(split)
@@ -78,7 +79,7 @@ def main():
         if ref is None:
             ref = float(np.percentile(np.abs(bp), 99))
         bp = bp / ref
-        np.savez(os.path.join(ROOT, "data", f"bp_{split}.npz"),
+        np.savez(os.path.join(out_dir, f"bp_{split}.npz"),
                  bp_re=bp.real.astype(np.float32),
                  bp_im=bp.imag.astype(np.float32),
                  ref=np.float32(ref))
@@ -90,7 +91,7 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     d, _ = load_split("test")
-    bp = np.load(os.path.join(ROOT, "data", "bp_test.npz"))
+    bp = np.load(os.path.join(out_dir, "bp_test.npz"))
     chi = d["chi_re"] + 1j * d["chi_im"]
     rows, cols = 3, 4
     fig, axes = plt.subplots(rows, cols * 2, figsize=(15, 8.4))

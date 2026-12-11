@@ -29,7 +29,9 @@ IMG_SIZE = 224
 
 
 def load_split(split, root=None):
-    root = root or os.path.join(ROOT, "data")
+    """Reads data/<split>.npz.  SEM_DATA_DIR retargets the whole repository at a
+    regenerated dataset without touching the released copies under data/."""
+    root = root or os.environ.get("SEM_DATA_DIR") or os.path.join(ROOT, "data")
     d = np.load(os.path.join(root, f"{split}.npz"))
     with open(os.path.join(root, f"meta_{split}.json"), encoding="utf-8") as f:
         meta = json.load(f)

@@ -240,8 +240,12 @@ def main():
           [nmse("R6est_B_4500_2.json"), nmse("R6estS1_B_4500_1.json"),
            nmse("R6estS2_B_4500_2.json")]
     check("deployed estimator mean", float(np.mean(est)), 0.0666, 1e-4)
-    check("deployed retention, percent",
-          float((pre_s0 - np.mean(est)) / pre_s0 * 100), 1.3, 0.1)
+    # The reported comparator is the six-run constant mean, not the seed-0 checkpoint:
+    # the deployment runs are retrained from scratch and are not paired with seed 0.
+    check("deployed vs constant mean, percent",
+          float((np.mean(A) - np.mean(est)) / np.mean(A) * 100), 0.0, 0.06)
+    check("seed-0 read, percent (legacy, not reported)",
+          float((pre_s0 - np.mean(est)) / pre_s0 * 100), 1.25, 0.02)
 
     # ---- report
     bad = [r for r in ROWS if not r[4]]

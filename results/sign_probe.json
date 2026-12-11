@@ -1,0 +1,52 @@
+{
+  "check": "sign_convention",
+  "kernel": "-j/4 H0^(1) k0^2 h^2",
+  "trial": "disc r=0.25 lambda, Re(chi)=0.5",
+  "grid": 64,
+  "probes": {
+    "radiation": "outward flux, scattered field, r=0.9 lambda",
+    "absorption": "net outward flux, total field, r=0.8 lambda",
+    "volume": "Im(chi) Int |E|^2 over the object"
+  },
+  "radiation": {
+    "ImPos": {
+      "outward_flux": 0.4093953674780711,
+      "flux_over_power": 5.661748362465291
+    },
+    "ImNeg": {
+      "outward_flux": 0.1849324567999265,
+      "flux_over_power": 5.653107585012857
+    }
+  },
+  "absorption": {
+    "lossless": {
+      "net_outward_flux": 5.6183169228063434e-11,
+      "volume": 0.0,
+      "ratio": null
+    },
+    "ImPos": {
+      "net_outward_flux": 0.3287725585700846,
+      "volume": 0.05235881374389965,
+      "ratio": 6.27922091929346
+    },
+    "ImNeg": {
+      "net_outward_flux": -0.1711278323693347,
+      "volume": -0.027253033954159574,
+      "ratio": 6.279221339436075
+    },
+    "ImPos_0.1": {
+      "net_outward_flux": 0.1347922798725305,
+      "volume": 0.0214664015066737,
+      "ratio": 6.279221034351047
+    },
+    "ImNeg_0.1": {
+      "net_outward_flux": -0.09775013874894434,
+      "volume": -0.015567239153656718,
+      "ratio": 6.279221240458877
+    }
+  },
+  "loss_is_negative_im": true,
+  "floor": 5.6183169228063434e-11,
+  "margin": 3045891406.991981,
+  "note": "the scattered field radiates outward, so -j/4 H0^(1) is the outgoing kernel under exp(-j w t).  With that kernel (lap + k0^2)G = +delta, so the solved equation is (lap + k0^2)E = k0^2 chi E and the medium has permittivity 1 - chi; a passive medium therefore has Im(chi) < 0, which returns a negative net outward flux.  The estimator is calibrated on a line source, which returns a positive value."
+}

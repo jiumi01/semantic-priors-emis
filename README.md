@@ -1,17 +1,18 @@
-# Semantic priors in learning-based electromagnetic inverse scattering
+# Semantic conditioning in electromagnetic inverse scattering
 
 Code, configuration files and result files for
 
-> L. Wang, G. Wang, C. Li, *Understanding Semantic Priors in Learning-Based
-> Electromagnetic Inverse Scattering: Attribution, Adaptation, and
-> Generalization*, submitted to **IEEE Open Journal of Antennas and Propagation**.
+> L. Wang, H. Guo, G. Wang, C. Li, *Semantic Conditioning in Electromagnetic
+> Inverse Scattering: Attribution, Deployment Limitations, and Generalization
+> Boundaries*, submitted to **IEEE Open Journal of Antennas and Propagation**.
+> H. Guo is the corresponding author (guohaifeng868@163.com).
 
 The study asks what a pretrained vision-language caption actually contributes to
 a conditional generative solver for two-dimensional full-wave inverse scattering,
-and answers it in three steps: an attribution of the gain to the three attributes
-the caption carries, an adaptation route that fits the frozen text branch to a
-handful of labels, and a generalization check across architectures, shapes and
-contrast levels.
+and answers it in three steps: an attribution of the gain to the structured
+content of the four attributes the caption carries, an adaptation route that
+fits the conditioner to a handful of labels, and a generalization check across
+architectures, shapes and contrast levels.
 
 ## Layout
 
@@ -35,7 +36,16 @@ python -m pip install -r requirements.txt
 
 The published runs used Python 3.11, PyTorch 2.13 (CUDA 12.6) and NumPy/SciPy on
 an NVIDIA RTX 3080 Ti with 12 GB. Training needs the GPU; evaluation, the
-statistical controls and all figure generation are CPU-only.
+statistical controls and all figure generation are CPU-only. The SSIM probe and
+`eval/full_reaudit.py` import `skimage.metrics.structural_similarity`, so
+`scikit-image` is listed in `requirements.txt` and must be installed for those
+two scripts; without it `full_reaudit.py` exits with `ModuleNotFoundError` at
+import time. The Fresnel zero-shot probe (`eval/fresnel_zero_shot.py`) reads the
+`.exp` files of the Institut Fresnel 2D dataset through `fresnel_io.py`; set the
+`FRESNEL_CODE` environment variable to the directory containing that module and
+the data (its default is a local absolute path from the generating machine and
+must be overridden on a clean clone). Fresnel data are not redistributed here;
+the probe's configuration, ground-truth builder and per-case archives are.
 
 ## Data
 
@@ -44,9 +54,12 @@ nothing large is stored here.
 
 | split | scenes | seed | role |
 |-------|--------|------|------|
-| `train_pool` | 4500 | 1001 | training pool |
-| `val` | 1000 | 1002 | model selection |
+| `train_pool` | 4500 | 1001 | training pool (4450 pretraining + 50 adaptation) |
+| `val` | 500 | 1002 | model selection |
 | `test` | 1000 | 1003 | all reported numbers |
+
+The validation split contains 500 scenes; the 1000-scene split is the test set.
+The counts and seeds above match `data/meta_{train_pool,val,test}.json`.
 
 Each scene is a 64 x 64 complex contrast on a 2 m domain at lambda = 1 m
 (k0 = 2*pi), probed by 16 transmitters and 32 receivers on a circle of radius
@@ -96,6 +109,10 @@ python code/eval/perm_control.py        # permutation null
 python code/eval/replication_analysis.py
 python code/eval/ood_breakdown.py
 python code/eval/shape_swap.py
+python code/eval/sign_probe.py              # Poynting-flux sign of Im(chi)
+python code/eval/mie_check.py               # closed-form cylinder vs MoM
+python code/eval/deployment_bootstrap.py     # predictor-clustered deployment bound
+python code/eval/final_audit.py              # final cross-document audit
 
 python code/figs/fig2_complex_nmse.py
 python code/figs/make_fig3_slot.py
@@ -119,13 +136,46 @@ carries the bulk of the compute. Every run lands in its own directory with
 | predicted-caption condition | `results/R6est_B_4500_*.json`, `results/caption_est*.json` |
 | slot intervention, Fig. 4 | `results/R6slot_{loc,shape,count,contrast}_B_4500_*.json` |
 | two- and four-stage baselines | `results/CU2_*.json`, `results/CU4_*.json` |
+| seed-level audit table | `results/audit/seed_level.csv` (72 rows: CVAE 6 seeds, CU4/CU2 8 each) |
+| forward-model sign check | `results/sign_probe.json`, `code/eval/sign_probe.py`, `code/eval/mie_check.py`, `results/mie_check.json` |
+| passive-sign replication | `results/signreplication/SIGNP_s{0,1,2}_{A,B}_4500_*.json` (data and weights regenerated with `--chi-sign +1`) |
+| deployment bound | `code/eval/deployment_bootstrap.py` (three-predictor clustered bootstrap) |
+| equal-volume C919 control | `results/c919/C919_{A,B}_919_*.json` |
+| cross-fitted deployment arm | `results/R6oof_B_4500_*.json`, `results/R6oofS1_*.json`, `results/R6oofS2_*.json` |
 | contrast sweep | `results/N7_ood_contrast.json` |
 | permutation null | `results/N1_perm_*.json` |
 | training curves, Fig. 2 | `results/*_train_log.csv` |
 
 Every `*_config.json` records the full argument vector of the run that produced
 the neighbouring result file, so a reported number can be traced back to the
-command and seed that generated it.
+command and seed that generated it. Where a configuration predates the
+recording of `emb_tag` and `pca_fit_tag`, the `command` field of the
+neighbouring `manifest.json` is the authority for the condition and the
+embedding.
+
+## Cross-fitted deployment arm
+
+The deployment arm of the paper trains the generator on captions that the
+predictor produced for scenes it had already seen. `code/train/caption_oof.py`
+removes that asymmetry: it splits the 4450 pretraining scenes into one fixed set
+of five folds, trains a predictor on four folds and writes the captions of the
+fifth, so every training caption comes from a model that never saw its scene.
+The validation and test captions, and the projection basis, stay at the values
+the in-sample arm used.
+
+```
+python code/train/caption_oof.py --seed 0        # writes data/emb_oof_*.npy
+python code/train/train_run.py --cond B --n 4500 --steps 4000 --exclude_n 50 \
+       --emb_tag oof --pca_fit_tag est --tag R6oof --seed 0
+python code/eval/review3_oof.py                  # five paired differences and the intervals
+```
+
+`review3_oof.py` reads the archived result files and prints the four arms, the
+paired and the Welch intervals, and the retention of the oracle gain. The five
+deployment runs (`R6oof`, `R6oofS1`, `R6oofS2`) and the six in-sample runs they
+are compared against are stored, so the table can be rebuilt without retraining
+the backbone; the per-scene predictions are regenerated by the scripts from the
+archived configurations.
 
 ## Verification
 
@@ -138,13 +188,52 @@ python code/eval/closure_check.py         # cross-file consistency of the report
 
 Both read only `results/`, so they run on a fresh clone with the result files in
 place; neither needs the data arrays or the checkpoints. On the published deposit
-they report 99/99 and 0 failures respectively. `presubmission_audit.py` exits
+they report 100/100 and 0 failures respectively. `presubmission_audit.py` exits
 non-zero when a recomputed number departs from the manuscript value by more than
 the recorded tolerance.
 
+Two further probes check the algebraic statements in Sec. II of the manuscript.
+They import `mom.mom2d` and use a small grid, so they need only NumPy and SciPy:
+
+```
+python code/eval/adjoint_probe.py   # <Gr x, y> = <x, Gr^H y>; max rel error 2.2e-15
+python code/eval/sign_probe.py      # Im(chi) < 0 is the loss term for the implemented kernel
+```
+
+`adjoint_probe.py` checks the complex adjoint identity used by the back-projection
+in Sec. II-D; reciprocity alone does not establish it. `sign_probe.py` records
+which sign of the imaginary contrast attenuates the field under the kernel the
+solver actually uses (`-j/4 H0^(1)`, scaled by `k0^2 h^2`). Both print JSON and
+are deterministic.
+
+Two further scripts support the structural metric and the reconstruction figure:
+
+```
+python code/eval/ssim_probe.py   # per-run SSIM, recomputed from the predictions
+python code/eval/fig_recon.py    # Fig. 2, three scenes under four conditions
+```
+
+`ssim_probe.py` recomputes SSIM from the archived predictions when they are
+present, and otherwise reads `results/ssim_per_scene.npz`, which stores the
+per-scene SSIM of every run (29 runs x 1000 scenes, 100 kB), so the means and the
+paired tests of Sec. V-A can be re-derived without the 65 MB prediction archives.
+`fig_recon.py` needs `pred.npz` for the three seed-0 runs, which are attached to
+the release rather than to the repository.
+
+Figures are drawn from the same run records as the tables they accompany, and
+never from a separate experiment: `code/figs/make_curves.py` reads the fifty-label
+reference runs (`R6fc`) and the sweep runs (`R6swA`, `R6swB`) that produce the
+label table, and `code/figs/make_fig4_v2.py` reads the masked-backbone runs
+(`R6po*`). Re-running either script reproduces the published curve from
+`results/` alone, and the audit that ships with the manuscript compares the
+plotted values against the table cells digit by digit.
+
 ## Integrity
 
-`MANIFEST-md5.txt` lists the MD5 of every file in this repository:
+`MANIFEST-md5.txt` lists the MD5 of every tracked file in this repository except
+itself (a file cannot record its own MD5). Text files are stored and checked out
+with LF line endings through `.gitattributes`, so the checksums match on Windows,
+Linux and macOS:
 
 ```
 python - <<'PY'

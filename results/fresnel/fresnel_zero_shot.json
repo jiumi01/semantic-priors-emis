@@ -1,0 +1,28 @@
+{
+  "checkpoint": "results\\robust_R6\\runs\\R6_s0_clip\\checkpoint.pt",
+  "ref": 24.674179077148438,
+  "scale": 11.280803725905281,
+  "cases": {
+    "FoamDielExt_4GHz": {
+      "caption": "two circular targets located at the center and the right middle, high contrast.",
+      "views": 8,
+      "nmse_A": 0.9700164143829673,
+      "nmse_B": 0.9842059997851308,
+      "gain_pct": -1.462819102003506
+    },
+    "FoamDielInt_4GHz": {
+      "caption": "two circular targets located at the center, high contrast.",
+      "views": 8,
+      "nmse_A": 1.0503714463093925,
+      "nmse_B": 1.0660603033173484,
+      "gain_pct": -1.4936484672237198
+    },
+    "FoamTwinDiel_4GHz": {
+      "caption": "two circular targets located at the center, high contrast.",
+      "views": 18,
+      "nmse_A": 0.926968760850897,
+      "nmse_B": 0.9344311743570903,
+      "gain_pct": -0.8050339797150614
+    }
+  }
+}

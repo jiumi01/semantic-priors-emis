@@ -1,0 +1,16 @@
+{
+ "device": "cuda",
+ "batch": 64,
+ "warmup": 5,
+ "timed_batches": 20,
+ "ms_per_scene": {
+  "CVAE": 0.1734,
+  "CU4": 0.112,
+  "CU2": 0.1529
+ },
+ "params": {
+  "CVAE": 2564962,
+  "CU4": 2246682,
+  "CU2": 2612898
+ }
+}

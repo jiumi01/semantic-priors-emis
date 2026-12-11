@@ -119,8 +119,17 @@ def sub_points(X, Y, h):
     return (X[:, None] + (off * h)[None, :]).ravel(), (Y[:, None] + 0 * off[:, None]).ravel()
 
 
-def build_scene(rng, X, Y, h, L, force_shape=None, eps_range=None):
-    """Samples one scene and returns chi grid, mask, coverage and metadata."""
+def build_scene(rng, X, Y, h, L, force_shape=None, eps_range=None, chi_sign=-1):
+    """Samples one scene and returns chi grid, mask, coverage and metadata.
+
+    ``chi_sign`` multiplies the imaginary part of the contrast.  The default
+    -1 reproduces the released record exactly: chi = (eps_r - 1) - j eps_r tan_d,
+    which is absorptive (passive) under the implemented kernel -j/4 H0^(1)
+    with e^{-jwt}.  +1 flips the imaginary part to chi = (eps_r - 1)
+    + j eps_r tan_d, i.e. the active (emitting) counterpart, not the passive
+    one; the RNG stream is untouched, so both variants share scenes,
+    captions and seeds.  See supplementary S-XVI and sign_probe.py.
+    """
     n_cells = int(round(np.sqrt(X.size)))
     n_targets = int(rng.integers(1, 4))
     if eps_range is None:
@@ -149,7 +158,7 @@ def build_scene(rng, X, Y, h, L, force_shape=None, eps_range=None):
         tan_d = rng.uniform(0.0, 0.2)
         placed.append(dict(shape=shape, kind=kind, params=params, r_eq=r_eq, R=R,
                            cx=cx, cy=cy, eps_r=eps_r, tan_d=tan_d,
-                           chi=(eps_r - 1.0) - 1j * eps_r * tan_d))
+                           chi=(eps_r - 1.0) + 1j * chi_sign * eps_r * tan_d))
 
     if not placed:
         return None

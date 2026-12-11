@@ -1,0 +1,14 @@
+   n mode     Re    Im cells  err(1-chi)  err(1+chi)
+  48 wave   0.50 +0.20   112      0.0319      2.2579
+  64 wave   0.50 +0.20   208      0.0205      2.2502
+  80 wave   0.50 +0.20   316      0.0139      2.2388
+  96 wave   0.50 +0.20   448      0.0105      2.2322
+  64 line   0.50 +0.20   208      0.0207      2.2478
+  64 line   0.50 -0.20   208      0.0134      1.5978
+  64 line   0.20 +0.10   208      0.0082      2.2246
+  64 line   0.80 +0.10   208      0.0235      1.6918
+
+Im chi = +0.0:  flux numeric +0.0000   analytic -0.0000
+Im chi = +0.2:  flux numeric +0.3288   analytic +0.3172
+Im chi = -0.2:  flux numeric -0.1711   analytic -0.1680
+written results/mie_check.json

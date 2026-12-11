@@ -1,0 +1,404 @@
+"""Final submission audit: the claim and structure layer.
+
+The numeric layer is covered by presubmission_audit.py, which recomputes every
+value from the run records. This script checks the layer above it: whether the
+abstract, the discussion and the conclusion repeat the body without drift,
+whether every float is wired to a label and a reference, whether any banned
+claim shape survives in the text, and how much of the discussion is a verbatim
+restatement of the results.
+
+Three outcomes: PASS, REVIEW (a hit that needs a human reading, e.g. the word
+"equivalent" inside a denial) and FAIL (a structural or numeric defect).
+"""
+
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PAPER = os.path.join(ROOT, "paper", "LongPaper")
+SECT = os.path.join(PAPER, "sections")
+
+rows = []
+
+
+def check(name, ok, detail=""):
+    rows.append(("PASS" if ok else "FAIL", name, detail))
+
+
+def review(name, hits):
+    rows.append(("REVIEW" if hits else "PASS", name, "; ".join(hits)))
+
+
+def read(p):
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+main = read(os.path.join(PAPER, "main.tex"))
+secs = {n: read(os.path.join(SECT, n)) for n in sorted(os.listdir(SECT)) if n.endswith(".tex")}
+body = "\n".join(secs.values())
+si = read(os.path.join(PAPER, "supplementary.tex"))
+alltex = main + "\n" + body
+
+abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main, re.S).group(1)
+concl = secs["10_conclusion.tex"]
+disc = secs["09_discussion.tex"]
+
+# ---------- A. abstract against body ----------
+# The abstract is organised as three findings: source, deployment, boundary.
+# The cross-decoder replication stays; the jump-free numbers are SI-only and
+# must not creep back into the abstract.
+for token in ["0.0666", "0.0623", "6.4\\%", "16\\%", "10.5\\%", "7.0\\%", "7.2\\%"]:
+    check("abstract carries %s" % token, token in abstract)
+check("abstract does not claim the independence-based 30% bound", "30\\%" not in abstract)
+check("abstract scopes the 82.9% recovery to ground-truth-text checkpoints",
+      "82.9\\% on ground-truth-text checkpoints" in abstract)
+check("abstract bounds the contrast by the band",
+      "a contrast beyond the training band" in abstract)
+check("abstract says every run", "every run" in abstract)
+check("abstract says half", "half" in abstract)
+check("abstract says indistinguishable", "indistinguishable" in abstract)
+check("abstract drops the seed-0 read", "1.3\\%" not in abstract)
+check("abstract avoids math", "lambda" not in abstract and "sixteenth of a wavelength" in abstract)
+for token in ["9.4\\%", "12.0\\%", "44\\%"]:
+    check("abstract leaves %s to the SI" % token, token not in abstract)
+
+words = len(re.sub(r"\\[a-zA-Z]+|[{}$\\]", " ", abstract).split())
+check("abstract <= 250 words", words <= 250, "%d words" % words)
+
+# ---------- B. conclusion against body ----------
+for token in ["0.0666", "0.0623", "7.0\\%", "7.2\\%", "6.4\\%", "6.9\\%", "2.6 points"]:
+    check("conclusion carries %s" % token, token in concl)
+check("conclusion says indistinguishable", "indistinguishable" in concl)
+check("conclusion says predictor-clustered retention bound",
+      "predictor-clustered bound limits any retention to about 16\\%" in concl)
+check("conclusion does not claim the independence-based 30% bound", "30\\%" not in concl)
+# the support factor is derived from the ladder, not asserted as a phrase
+_r16 = 0.0675 / 0.0199
+check("conclusion support factor matches the ladder",
+      ("%.1f-fold" % _r16) in concl and "factor of four" not in concl,
+      "%.2f" % _r16)
+check("conclusion says half", "half" in concl)
+
+cnums = set(re.findall(r"0\.\d{3,4}", concl))
+missing = sorted(v for v in cnums if v not in body)
+check("conclusion numbers all appear in body", not missing, ",".join(missing))
+
+# ---------- C. labels, refs, floats, citations ----------
+labels = set(re.findall(r"\\label\{([^}]+)\}", alltex))
+refs = set(re.findall(r"\\ref\{([^}]+)\}", alltex))
+check("every ref has a label", refs <= labels, ",".join(sorted(refs - labels)))
+fl = {l for l in labels if l.startswith(("fig:", "tab:"))}
+check("every float is referenced", fl <= refs, ",".join(sorted(fl - refs)))
+
+check("figure count 5", len(re.findall(r"\\begin\{figure\*?\}", body)) == 5,
+      str(len(re.findall(r"\\begin\{figure\*?\}", body))))
+# The sign of Im(chi) is a measured fact, not a stated convention.  Two readings
+# were retracted: the mean-field-magnitude probe (a smaller mean field is not
+# absorption) and the power-probe flag that named a positive reading inward.  The
+# implemented kernel satisfies (lap + k0^2)G = +delta, so the solved equation is
+# (lap + k0^2)E = k0^2 chi E, the medium has permittivity 1 - chi, and the
+# released negative imaginary contrast absorbs.  These guards keep that reading.
+for bad in ["negative imaginary contrast is the loss term",
+            "carries the loss and a real-only metric",
+            "interior field from 0.0554",
+            "loss_is_positive_im",
+            "weakly active",
+            "loss-tangent slot",
+            "Positive imaginary contrast absorbs"]:
+    check("the retracted sign claim is absent: %s" % bad[:28], bad not in body + si)
+for good in ["+0.329", "0.171", "1-\\chi", "8.1\\%", "6.4\\%"]:
+    check("the sign probe reports %s" % good, good in body)
+check("table count 6", len(re.findall(r"\\begin\{table\*?\}", body)) == 6,
+      str(len(re.findall(r"\\begin\{table\*?\}", body))))
+
+cite_keys = set()
+for m in re.finditer(r"\\cite\{([^}]+)\}", alltex):
+    cite_keys |= {k.strip() for k in m.group(1).split(",")}
+bib = read(os.path.join(SECT, "11_bib.tex"))
+bib_keys = set(re.findall(r"\\bibitem\{([^}]+)\}", bib))
+check("all cites defined", cite_keys <= bib_keys, ",".join(sorted(cite_keys - bib_keys)))
+check("no unused bibitem", bib_keys <= cite_keys, ",".join(sorted(bib_keys - cite_keys)))
+check("reference count 29", len(bib_keys) == 29, str(len(bib_keys)))
+
+# ---------- D. banned claim shapes (human reading required) ----------
+banned = [
+    (r"\bequivalent\b", "equivalent"),
+    (r"\buniversal(ly)?\b", "universal"),
+    (r"\bprove[sd]?\b|\bproof that\b", "prove"),
+    (r"\bcausal(ly)?\b", "causal"),
+    (r"\balways\b", "always"),
+    (r"\bnever\b", "never"),
+    (r"architecture[- ]independent", "architecture-independent"),
+    (r"catastrophic forgetting", "catastrophic forgetting"),
+    (r"\bguarantee[sd]?\b", "guarantee"),
+    (r"\bstate[- ]of[- ]the[- ]art\b", "state-of-the-art"),
+]
+for pat, name in banned:
+    hits = []
+    for m in re.finditer(pat, alltex, re.I):
+        s = max(0, m.start() - 60)
+        hits.append(alltex[s:m.end() + 60].replace("\n", " "))
+    review("claim word: %s" % name, hits)
+
+# ---------- E. discussion vs results overlap ----------
+def sentences(t):
+    t = re.sub(r"\\(cite|ref|label)\{[^}]*\}", " ", t)
+    t = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?(\{[^{}]*\})?", " ", t)
+    t = re.sub(r"[{}$\\]", " ", t)
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", t) if len(s.split()) >= 8]
+
+
+ds = sentences(disc)
+rs = sentences("\n".join(secs[k] for k in secs if k[:2] in ("05", "06", "07", "08")))
+dup = [s for s in ds if s in set(rs)]
+check("discussion verbatim overlap", len(dup) <= 1, "%d of %d sentences" % (len(dup), len(ds)))
+
+# ---------- F. supplementary wiring ----------
+for s in ["S-VI", "S-VII", "S-VIII", "S-IX", "S-X", "S-XII", "S-XIII", "S-XIV", "S-XV", "S-XVI", "S-XVII"]:
+    check("SI has %s" % s, ("\\section*{%s." % s) in si)
+check("SI section token is macroized",
+      r"\newcommand{\suppref}{S-X}" in main)
+check("main points to SI S-X through the macro",
+      alltex.count(r"Section~\suppref{}") >= 2)
+check("no hard-coded SI section number", "Section~S-X" not in alltex)
+
+# ---------- G. retired wording that must not return ----------
+for bad in ["fifth of the gap", "0.1312", "0.0309",
+            "fragile in exactly one dimension", "more than five times finer",
+            "about a fifth", "preserved the pretrained solution",
+            "retains about 18\\%"]:
+    check("retired: %s" % bad, bad not in alltex)
+
+# ---------- H. figure-table provenance and comparison referents ----------
+# C2 class: a figure and a table may not be drawn from different run families.
+import glob
+import json
+
+RES = os.path.join(ROOT, "results")
+
+
+def tier_mean(cond, n):
+    if n == 50:
+        pat = os.path.join(RES, "R6fc_%s_%s_50_[0-9].json" % (cond, cond))
+    else:
+        pat = os.path.join(RES, "R6sw%s_%d_[0-9]_[AB]_%d_[0-9].json" % (cond, n, n))
+    vals = [json.load(open(f))["test30"]["nmse"] for f in sorted(glob.glob(pat))]
+    return sum(vals) / len(vals), len(vals)
+
+
+tab = secs["06_adaptation.tex"]
+tabrows = [ln for ln in tab.splitlines()
+           if re.match(r"^(50|100|250|500|1000) &", ln)]
+check("Table VI lists five tiers", len(tabrows) == 5, str(len(tabrows)))
+worst = 0.0
+for ln in tabrows:
+    n = int(ln.split("&")[0])
+    cells = [c.strip().replace("$", "") for c in ln.split("&")]
+    vals = [float(re.match(r"0\.\d{4}", c).group(0)) for c in cells
+            if re.match(r"0\.\d{4}", c)]
+    a, k = tier_mean("A", n)
+    b, _ = tier_mean("B", n)
+    check("tier %d has three seeds" % n, k == 3, str(k))
+    check("tier %d has two NMSE cells" % n, len(vals) == 2, str(vals))
+    if len(vals) == 2:
+        worst = max(worst, abs(a - vals[0]), abs(b - vals[1]))
+check("Table VI matches the run records", worst <= 5e-4, "max diff %.1e" % worst)
+
+mc = read(os.path.join(ROOT, "code", "figs", "make_curves.py"))
+lab = mc[mc.index("def label_curve"):mc.index("def ladder_curve")]
+check("Fig. 2 not drawn from the retired sweep", "nsc_" not in lab)
+check("Fig. 2 and Table VI share the 50-label run", "R6fc_%s_%s_50_" in lab)
+check("Fig. 2 uses the sweep tiers", "R6sw%s_%d_" in lab)
+check("Fig. 2 backbones are the table backbones",
+      'back = {"A": 0.0675, "B": 0.0625}' in lab)
+
+# C1 class: every "1.0 point" must name the difference it belongs to.
+# The lookbehind keeps 91.0 and 11.0 out of the match: a bare "1.0" inside a
+# larger number is not a claim about a point, and matching it produced a false
+# failure on the cross-fitting paragraph.
+bad_ref = []
+for m in re.finditer(r"(?<![\d.])1\.0\b", alltex):
+    win = alltex[max(0, m.start() - 170):m.end() + 90]
+    if not ("4.8" in win and ("hand-coded" in win or "decoder" in win)):
+        bad_ref.append(win[150:230].replace("\n", " "))
+check("every 1.0 point names its referent", not bad_ref, "; ".join(bad_ref))
+
+check("4.8 and 1.0 appear in the matched comparison",
+      "from 4.8 points to 1.0" in si)
+check("matched table carries 4.84 and 0.95", "+4.84" in si and "+0.95" in si)
+
+# ---------- I. the cross-fitted arm is read from its own records ----------
+# Same class as the figure-table check: a number in the prose has to be
+# reproducible from the runs it names, and it has to name the arm it belongs to.
+ap = lambda x, t, tol: abs(x - t) <= tol
+
+caps = [json.load(open(os.path.join(RES, f)))
+        for f in ("caption_oof.json", "caption_oofS1.json", "caption_oofS2.json")]
+acc = {k: sum(c["oof_acc"][k] for c in caps) / len(caps)
+       for k in ("count", "level", "shape", "cell")}
+rel = secs["07_reliability.tex"]
+for key, want in (("shape", 28.8), ("level", 91.0), ("count", 89.3), ("cell", 62.7)):
+    check("cross-fitted %s %.1f%%" % (key, want),
+          ap(acc[key] * 100, want, 0.06) and ("%.1f\\%%" % want) in rel,
+          "%.2f%%" % (acc[key] * 100))
+changed = sum(c["captions_changed"] for c in caps) / len(caps)
+check("cross-fitted captions changed 3679",
+      ap(changed, 3679, 1) and "3679" in rel, "%.0f" % changed)
+
+st_oof = json.load(open(os.path.join(RES, "REVIEW3_oof.json")))
+check("cross-fitted mean 0.0670",
+      ap(st_oof["means"]["C"], 0.0670, 5e-5) and "0.0670" in rel,
+      "%.5f" % st_oof["means"]["C"])
+check("cross-fitted arm has five runs", st_oof["means"]["n"]["C"] == 5,
+      str(st_oof["means"]["n"]["C"]))
+check("cross-fitted vs in-sample is +0.6%",
+      ap(st_oof["C_vs_B_paired"]["pct"], 0.55, 0.05) and "+0.6\\%" in rel,
+      "%.2f%%" % st_oof["C_vs_B_paired"]["pct"])
+wA = st_oof["C_vs_A_welch"]
+check("cross-fitted vs constant excludes a 1.8% gain",
+      ap(-wA["pct"], 0.59, 0.05) and ap(wA["pct_hi"], 1.84, 0.05)
+      and "1.8\\%" in rel, "%.2f%% (gain hi %.2f)" % (-wA["pct"], wA["pct_hi"]))
+
+# every 0.0670 has to sit next to the arm it names
+bare = []
+for m in re.finditer(r"0\.0670", alltex):
+    win = alltex[max(0, m.start() - 230):m.end() + 130].lower()
+    if "cross-fit" not in win and "deployment runs between" not in win:
+        bare.append(win[160:250].replace("\n", " "))
+check("every 0.0670 names the cross-fitted arm", not bare, "; ".join(bare))
+
+# the two arms differ in the training captions alone: same projection basis
+cfg_bad = []
+for tag, want in (("R6oof", "est"), ("R6oofS1", "estS1"), ("R6oofS2", "estS2")):
+    for seed in (0, 1, 2):
+        p = os.path.join(RES, "%s_B_4500_%d_config.json" % (tag, seed))
+        if os.path.exists(p):
+            got = json.load(open(p)).get("pca_fit_tag")
+            if got != want:
+                cfg_bad.append("%s_%d:%s" % (tag, seed, got))
+check("cross-fitted runs reuse the in-sample projection basis", not cfg_bad, str(cfg_bad))
+
+# ---------- J. cross-document references and internal notes ----------
+# The SI is compiled as a separate document, so its pointers into the main text
+# are hard-coded strings. A wrong letter or a wrong table number raises no LaTeX
+# warning: the reader is simply sent elsewhere. The gate therefore resolves every
+# hard-coded pointer against the actual section tree of the main text, and refuses
+# any pointer that is not in the verified map.
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+
+sections = []
+for _name in sorted(secs):
+    for _m in re.finditer(r"\\(section|subsection)\{([^}]*)\}", secs[_name]):
+        if _m.group(1) == "section":
+            sections.append({"num": ROMAN[len(sections)], "title": _m.group(2), "subs": []})
+        elif sections:
+            sections[-1]["subs"].append(_m.group(2))
+
+tables = {}
+for _m in re.finditer(r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}", body, re.S):
+    _cap = re.search(r"\\caption\{", _m.group(1))
+    if _cap:
+        _seg = _m.group(1)[_cap.end():]
+        _depth, _out = 1, []
+        for _ch in _seg:
+            if _ch == "{":
+                _depth += 1
+            elif _ch == "}":
+                _depth -= 1
+                if _depth == 0:
+                    break
+            _out.append(_ch)
+        tables[ROMAN[len(tables)]] = "".join(_out)
+
+# Each entry says which subsection title a pointer must land on. The title is
+# read from the source, not from this table, so reordering a section fails here.
+EXPECT_SEC = {
+    ("II", "A"): "Forward Model",
+    ("II", "C"): "Numerical Checks",
+    ("IV", "C"): "Statistical Treatment",
+    ("V", "C"): "Caption Correspondence",
+    ("V", "D"): "Cross-Architecture",
+    ("VI", "A"): "Three Adaptation Protocols",
+    ("VI", "D"): "Captions Recovered",
+    ("VI", "E"): "Cross-Fitted",
+    ("VII", "B"): "Withheld Shapes",
+    ("VII", "D"): "Spatial-Resolution",
+    ("VIII", "C"): "Limitations",
+}
+EXPECT_TAB = {("III",): "Six pretraining runs", ("IV",): "Test complex NMSE at fifty labels"}
+
+
+def bad_sec_refs(text):
+    errs = []
+    for m in re.finditer(r"Section~([IVX]+)(?:-([A-Z]))?", text):
+        num, letter = m.group(1), m.group(2)
+        s = next((x for x in sections if x["num"] == num), None)
+        if s is None:
+            errs.append(m.group(0) + " (no such section)")
+            continue
+        if not letter:
+            continue
+        i = ord(letter) - ord("A")
+        if i >= len(s["subs"]):
+            errs.append(m.group(0) + " (section %s has %d subsections)" % (num, len(s["subs"])))
+            continue
+        want = EXPECT_SEC.get((num, letter))
+        if want is None:
+            errs.append(m.group(0) + " -> %s (unverified pointer)" % s["subs"][i])
+        elif want.lower() not in s["subs"][i].lower():
+            errs.append(m.group(0) + " -> %s" % s["subs"][i])
+    return errs
+
+
+def bad_tab_refs(text):
+    errs = []
+    for m in re.finditer(r"Table~([IVX]+)\b", text):
+        num = m.group(1)
+        if num not in tables:
+            errs.append(m.group(0) + " (no such table)")
+            continue
+        want = EXPECT_TAB.get((num,))
+        if want is None:
+            errs.append(m.group(0) + " -> %s (unverified pointer)" % tables[num][:48])
+        elif want.lower() not in tables[num].lower():
+            errs.append(m.group(0) + " -> %s" % tables[num][:48])
+    return errs
+
+
+# falsification probe: the validator has to reject a pointer known to be wrong,
+# and accept one known to be right, before its verdict on the manuscript counts.
+_probe_bad = bad_sec_refs("see Section~IX-C") + bad_tab_refs("see Table~I")
+_probe_good = bad_sec_refs("see Section~VI-D") + bad_tab_refs("see Table~III")
+check("cross-reference validator rejects a known-bad pointer", bool(_probe_bad), str(_probe_bad))
+check("cross-reference validator accepts a known-good pointer", not _probe_good, str(_probe_good))
+check("SI section pointers resolve to the intended subsections", not bad_sec_refs(si),
+      "; ".join(bad_sec_refs(si)))
+check("SI table pointers resolve to the intended tables", not bad_tab_refs(si),
+      "; ".join(bad_tab_refs(si)))
+check("main text section pointers resolve", not bad_sec_refs(body), "; ".join(bad_sec_refs(body)))
+check("main text table pointers resolve", not bad_tab_refs(body), "; ".join(bad_tab_refs(body)))
+
+# A LaTeX key-renaming note is a source comment, not a reference entry.
+check("no internal key note in the bibliography", "citation key retained" not in alltex + si)
+check("no compatibility note in the bibliography", "for compatibility" not in alltex + si)
+
+# The archive log is the evidence that the statistical gate was actually run.
+_log = os.path.join(ROOT, "results", "full_reaudit.log")
+_log_txt = read(_log) if os.path.exists(_log) else ""
+_anchor = "printed Holm 2.5e-3 anchored to archive"
+check("full_reaudit.log records the printed-Holm anchor",
+      _anchor in _log_txt,
+      "" if _anchor in _log_txt else ("log not found" if not _log_txt else "anchor line absent"))
+check("full_reaudit.log reports zero failures",
+      "TOTAL FAILURES: 0" in _log_txt, _log_txt.strip().splitlines()[-1][:60] if _log_txt else "")
+
+# ---------- report ----------
+fails = [r for r in rows if r[0] == "FAIL"]
+revs = [r for r in rows if r[0] == "REVIEW"]
+for st, name, detail in rows:
+    print("%-6s %-44s %s" % (st, name, detail))
+print("\n%d checks: %d pass, %d review, %d fail" %
+      (len(rows), len(rows) - len(fails) - len(revs), len(revs), len(fails)))
+sys.exit(1 if fails else 0)

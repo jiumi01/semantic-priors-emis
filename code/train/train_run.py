@@ -194,13 +194,17 @@ def main():
     ap.add_argument("--pca_pool", type=int, default=0,
                     help="1 fits the PCA on the whole pool, held-out subset included, "
                          "which reproduces the earlier protocol; 0 excludes the held-out ids")
+    ap.add_argument("--pca_fit_tag", default="",
+                    help="fit the projection on emb_<tag>_train_pool instead of the "
+                         "condition file; keeps two conditions on one basis so they "
+                         "differ only in the embeddings being projected")
     a = ap.parse_args()
 
     torch.manual_seed(a.seed)
     np.random.seed(a.seed)
 
     scale, _ = compute_scale("train_pool")
-    emb_dir = os.path.join(ROOT, "data")
+    emb_dir = os.environ.get("SEM_DATA_DIR") or os.path.join(ROOT, "data")
 
     def emb(name):
         p = os.path.join(emb_dir, name)
@@ -219,11 +223,16 @@ def main():
     D_EMB = 32
     if text_pool is not None:
         fit = text_pool
+        if a.pca_fit_tag:
+            fit = emb(f"emb_{a.pca_fit_tag}_train_pool.npy")
+            if fit is None:
+                raise SystemExit(f"pca_fit_tag {a.pca_fit_tag} has no train_pool embedding")
+            print(f"  projection fitted on emb_{a.pca_fit_tag}, shared basis", flush=True)
         _pn = a.pca_fit_n or (0 if a.pca_pool else a.exclude_n)
         if _pn:
-            keep = np.setdiff1d(np.arange(len(text_pool)),
-                                subset(len(text_pool), _pn, a.pca_fit_seed if a.pca_fit_n else a.exclude_seed))
-            fit = text_pool[keep]
+            keep = np.setdiff1d(np.arange(len(fit)),
+                                subset(len(fit), _pn, a.pca_fit_seed if a.pca_fit_n else a.exclude_seed))
+            fit = fit[keep]
             print(f"  PCA fitted on {len(fit)} pretraining captions", flush=True)
         text_pool, text_val, text_test = pca_project(fit, [text_pool, text_val, text_test], D_EMB)
     if has_img:
@@ -384,7 +393,8 @@ def main():
                freeze_body=bool(a.freeze_body), keep_shapes=a.keep_shapes,
                only_count=a.only_count,
                subset_seed=a.subset_seed if a.subset_seed >= 0 else a.seed,
-               exclude_n=a.exclude_n, exclude_seed=a.exclude_seed)
+               exclude_n=a.exclude_n, exclude_seed=a.exclude_seed,
+               emb_tag=a.emb_tag, pca_fit_tag=a.pca_fit_tag)
     with open(os.path.join(ROOT, "results", name + "_config.json"), "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=1)
     if hist:
