@@ -318,6 +318,8 @@ EXPECT_SEC = {
     ("II", "A"): "Forward Model",
     ("II", "C"): "Numerical Checks",
     ("IV", "C"): "Statistical Treatment",
+    ("V", "A"): "Run-Level Performance",
+    ("V", "B"): "Content Versus Representation",
     ("V", "C"): "Caption Correspondence",
     ("V", "D"): "Cross-Architecture",
     ("VI", "A"): "Three Adaptation Protocols",
@@ -327,7 +329,9 @@ EXPECT_SEC = {
     ("VII", "D"): "Spatial-Resolution",
     ("VIII", "C"): "Limitations",
 }
-EXPECT_TAB = {("III",): "Six pretraining runs", ("IV",): "Test complex NMSE at fifty labels"}
+EXPECT_TAB = {("III",): "Six pretraining runs",
+              ("IV",): "Test complex NMSE at fifty labels",
+              ("V",): "Label sweep of the frozen conditioner"}
 
 
 def bad_sec_refs(text):

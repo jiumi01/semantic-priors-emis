@@ -1,0 +1,4 @@
+64 err(1-chi)=0.02052 err(1+chi)=2.25016 cells 208 secs 12.9
+96 err(1-chi)=0.01047 err(1+chi)=2.23218 cells 448 secs 56.1
+128 err(1-chi)=0.00644 err(1+chi)=2.23017 cells 812 secs 253.7
+DONE

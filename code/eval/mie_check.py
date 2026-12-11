@@ -136,7 +136,7 @@ def compare(n, L, a_geo, chi_value, mode="wave", n_rx=64, r_rx=1.5, r_tx=1.0):
 
 def main():
     rows = []
-    for n in (48, 64, 80, 96):
+    for n in (48, 64, 80, 96, 128):
         rows.append(compare(n, 2.0, 0.25, 0.5 + 0.2j, mode="wave"))
     for im in (+0.2, -0.2):
         rows.append(compare(64, 2.0, 0.25, 0.5 + im * 1j, mode="line"))

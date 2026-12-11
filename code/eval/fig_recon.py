@@ -2,9 +2,14 @@
 
 Column choice is principled rather than hand-picked: within each target-count
 group (1, 2, 3) the scene nearest the median relative change between the
-constant and the text condition is drawn. Panels show the real part of the
-contrast on a common colour scale per column, annotated with the per-scene
-complex NMSE.
+constant and the text condition is drawn.  Both parts of the complex contrast
+are shown.  The top four rows are the real part and the bottom four rows are
+the imaginary part.  Each part uses one colour scale that is fixed across all
+four conditions and all three scenes; the real part is non-negative and the
+imaginary part non-positive under the released (absorptive) sign, so the two
+scales have different limits and are labelled separately.  The number in each
+panel is the per-scene complex NMSE (identical for the real and imaginary
+panels of a condition).
 """
 import os
 
@@ -53,44 +58,63 @@ def main():
         med = np.median(rel[idx])
         picks.append(int(idx[np.argmin(np.abs(rel[idx] - med))]))
 
-    rows = [("truth", true, None), ("constant", c_pred, n_c),
-            ("text condition", t_pred, n_t), ("hand-coded", h_pred, n_h)]
+    rows = [("constant", c_pred, n_c), ("text cond.", t_pred, n_t),
+            ("hand-coded", h_pred, n_h)]
+    labels = [("truth", true, None)] + rows
+    ncond = len(labels)
+    nrow = 2 * ncond  # real+imag per condition
 
-    fig = plt.figure(figsize=(3.5, 4.05))
-    gs = fig.add_gridspec(len(rows) + 1, len(picks),
-                          height_ratios=[1, 1, 1, 1, 0.09],
-                          hspace=0.10, wspace=0.07,
-                          left=0.105, right=0.985, top=0.93, bottom=0.065)
+    # One fixed colour scale per part, shared by all conditions and scenes.
+    vmax_re = float(true[:, 0].max())
+    vmin_im = float(true[:, 1].min())
+
+    fig = plt.figure(figsize=(3.6, 6.4))
+    gs = fig.add_gridspec(nrow + 1, len(picks),
+                          height_ratios=[1] * nrow + [0.05],
+                          hspace=0.09, wspace=0.07,
+                          left=0.135, right=0.985, top=0.965, bottom=0.045)
     axes = np.array([[fig.add_subplot(gs[r, c]) for c in range(len(picks))]
-                     for r in range(len(rows))])
+                     for r in range(nrow)])
 
     for c, i in enumerate(picks):
-        vmax = float(true[i, 0].max())
-        for r, (label, data, nm) in enumerate(rows):
-            ax = axes[r, c]
-            im = ax.imshow(data[i, 0], cmap="viridis", vmin=0.0, vmax=vmax,
-                           interpolation="nearest")
-            ax.set_xticks([])
-            ax.set_yticks([])
-            for s in ax.spines.values():
-                s.set_linewidth(0.5)
-                s.set_color("0.4")
-            if nm is not None:
-                ax.text(0.04, 0.06, f"{nm[i]:.3f}", transform=ax.transAxes,
-                        fontsize=8.0, color="white", ha="left", va="bottom")
-            if c == 0:
-                ax.set_ylabel(label, fontsize=7.5, labelpad=2)
-            if r == 0:
-                ax.set_title(f"{counts[i]} target" + ("s" if counts[i] > 1 else ""),
-                             fontsize=8.0, pad=3)
-            if r == len(rows) - 1:
-                cax = fig.add_subplot(gs[len(rows), c])
-                cb = fig.colorbar(im, cax=cax, orientation="horizontal")
-                cb.ax.tick_params(labelsize=7.0, length=2, pad=1)
-                cb.set_ticks([0.0, round(vmax, 1)])
-                cb.ax.set_xticklabels([f"{0.0:.1f}", f"{vmax:.1f}"])
-                for tick, ha in zip(cb.ax.get_xticklabels(), ["left", "right"]):
-                    tick.set_ha(ha)
+        for r, (label, data, nm) in enumerate(labels):
+            for part in (0, 1):
+                rr = 2 * r + part
+                ax = axes[rr, c]
+                img = data[i, part]
+                if part == 0:
+                    im = ax.imshow(img, cmap="viridis", vmin=0.0, vmax=vmax_re,
+                                   interpolation="nearest")
+                else:
+                    im = ax.imshow(img, cmap="viridis", vmin=vmin_im, vmax=0.0,
+                                   interpolation="nearest")
+                ax.set_xticks([])
+                ax.set_yticks([])
+                for s in ax.spines.values():
+                    s.set_linewidth(0.4)
+                    s.set_color("0.45")
+                show_nm = nm[i] if nm is not None else None
+                if show_nm is not None and part == 0:
+                    ax.text(0.05, 0.09, f"{show_nm:.3f}", transform=ax.transAxes,
+                            fontsize=6.6, color="white", ha="left", va="bottom")
+                if c == 0:
+                    tag = label + (" Re" if part == 0 else " Im")
+                    ax.set_ylabel(tag, fontsize=6.4, labelpad=1)
+                if r == 0:
+                    ax.set_title(f"{counts[i]} target" + ("s" if counts[i] > 1 else ""),
+                                 fontsize=7.2, pad=2)
+
+        # Two compact colourbars under the columns: real (left col) and imag (right col).
+        cax_r = fig.add_subplot(gs[nrow, 0])
+        cb_r = fig.colorbar(plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(0, vmax_re)),
+                            cax=cax_r, orientation="horizontal")
+        cb_r.ax.tick_params(labelsize=5.6, length=2, pad=1)
+        cb_r.set_ticks([0.0, vmax_re]); cb_r.ax.set_xticklabels([f"0", f"{vmax_re:.1f}"])
+        cax_i = fig.add_subplot(gs[nrow, -1])
+        cb_i = fig.colorbar(plt.cm.ScalarMappable(cmap="viridis", norm=plt.Normalize(vmin_im, 0)),
+                            cax=cax_i, orientation="horizontal")
+        cb_i.ax.tick_params(labelsize=5.6, length=2, pad=1)
+        cb_i.set_ticks([vmin_im, 0.0]); cb_i.ax.set_xticklabels([f"{vmin_im:.2f}", "0"])
 
     fig.savefig(OUT, dpi=400)
     print("wrote", OUT, "scenes", picks)

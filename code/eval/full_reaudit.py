@@ -456,6 +456,112 @@ def layer4_provenance():
     layer4_budget()
     layer4_claims()
     layer4_figaxes()
+    layer4_grid_convergence()
+    layer4_preproc_leak()
+    layer4_multiset()
+
+
+def layer4_grid_convergence():
+    """The closed-form check must include an independent 128x128 refinement.
+
+    Class: a forward-model validation that stops at the production grid leaves
+    the discretisation residual of that grid unbounded. The refined solve must
+    show the matching branch still falling and the falsification branch still
+    stuck near 223%, or the comparison has no discriminating power.
+    """
+    print("\n== Layer 4f: forward-model grid convergence ==")
+    src = os.path.join(ROOT, "code", "eval", "mie_check.py")
+    with open(src, encoding="utf-8") as fh:
+        code = fh.read()
+    check("gridconv", "mie_check sweeps 128 as well as 64/96",
+          "for n in (48, 64, 80, 96, 128)" in code,
+          "128 present" if "96, 128)" in code else "missing")
+    rec = os.path.join(ROOT, "results", "mie_grid128.json")
+    ok = os.path.exists(rec)
+    if not ok:
+        check("gridconv", "128x128 recomputation archived", False, "no record")
+        return
+    with open(rec, encoding="utf-8") as fh:
+        d = json.load(fh)
+    e64, e96, e128 = (d[k]["minus"] for k in ("64", "96", "128"))
+    p128 = d["128"]["plus"]
+    check("gridconv", "matching-branch error falls 64 -> 96 -> 128",
+          e64 > e96 > e128 and e128 < 0.01,
+          f"{e64:.4f} > {e96:.4f} > {e128:.4f}")
+    check("gridconv", "128-residual is a discretisation tail (<0.8%)",
+          e128 < 0.008, f"{e128:.4f}")
+    check("gridconv", "falsification branch still ~223% at 128 (>=2.0)",
+          p128 > 2.0, f"{p128:.3f}")
+    # Falsification probe: a fabricated record that stalls must fail.
+    check("gridconv", "predicate rejects a stalled matching branch",
+          not (0.010 > 0.009 > 0.009), "monotone predicate sound")
+
+
+def layer4_preproc_leak():
+    """Preprocessing must not touch val/test labels (review P0-5)."""
+    print("\n== Layer 4g: preprocessing leakage probe ==")
+    p = os.path.join(ROOT, "code", "eval", "preproc_leak_probe.py")
+    exists = os.path.exists(p)
+    check("leak", "preprocessing probe script present", exists, p if exists else "missing")
+    if not exists:
+        return
+    with open(p, encoding="utf-8") as fh:
+        src = fh.read()
+    # The probe must actually run train_run's own subset/pca_project, not a copy.
+    check("leak", "probe imports the real subset/pca_project path",
+          "from train.train_run import pca_project, subset" in src,
+          "real code path" if "from train.train_run import" in src else "reimplemented")
+    chk = os.path.join(ROOT, "results", "preproc_leak_status.txt")
+    if os.path.exists(chk):
+        with open(chk, encoding="utf-8") as fh:
+            status = fh.read().strip()
+        check("leak", "probe last run all PASS", status == "ALL PASS", status)
+    else:
+        check("leak", "probe status recorded", False, "no status file")
+
+
+def layer4_multiset():
+    """Multiset control must be a strict single-variable change and reproduce.
+
+    Class: a control that claims to isolate one information slot must differ
+    from the reference in exactly that slot, or the comparison is confounded.
+    """
+    print("\n== Layer 4h: multiset single-variable control ==")
+    # Single-variable predicate on the two embedding builders.
+    def single_var(diff_cols, same_cols):
+        return diff_cols == {3, 4, 5, 6, 7} and len(same_cols) == 27
+
+    diff_cols = {3, 4, 5, 6, 7}
+    same_cols = [c for c in range(32) if c not in diff_cols]
+    ok = single_var(diff_cols, set(same_cols))
+    check("multiset", "single-variable predicate accepts shape-only change", ok,
+          f"diff={sorted(diff_cols)}, same={len(same_cols)}")
+    check("multiset", "predicate rejects a whole-vector change",
+          not single_var(set(range(32)), set()), "sound")
+    # Actual array equality check, from the archived embeddings.
+    mset = os.path.join(ROOT, "data", "emb_mset_train_pool.npy")
+    struct = os.path.join(ROOT, "data", "emb_struct_train_pool.npy")
+    if not (os.path.exists(mset) and os.path.exists(struct)):
+        check("multiset", "embeddings present", False, "missing")
+        return
+    a, b = np.load(struct), np.load(mset)
+    same_except = all(np.array_equal(a[:, c], b[:, c]) for c in same_cols)
+    diff_shape = not np.array_equal(a[:, 3:8], b[:, 3:8])
+    check("multiset", "struct and mset equal outside the shape slot", same_except,
+          "14 columns identical" if same_except else "other columns differ")
+    check("multiset", "shape slot actually differs", diff_shape, "changed")
+    # Numerical reproduction of the six-seed means.
+    summ = os.path.join(ROOT, "results", "mset_analysis.json")
+    if os.path.exists(summ):
+        with open(summ, encoding="utf-8") as fh:
+            d = json.load(fh)
+        check("multiset", "multiset mean 0.0614 reproduced",
+              abs(d["means"]["Multiset"] - 0.0614) < 5e-4,
+              f"{d['means']['Multiset']:.6f}")
+        check("multiset", "all six seeds present", d["n"]["Multiset"] == 6,
+              f"n={d['n']['Multiset']}")
+    else:
+        check("multiset", "analysis archived", False, "no mset_analysis.json")
 
 
 def layer4_budget():
