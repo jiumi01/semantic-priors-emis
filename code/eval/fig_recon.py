@@ -77,7 +77,7 @@ def main():
                 s.set_color("0.4")
             if nm is not None:
                 ax.text(0.04, 0.06, f"{nm[i]:.3f}", transform=ax.transAxes,
-                        fontsize=7.5, color="white", ha="left", va="bottom")
+                        fontsize=8.0, color="white", ha="left", va="bottom")
             if c == 0:
                 ax.set_ylabel(label, fontsize=7.5, labelpad=2)
             if r == 0:

@@ -21,6 +21,7 @@ import csv
 import glob
 import json
 import os
+import re
 import sys
 
 import numpy as np
@@ -454,6 +455,7 @@ def layer4_provenance():
           f"good={_prov_row_ok(good)} bad={_prov_row_ok(bad)}")
     layer4_budget()
     layer4_claims()
+    layer4_figaxes()
 
 
 def layer4_budget():
@@ -563,6 +565,32 @@ def layer4_claims():
 
 def holm_val(p):
     return p
+
+def _axis_ok(src):
+    """True only if the x limit is computed from the plotted means and spreads."""
+    if re.search(r"set_xlim\(\s*-?\d", src):
+        return False
+    return ("lo = min(t - sd" in src and "hi = max(t + sd" in src
+            and "set_xlim(lo" in src)
+
+
+def layer4_figaxes():
+    """A numeric axis must not clip the data it draws.
+
+    Class: an axis limit typed as a literal truncates the error bars, so the
+    printed spread understates the measured one while every textual gate stays
+    green. The limit has to be derived from the values being drawn, and the
+    predicate is checked against the literal it replaced.
+    """
+    print("\n== Layer 4e: figure axis follows its data ==")
+    p = os.path.join(ROOT, "code", "figs", "make_fig3_slot.py")
+    with open(p, encoding="utf-8") as fh:
+        src = fh.read()
+    check("figaxis", "slot figure derives its x range from the whiskers",
+          _axis_ok(src), "derived limits present" if _axis_ok(src) else "literal limit")
+    bad = "    ax.set_xlim(-3.2, 5.35)\n"
+    check("figaxis", "predicate rejects the truncated literal range",
+          not _axis_ok(bad), f"rejected={not _axis_ok(bad)}")
 
 
 def main():

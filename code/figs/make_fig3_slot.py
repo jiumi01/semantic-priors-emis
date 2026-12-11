@@ -55,29 +55,32 @@ def main():
               f"seeds {[round(x, 2) for x in td]}  val {np.mean(vd):+.1f}%")
     test_m, test_s, val_d = np.array(test_m), np.array(test_s), np.array(val_m)
 
-    fig, ax = plt.subplots(figsize=(3.5, 1.60), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.5, 1.95), layout="constrained")
     y = np.arange(len(slots))
-    pos = [t > 1.0 for t in test_m]
-    for yi, t, sd, p in zip(y, test_m, test_s, pos):
-        ax.barh(yi, t, height=0.34, color="#0072B2" if p else "#9CC3E0",
-                edgecolor="0.35" if not p else "0.25", lw=0.5, zorder=3)
+    for yi, t, sd in zip(y, test_m, test_s):
+        ax.barh(yi, t, height=0.32, color="#0072B2",
+                edgecolor="0.25", lw=0.5, zorder=3)
         ax.errorbar(t, yi, xerr=sd, fmt="none", ecolor="0.25", elinewidth=0.8,
                     capsize=2.0, capthick=0.8, zorder=4)
     ax.plot(val_d, y, ls="none", marker="D", ms=3.8, mfc="white", mec="#D55E00",
             mew=0.8, zorder=5)
+    # The value sits above the free end of its own bar, clear of the whisker.
     for yi, t in zip(y, test_m):
-        ax.annotate(f"{t:+.1f}", xy=(t, yi - 0.17), xytext=(0, -2.0), textcoords="offset points",
-                    ha="center", va="top", fontsize=7.6, color="0.15", zorder=6,
-                    bbox=dict(boxstyle="square,pad=0.03", fc="white", ec="none", alpha=0.92))
+        ax.annotate(f"{t:+.1f}", xy=(t, yi), xytext=(0, 4.8), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=7.6, color="0.15", zorder=7,
+                    bbox=dict(boxstyle="square,pad=0.02", fc="white", ec="none", alpha=0.95))
     for yi, v in zip(y, val_d):
-        ax.annotate(f"{v:+.1f}", xy=(v, yi), xytext=(3.5, 2.5), textcoords="offset points",
-                    ha="left", va="bottom", fontsize=6.8, color="#8a3b00", zorder=6,
+        ax.annotate(f"{v:+.1f}", xy=(v, yi), xytext=(3.0, -2.6), textcoords="offset points",
+                    ha="left", va="top", fontsize=6.8, color="#8a3b00", zorder=6,
                     bbox=dict(boxstyle="square,pad=0.04", fc="white", ec="none", alpha=0.9))
     ax.axvline(0, color="0.30", lw=1.0, zorder=2)
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=9.0)
-    ax.set_ylim(-0.52, len(slots) - 0.30)
-    ax.set_xlim(-3.2, 5.35)
+    ax.set_ylim(-0.66, len(slots) - 0.30)
+    # Range follows the whiskers, so no error bar is cut by the frame.
+    lo = min(t - sd for t, sd in zip(test_m, test_s))
+    hi = max(t + sd for t, sd in zip(test_m, test_s))
+    ax.set_xlim(lo - 0.30, hi + 0.30)
     ax.set_xticks([-2, 0, 2, 4])
     ax.set_xlabel("NMSE change when the slot is removed (%)", fontsize=9.0)
     ax.grid(True, axis="x", color="0.93", lw=0.4)

@@ -10,7 +10,7 @@ Four variants, each breaking exactly one slot of the template
 
 Each variant is re-encoded and stored as emb_clip32_<tag>_<split>.npy, so a
 pretraining run can be repeated with one slot cut and compared against the
-untouched 0.0616.
+untouched 0.06246.
 """
 
 import json
