@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(CODE)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, r"C:\Users\up\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\matplotlib\scripts")
 
 from ieee_style import apply_ieee_style, save_fig
 
@@ -66,9 +66,9 @@ def main():
     ax.plot(val_d, y, ls="none", marker="D", ms=3.8, mfc="white", mec="#D55E00",
             mew=0.8, zorder=5)
     for yi, t in zip(y, test_m):
-        ax.text(t - 0.30 if t >= 0 else t + 0.30, yi, f"{t:+.1f}", va="center",
-                ha="right" if t >= 0 else "left", fontsize=7.6,
-                color="white" if t > 1.0 else "0.15", zorder=6)
+        ax.annotate(f"{t:+.1f}", xy=(t, yi - 0.17), xytext=(0, -2.0), textcoords="offset points",
+                    ha="center", va="top", fontsize=7.6, color="0.15", zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.03", fc="white", ec="none", alpha=0.92))
     for yi, v in zip(y, val_d):
         ax.annotate(f"{v:+.1f}", xy=(v, yi), xytext=(3.5, 2.5), textcoords="offset points",
                     ha="left", va="bottom", fontsize=6.8, color="#8a3b00", zorder=6,

@@ -238,12 +238,22 @@ Linux and macOS:
 ```
 python - <<'PY'
 import hashlib, pathlib
+bad = n = 0
 for line in open("MANIFEST-md5.txt"):
     dig, name = line.split(None, 1)
-    got = hashlib.md5(pathlib.Path(name.strip()).read_bytes()).hexdigest()
-    print("OK " if got == dig else "MISMATCH ", name.strip())
+    name = name.strip().lstrip("*")          # md5sum writes "*" before binary paths
+    n += 1
+    if hashlib.md5(pathlib.Path(name).read_bytes()).hexdigest() != dig:
+        bad += 1
+        print("MISMATCH", name)
+print(f"{n} files, {bad} mismatched")
+raise SystemExit(1 if bad else 0)
 PY
 ```
+
+The leading `*` is the md5sum binary marker and is stripped before the path is
+opened. The script exits non-zero on any mismatch, so it can be used as a gate
+rather than as a printout.
 
 ## Citation
 

@@ -77,16 +77,16 @@ def main():
                 s.set_color("0.4")
             if nm is not None:
                 ax.text(0.04, 0.06, f"{nm[i]:.3f}", transform=ax.transAxes,
-                        fontsize=5.2, color="white", ha="left", va="bottom")
+                        fontsize=7.5, color="white", ha="left", va="bottom")
             if c == 0:
-                ax.set_ylabel(label, fontsize=6, labelpad=2)
+                ax.set_ylabel(label, fontsize=7.5, labelpad=2)
             if r == 0:
                 ax.set_title(f"{counts[i]} target" + ("s" if counts[i] > 1 else ""),
-                             fontsize=6.5, pad=3)
+                             fontsize=8.0, pad=3)
             if r == len(rows) - 1:
                 cax = fig.add_subplot(gs[len(rows), c])
                 cb = fig.colorbar(im, cax=cax, orientation="horizontal")
-                cb.ax.tick_params(labelsize=5, length=2, pad=1)
+                cb.ax.tick_params(labelsize=7.0, length=2, pad=1)
                 cb.set_ticks([0.0, round(vmax, 1)])
                 cb.ax.set_xticklabels([f"{0.0:.1f}", f"{vmax:.1f}"])
                 for tick, ha in zip(cb.ax.get_xticklabels(), ["left", "right"]):

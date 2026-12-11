@@ -3,7 +3,7 @@
 8b9922c54bc46bf76fbac48801b5040a *./.zenodo.json
 5105e014e58220bb83b47a723ea08c15 *./CITATION.cff
 0be16afd0332c89d32a179a3c8968ccc *./LICENSE
-4061164ac52bfea84ca2649510a74d8e *./README.md
+7538ad21ee3b92d54d9ff4213e3935f9 *./README.md
 c641cd7be3d7a62f4f935f409e5f97bd *./code/data/ablate_slots.py
 aeeb14d60dab405ca04867bf1f60ac64 *./code/data/bp.py
 a4a95cc9c223ebf1d9447611858b3365 *./code/data/dataset.py
@@ -36,10 +36,10 @@ ad07e0b855bad6f8bc98d2b46af0a52b *./code/eval/budget_analysis.py
 a6ee29184db08f541a5e5031dbb7452f *./code/eval/closure_check.py
 0040b2b20bd49b1cee17beca177608cb *./code/eval/cu_stats.py
 5ffda16185fa00d0cfd656694f0a046d *./code/eval/deployment_bootstrap.py
-b0b5dc75148249594ba0f3967ee77f2b *./code/eval/fig_recon.py
+c08648d07aa2433cab4ddc9422ba569b *./code/eval/fig_recon.py
 5ecfa00a1743108b8dc10bdde7665d42 *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
-722ea9d5421780922b6c98de0fe76698 *./code/eval/full_reaudit.py
+01ecf4c2f08d16cbdcad4028108bbc4c *./code/eval/full_reaudit.py
 adc9c373afabb00032bbabcc141b6105 *./code/eval/inference_cost_probe.py
 e1f5dacd91ea778b40153e58963fccfd *./code/eval/metrics.py
 b7c4deb872690f4eea913d0cd028e9dd *./code/eval/mie_check.py
@@ -60,9 +60,9 @@ ad7b4ae048a726791965e0299a236525 *./code/eval/summarise_runs.py
 ffbbde65e47d429cf5fc4e56065e92aa *./code/figs/fig2_complex_nmse.py
 006ed92a22f544841bf35a2403442dcc *./code/figs/ieee_style.py
 947e0ad7a9a48a200aec225e695bfc8a *./code/figs/make_curves.py
-f4c627d1c841265d591faa996e11d29c *./code/figs/make_fig3_slot.py
+83b2a8a75ca7ba98fc95d0b2c54fa577 *./code/figs/make_fig3_slot.py
 81b779e2c76dc8aa41e914d7ab891484 *./code/figs/make_fig4_v2.py
-fa24a565bc2c15e575bd4c193b927e61 *./code/figs/make_fig5_training.py
+d796220826253599810b522b7401e443 *./code/figs/make_fig5_training.py
 5b8f31fbe980197555c8e3ea8cd86800 *./code/models/cond_unet.py
 8f6699d76b047ac6939c126bc92dd23f *./code/models/condvae.py
 cf054e31b56e8ec484f7dda4d514457b *./code/models/cu_vae.py
@@ -96,9 +96,9 @@ abc8b86225095c373189695aaadef5d7 *./code/train/train_run.py
 597996b85255af7ba1db45fe7ee5844d *./data/README.md
 9bc237e3cd6fe58e7ab441b239e6d62f *./figs/fig1_framework.pdf
 d5c5d1dc1b57e826faab5304ce56610a *./figs/fig2_label_efficiency.pdf
-5c3c0011317f6c476170f86b93b72cb2 *./figs/fig3_slot_ablation.pdf
+912c98e9436cd8b296be8cee4bba08af *./figs/fig3_slot_ablation.pdf
 67138d575e68626c84a742c9f362d34c *./figs/fig4_resolution.pdf
-59da64f335ddd093eb3809c2db967f1f *./figs/fig5_training.pdf
+bd00b397d22e933594393e656be1b612 *./figs/fig5_training.pdf
 38c9e5cd46d92f6c0338fed469f1b56c *./requirements.txt
 4a6a8fa4dc55d96b17d08cd3b968439d *./results/BUD16000_A_4500_0.json
 e26b567715ab86d42ce7f71cf6d1493b *./results/BUD16000_A_4500_0_config.json

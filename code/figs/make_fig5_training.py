@@ -14,14 +14,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = r"D:\workbudd成果\冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法"
 OUT = os.path.join(ROOT, "figs")
 
 PRE = os.path.join(ROOT, "results", "robust_R6", "runs", "R6_s0_A", "metrics.csv")
 ADA = os.path.join(ROOT, "results", "HP_A_lr1e-5_s2000_A_50_0_train_log.csv")
 
 C_LOSS = "#4C72B0"
-C_VAL = "#C44E52"
+C_VAL = "#D55E00"
 
 
 def read(path):
@@ -59,7 +59,7 @@ for ax, path, title in (
                         ([2000, 4000] if s[-1] > 2000 else [1000, 2000])])
 
     ax2 = ax.twinx()
-    ax2.plot(s, val, color=C_VAL, marker="s", ms=2.0, lw=1.0)
+    ax2.plot(s, val, color=C_VAL, ls="--", marker="s", ms=2.0, lw=1.0)
     ax2.set_ylabel("validation NMSE", color=C_VAL, fontsize=6.5)
     ax2.tick_params(axis="y", colors=C_VAL)
 

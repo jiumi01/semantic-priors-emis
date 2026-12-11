@@ -453,6 +453,7 @@ def layer4_provenance():
           _prov_row_ok(good) and not _prov_row_ok(bad),
           f"good={_prov_row_ok(good)} bad={_prov_row_ok(bad)}")
     layer4_budget()
+    layer4_claims()
 
 
 def layer4_budget():
@@ -485,6 +486,79 @@ def layer4_budget():
 def _prov_row_ok(row):
     """A provenance row for the label sweep must cite R6sw and must not cite fsN."""
     return bool(row) and "R6sw" in row and "fsN" not in row
+
+
+def _clip_baseline(k):
+    """The intact-caption run of seed k, which every slot-ablation row is paired to."""
+    p = os.path.join(ROOT, "results", "robust_R6", "runs", f"R6_s{k}_clip",
+                     "test_results.json")
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _interval_ok(tex, mean_s, ci_s):
+    """A printed interval is backed only if both its mean and its bounds are there."""
+    return mean_s in tex and ci_s in tex
+
+
+def layer4_claims():
+    """Printed step ranges and the four slot intervals must match the archive.
+
+    Two classes are guarded here, both of which were wrong in a draft that every
+    other gate passed. The first is a statement about how much of a schedule a
+    run consumes: it was written as a percentage of the schedule and contradicted
+    ``steps_run``. The second is a run-level interval that the text asserted
+    without printing. The check recomputes both from the archived runs, so a
+    change in the runs or in the sentence breaks the gate instead of passing.
+    """
+    print("\n== Layer 4d: printed ranges and intervals ==")
+    with open(os.path.join(ROOT, "paper", "LongPaper", "sections",
+                           "05_attribution.tex"), encoding="utf-8") as fh:
+        attr = fh.read()
+    for steps in (8000, 16000):
+        rows = _run_jsons(f"BUD{steps}_*_4500_*.json")
+        best = sorted(int(d["best_step"]) for d in rows)
+        end = sorted(int(d["steps_run"]) for d in rows)
+        check("claims", f"{steps}-step selected-checkpoint range printed",
+              bool(rows) and f"{best[0]} to {best[-1]}" in attr,
+              f"archive {best[0]}-{best[-1]}")
+        check("claims", f"{steps}-step run-end range printed",
+              bool(rows) and f"between {end[0]} and {end[-1]}" in attr,
+              f"archive {end[0]}-{end[-1]}")
+    check("claims", "no percentage-of-schedule claim above the archive",
+          "of the schedule it was given" not in attr,
+          "sentence withdrawn; consumption is stated as steps")
+
+    with open(os.path.join(ROOT, "paper", "LongPaper", "sections",
+                           "07_reliability.tex"), encoding="utf-8") as fh:
+        rel = fh.read()
+    bases = [_clip_baseline(k) for k in range(3)]
+    bt = [b["test30"]["nmse"] for b in bases]
+    t975 = 4.302652729911275  # two-sided 95%, two degrees of freedom
+    for slot in ("shape", "contrast", "loc", "count"):
+        rows = _run_jsons(f"R6slot_{slot}_B_4500_*.json")
+        if len(rows) != 3:
+            check("claims", f"slot {slot} runs present", False, f"{len(rows)} runs")
+            continue
+        diffs = np.array([(rows[k]["test30"]["nmse"] / bt[rows[k]["seed"]] - 1) * 100
+                          for k in range(3)])
+        m = float(diffs.mean())
+        se = float(diffs.std(ddof=1) / np.sqrt(len(diffs)))
+        lo, hi = m - t975 * se, m + t975 * se
+        mean_s = f"${m:+.1f}\\%$"
+        ci_s = f"$[{lo:+.1f},{hi:+.1f}]$"
+        check("claims", f"slot {slot} mean and interval printed",
+              _interval_ok(rel, mean_s, ci_s), f"{mean_s} {ci_s}")
+        # The interval has to be the run-level one, not a scene-level one: a
+        # scene-level interval on this comparison would be far narrower.
+        check("claims", f"slot {slot} interval is wider than a scene-level one",
+              (hi - lo) > 0.5, f"width {hi - lo:.2f} points")
+    good = _interval_ok("Shape & 29.1\\% & $+2.5\\%$ & $[-4.2,+9.3]$ & $+3.0\\%$ \\\\",
+                        "$+2.5\\%$", "$[-4.2,+9.3]$")
+    bad = _interval_ok("Shape & 29.1\\% & $+2.5\\%$ & $[+0.1,+5.0]$ & $+3.0\\%$ \\\\",
+                       "$+2.5\\%$", "$[-4.2,+9.3]$")
+    check("claims", "interval predicate accepts the printed row and rejects a fabricated one",
+          good and not bad, f"good={good} bad={bad}")
 
 
 def holm_val(p):
