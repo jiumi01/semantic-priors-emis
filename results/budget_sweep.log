@@ -1,0 +1,371 @@
+=== BUD8000 cond=A seed=0 2026-12-11T19:50:28+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.5416 valNMSE 0.5238 best@250 8s
+  step   500 loss 0.2336 valNMSE 0.2971 best@500 16s
+  step   750 loss 0.1792 valNMSE 0.1751 best@750 23s
+  step  1000 loss 0.1507 valNMSE 0.1522 best@1000 30s
+  step  1250 loss 0.1389 valNMSE 0.1399 best@1250 37s
+  step  1500 loss 0.1107 valNMSE 0.1261 best@1500 45s
+  step  1750 loss 0.1043 valNMSE 0.1145 best@1750 52s
+  step  2000 loss 0.0948 valNMSE 0.0924 best@2000 60s
+  step  2250 loss 0.0779 valNMSE 0.0890 best@2250 67s
+  step  2500 loss 0.0850 valNMSE 0.0909 best@2250 75s
+  step  2750 loss 0.0728 valNMSE 0.0868 best@2750 83s
+  step  3000 loss 0.0670 valNMSE 0.0847 best@3000 91s
+  step  3250 loss 0.0684 valNMSE 0.0777 best@3250 99s
+  step  3500 loss 0.0524 valNMSE 0.0839 best@3250 109s
+  step  3750 loss 0.0552 valNMSE 0.0744 best@3750 128s
+  step  4000 loss 0.0457 valNMSE 0.0751 best@3750 144s
+  step  4250 loss 0.0403 valNMSE 0.0693 best@4250 158s
+  step  4500 loss 0.0345 valNMSE 0.0703 best@4250 172s
+  step  4750 loss 0.0304 valNMSE 0.0716 best@4250 187s
+  step  5000 loss 0.0289 valNMSE 0.0688 best@5000 201s
+  step  5250 loss 0.0258 valNMSE 0.0694 best@5000 215s
+  step  5500 loss 0.0219 valNMSE 0.0700 best@5000 230s
+  step  5750 loss 0.0193 valNMSE 0.0705 best@5000 244s
+  step  6000 loss 0.0168 valNMSE 0.0703 best@5000 258s
+  step  6250 loss 0.0173 valNMSE 0.0708 best@5000 274s
+  step  6500 loss 0.0158 valNMSE 0.0710 best@5000 288s
+  step  6750 loss 0.0148 valNMSE 0.0720 best@5000 302s
+  step  7000 loss 0.0143 valNMSE 0.0723 best@5000 316s
+[BUD8000_A_4500_0] steps 7000 best@5000 | test30 NMSE 0.0681 SSIM 0.9766 | test20 0.0761 | test10 0.1381 | 315.9s | 2.56M
+RC=0 2026-12-11T19:56:21+08:00
+=== BUD8000 cond=B seed=0 2026-12-11T19:56:21+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.4692 valNMSE 0.4061 best@250 15s
+  step   500 loss 0.2272 valNMSE 0.2066 best@500 30s
+  step   750 loss 0.1561 valNMSE 0.1741 best@750 47s
+  step  1000 loss 0.1294 valNMSE 0.1325 best@1000 61s
+  step  1250 loss 0.1147 valNMSE 0.1563 best@1000 76s
+  step  1500 loss 0.1040 valNMSE 0.0995 best@1500 90s
+  step  1750 loss 0.1032 valNMSE 0.1054 best@1500 107s
+  step  2000 loss 0.0859 valNMSE 0.0997 best@1500 121s
+  step  2250 loss 0.0706 valNMSE 0.0869 best@2250 136s
+  step  2500 loss 0.0706 valNMSE 0.0761 best@2500 150s
+  step  2750 loss 0.0629 valNMSE 0.0791 best@2500 167s
+  step  3000 loss 0.0553 valNMSE 0.0790 best@2500 181s
+  step  3250 loss 0.0469 valNMSE 0.0756 best@3250 196s
+  step  3500 loss 0.0415 valNMSE 0.0703 best@3500 210s
+  step  3750 loss 0.0418 valNMSE 0.0673 best@3750 227s
+  step  4000 loss 0.0343 valNMSE 0.0687 best@3750 241s
+  step  4250 loss 0.0291 valNMSE 0.0662 best@4250 255s
+  step  4500 loss 0.0245 valNMSE 0.0675 best@4250 270s
+  step  4750 loss 0.0205 valNMSE 0.0663 best@4250 286s
+  step  5000 loss 0.0191 valNMSE 0.0653 best@5000 303s
+  step  5250 loss 0.0168 valNMSE 0.0669 best@5000 317s
+  step  5500 loss 0.0144 valNMSE 0.0669 best@5000 334s
+  step  5750 loss 0.0125 valNMSE 0.0666 best@5000 348s
+  step  6000 loss 0.0112 valNMSE 0.0681 best@5000 365s
+  step  6250 loss 0.0109 valNMSE 0.0676 best@5000 379s
+  step  6500 loss 0.0101 valNMSE 0.0682 best@5000 393s
+  step  6750 loss 0.0094 valNMSE 0.0686 best@5000 408s
+  step  7000 loss 0.0090 valNMSE 0.0688 best@5000 425s
+[BUD8000_B_4500_0] steps 7000 best@5000 | test30 NMSE 0.0647 SSIM 0.9789 | test20 0.0708 | test10 0.1174 | 425.0s | 2.56M
+RC=0 2026-12-11T20:03:53+08:00
+=== BUD8000 cond=A seed=1 2026-12-11T20:03:53+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.4323 valNMSE 0.4410 best@250 15s
+  step   500 loss 0.2774 valNMSE 0.2795 best@500 32s
+  step   750 loss 0.2775 valNMSE 0.4559 best@500 48s
+  step  1000 loss 0.2078 valNMSE 0.2274 best@1000 62s
+  step  1250 loss 0.1466 valNMSE 0.1264 best@1250 77s
+  step  1500 loss 0.1310 valNMSE 0.1099 best@1500 93s
+  step  1750 loss 0.1149 valNMSE 0.1100 best@1500 107s
+  step  2000 loss 0.1021 valNMSE 0.1179 best@1500 121s
+  step  2250 loss 0.1016 valNMSE 0.1162 best@1500 137s
+  step  2500 loss 0.0897 valNMSE 0.0849 best@2500 155s
+  step  2750 loss 0.0822 valNMSE 0.0884 best@2500 171s
+  step  3000 loss 0.0721 valNMSE 0.0939 best@2500 184s
+  step  3250 loss 0.0629 valNMSE 0.0800 best@3250 201s
+  step  3500 loss 0.0561 valNMSE 0.0750 best@3500 215s
+  step  3750 loss 0.0507 valNMSE 0.0724 best@3750 229s
+  step  4000 loss 0.0463 valNMSE 0.0728 best@3750 246s
+  step  4250 loss 0.0409 valNMSE 0.0709 best@4250 258s
+  step  4500 loss 0.0331 valNMSE 0.0732 best@4250 274s
+  step  4750 loss 0.0299 valNMSE 0.0732 best@4250 291s
+  step  5000 loss 0.0274 valNMSE 0.0725 best@4250 308s
+  step  5250 loss 0.0233 valNMSE 0.0720 best@4250 323s
+  step  5500 loss 0.0203 valNMSE 0.0740 best@4250 340s
+  step  5750 loss 0.0176 valNMSE 0.0735 best@4250 358s
+  step  6000 loss 0.0158 valNMSE 0.0756 best@4250 375s
+  step  6250 loss 0.0154 valNMSE 0.0752 best@4250 389s
+[BUD8000_A_4500_1] steps 6250 best@4250 | test30 NMSE 0.0707 SSIM 0.9773 | test20 0.0780 | test10 0.1372 | 389.1s | 2.56M
+RC=0 2026-12-11T20:10:48+08:00
+=== BUD8000 cond=B seed=1 2026-12-11T20:10:48+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.5112 valNMSE 0.3208 best@250 17s
+  step   500 loss 0.2824 valNMSE 0.2469 best@500 27s
+  step   750 loss 0.1860 valNMSE 0.2126 best@750 35s
+  step  1000 loss 0.1872 valNMSE 0.1613 best@1000 51s
+  step  1250 loss 0.1356 valNMSE 0.1225 best@1250 66s
+  step  1500 loss 0.1131 valNMSE 0.1219 best@1500 83s
+  step  1750 loss 0.1026 valNMSE 0.0959 best@1750 102s
+  step  2000 loss 0.0843 valNMSE 0.0880 best@2000 117s
+  step  2250 loss 0.0875 valNMSE 0.0873 best@2250 134s
+  step  2500 loss 0.0742 valNMSE 0.0844 best@2500 149s
+  step  2750 loss 0.0638 valNMSE 0.0799 best@2750 165s
+  step  3000 loss 0.0599 valNMSE 0.0770 best@3000 179s
+  step  3250 loss 0.0494 valNMSE 0.0725 best@3250 195s
+  step  3500 loss 0.0419 valNMSE 0.0707 best@3500 212s
+  step  3750 loss 0.0381 valNMSE 0.0708 best@3500 228s
+  step  4000 loss 0.0337 valNMSE 0.0684 best@4000 243s
+  step  4250 loss 0.0273 valNMSE 0.0678 best@4250 259s
+  step  4500 loss 0.0220 valNMSE 0.0672 best@4500 276s
+  step  4750 loss 0.0196 valNMSE 0.0685 best@4500 293s
+  step  5000 loss 0.0175 valNMSE 0.0692 best@4500 308s
+  step  5250 loss 0.0149 valNMSE 0.0687 best@4500 327s
+  step  5500 loss 0.0128 valNMSE 0.0689 best@4500 343s
+  step  5750 loss 0.0111 valNMSE 0.0686 best@4500 360s
+  step  6000 loss 0.0101 valNMSE 0.0695 best@4500 384s
+  step  6250 loss 0.0097 valNMSE 0.0693 best@4500 409s
+  step  6500 loss 0.0090 valNMSE 0.0694 best@4500 434s
+[BUD8000_B_4500_1] steps 6500 best@4500 | test30 NMSE 0.0656 SSIM 0.9792 | test20 0.0712 | test10 0.1167 | 434.4s | 2.56M
+RC=0 2026-12-11T20:18:36+08:00
+=== BUD8000 cond=A seed=2 2026-12-11T20:18:36+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.7384 valNMSE 0.5648 best@250 17s
+  step   500 loss 0.3031 valNMSE 0.2603 best@500 34s
+  step   750 loss 0.1835 valNMSE 0.2146 best@750 52s
+  step  1000 loss 0.1442 valNMSE 0.1454 best@1000 68s
+  step  1250 loss 0.1267 valNMSE 0.1120 best@1250 85s
+  step  1500 loss 0.1235 valNMSE 0.1227 best@1250 102s
+  step  1750 loss 0.1098 valNMSE 0.1041 best@1750 120s
+  step  2000 loss 0.0850 valNMSE 0.1027 best@2000 136s
+  step  2250 loss 0.0774 valNMSE 0.0880 best@2250 152s
+  step  2500 loss 0.0770 valNMSE 0.0839 best@2500 170s
+  step  2750 loss 0.0730 valNMSE 0.0871 best@2500 186s
+  step  3000 loss 0.0624 valNMSE 0.0772 best@3000 202s
+  step  3250 loss 0.0543 valNMSE 0.0794 best@3000 217s
+  step  3500 loss 0.0452 valNMSE 0.0780 best@3000 234s
+  step  3750 loss 0.0457 valNMSE 0.0744 best@3750 249s
+  step  4000 loss 0.0393 valNMSE 0.0760 best@3750 266s
+  step  4250 loss 0.0325 valNMSE 0.0737 best@4250 282s
+  step  4500 loss 0.0269 valNMSE 0.0749 best@4250 300s
+  step  4750 loss 0.0242 valNMSE 0.0749 best@4250 315s
+  step  5000 loss 0.0218 valNMSE 0.0748 best@4250 330s
+  step  5250 loss 0.0184 valNMSE 0.0746 best@4250 348s
+  step  5500 loss 0.0162 valNMSE 0.0764 best@4250 366s
+  step  5750 loss 0.0141 valNMSE 0.0762 best@4250 380s
+  step  6000 loss 0.0128 valNMSE 0.0768 best@4250 399s
+  step  6250 loss 0.0123 valNMSE 0.0777 best@4250 416s
+[BUD8000_A_4500_2] steps 6250 best@4250 | test30 NMSE 0.0733 SSIM 0.9760 | test20 0.0817 | test10 0.1451 | 415.9s | 2.56M
+RC=0 2026-12-11T20:25:59+08:00
+=== BUD8000 cond=B seed=2 2026-12-11T20:26:00+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.7260 valNMSE 0.6810 best@250 19s
+  step   500 loss 0.2759 valNMSE 0.4247 best@500 32s
+  step   750 loss 0.1873 valNMSE 0.2393 best@750 48s
+  step  1000 loss 0.1333 valNMSE 0.1393 best@1000 66s
+  step  1250 loss 0.1201 valNMSE 0.1091 best@1250 82s
+  step  1500 loss 0.1043 valNMSE 0.1196 best@1250 94s
+  step  1750 loss 0.0977 valNMSE 0.0870 best@1750 111s
+  step  2000 loss 0.0843 valNMSE 0.1000 best@1750 125s
+  step  2250 loss 0.0772 valNMSE 0.1074 best@1750 138s
+  step  2500 loss 0.0674 valNMSE 0.0878 best@1750 155s
+  step  2750 loss 0.0615 valNMSE 0.0733 best@2750 171s
+  step  3000 loss 0.0529 valNMSE 0.0730 best@3000 183s
+  step  3250 loss 0.0449 valNMSE 0.0714 best@3250 194s
+  step  3500 loss 0.0377 valNMSE 0.0713 best@3500 209s
+  step  3750 loss 0.0362 valNMSE 0.0689 best@3750 217s
+  step  4000 loss 0.0345 valNMSE 0.0711 best@3750 235s
+  step  4250 loss 0.0269 valNMSE 0.0670 best@4250 252s
+  step  4500 loss 0.0216 valNMSE 0.0685 best@4250 261s
+  step  4750 loss 0.0190 valNMSE 0.0672 best@4250 268s
+  step  5000 loss 0.0170 valNMSE 0.0673 best@4250 283s
+  step  5250 loss 0.0148 valNMSE 0.0665 best@5250 300s
+  step  5500 loss 0.0127 valNMSE 0.0676 best@5250 312s
+  step  5750 loss 0.0111 valNMSE 0.0679 best@5250 320s
+  step  6000 loss 0.0102 valNMSE 0.0684 best@5250 338s
+  step  6250 loss 0.0098 valNMSE 0.0692 best@5250 345s
+  step  6500 loss 0.0090 valNMSE 0.0686 best@5250 352s
+  step  6750 loss 0.0085 valNMSE 0.0688 best@5250 360s
+  step  7000 loss 0.0080 valNMSE 0.0692 best@5250 367s
+  step  7250 loss 0.0076 valNMSE 0.0690 best@5250 374s
+[BUD8000_B_4500_2] steps 7250 best@5250 | test30 NMSE 0.0666 SSIM 0.9788 | test20 0.0733 | test10 0.1221 | 373.9s | 2.56M
+RC=0 2026-12-11T20:32:35+08:00
+=== BUD16000 cond=A seed=0 2026-12-11T20:32:35+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.4808 valNMSE 0.3333 best@250 8s
+  step   500 loss 0.2356 valNMSE 0.1983 best@500 20s
+  step   750 loss 0.1704 valNMSE 0.1595 best@750 34s
+  step  1000 loss 0.1315 valNMSE 0.1329 best@1000 49s
+  step  1250 loss 0.1232 valNMSE 0.1140 best@1250 61s
+  step  1500 loss 0.1106 valNMSE 0.1115 best@1500 73s
+  step  1750 loss 0.0983 valNMSE 0.1009 best@1750 88s
+  step  2000 loss 0.0927 valNMSE 0.0924 best@2000 95s
+  step  2250 loss 0.0830 valNMSE 0.0881 best@2250 112s
+  step  2500 loss 0.0804 valNMSE 0.0881 best@2250 121s
+  step  2750 loss 0.0754 valNMSE 0.0807 best@2750 130s
+  step  3000 loss 0.0760 valNMSE 0.0859 best@2750 147s
+  step  3250 loss 0.0713 valNMSE 0.0972 best@2750 155s
+  step  3500 loss 0.0628 valNMSE 0.0858 best@2750 171s
+  step  3750 loss 0.0582 valNMSE 0.0754 best@3750 181s
+  step  4000 loss 0.0580 valNMSE 0.0817 best@3750 192s
+  step  4250 loss 0.0447 valNMSE 0.0836 best@3750 207s
+  step  4500 loss 0.0393 valNMSE 0.0736 best@4500 214s
+  step  4750 loss 0.0377 valNMSE 0.0801 best@4500 229s
+  step  5000 loss 0.0335 valNMSE 0.0766 best@4500 240s
+  step  5250 loss 0.0320 valNMSE 0.0921 best@4500 256s
+  step  5500 loss 0.0264 valNMSE 0.0795 best@4500 265s
+  step  5750 loss 0.0227 valNMSE 0.0771 best@4500 273s
+  step  6000 loss 0.0201 valNMSE 0.0755 best@4500 288s
+  step  6250 loss 0.0202 valNMSE 0.0841 best@4500 302s
+  step  6500 loss 0.0186 valNMSE 0.0785 best@4500 315s
+[BUD16000_A_4500_0] steps 6500 best@4500 | test30 NMSE 0.0727 SSIM 0.9748 | test20 0.0799 | test10 0.1371 | 314.9s | 2.56M
+RC=0 2026-12-11T20:38:51+08:00
+=== BUD16000 cond=B seed=0 2026-12-11T20:38:51+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.4769 valNMSE 0.2994 best@250 21s
+  step   500 loss 0.2417 valNMSE 0.2457 best@500 36s
+  step   750 loss 0.1709 valNMSE 0.1818 best@750 51s
+  step  1000 loss 0.1330 valNMSE 0.1588 best@1000 68s
+  step  1250 loss 0.1262 valNMSE 0.1311 best@1250 85s
+  step  1500 loss 0.1083 valNMSE 0.1012 best@1500 102s
+  step  1750 loss 0.0937 valNMSE 0.1143 best@1500 120s
+  step  2000 loss 0.0777 valNMSE 0.0853 best@2000 139s
+  step  2250 loss 0.0763 valNMSE 0.0843 best@2250 156s
+  step  2500 loss 0.0724 valNMSE 0.0840 best@2500 188s
+  step  2750 loss 0.0662 valNMSE 0.0788 best@2750 225s
+  step  3000 loss 0.0601 valNMSE 0.1181 best@2750 253s
+  step  3250 loss 0.0536 valNMSE 0.0774 best@3250 289s
+  step  3500 loss 0.0435 valNMSE 0.0819 best@3250 321s
+  step  3750 loss 0.0450 valNMSE 0.0698 best@3750 350s
+  step  4000 loss 0.0410 valNMSE 0.0874 best@3750 376s
+  step  4250 loss 0.0368 valNMSE 0.0729 best@3750 402s
+  step  4500 loss 0.0283 valNMSE 0.0714 best@3750 428s
+  step  4750 loss 0.0260 valNMSE 0.0724 best@3750 454s
+  step  5000 loss 0.0255 valNMSE 0.0707 best@3750 480s
+  step  5250 loss 0.0218 valNMSE 0.0727 best@3750 505s
+  step  5500 loss 0.0232 valNMSE 0.0738 best@3750 532s
+  step  5750 loss 0.0168 valNMSE 0.0699 best@3750 560s
+[BUD16000_B_4500_0] steps 5750 best@3750 | test30 NMSE 0.0678 SSIM 0.9777 | test20 0.0737 | test10 0.1181 | 559.8s | 2.56M
+RC=0 2026-12-11T20:48:51+08:00
+=== BUD16000 cond=A seed=1 2026-12-11T20:48:52+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.4904 valNMSE 0.3625 best@250 30s
+  step   500 loss 0.2453 valNMSE 0.2189 best@500 59s
+  step   750 loss 0.2693 valNMSE 0.2057 best@750 85s
+  step  1000 loss 0.1736 valNMSE 0.1789 best@1000 113s
+  step  1250 loss 0.1511 valNMSE 0.1424 best@1250 139s
+  step  1500 loss 0.1287 valNMSE 0.1221 best@1500 162s
+  step  1750 loss 0.1112 valNMSE 0.1083 best@1750 187s
+  step  2000 loss 0.0964 valNMSE 0.0974 best@2000 211s
+  step  2250 loss 0.0844 valNMSE 0.0954 best@2250 237s
+  step  2500 loss 0.0891 valNMSE 0.1020 best@2250 256s
+  step  2750 loss 0.0770 valNMSE 0.0819 best@2750 274s
+  step  3000 loss 0.0676 valNMSE 0.0788 best@3000 290s
+  step  3250 loss 0.0646 valNMSE 0.1058 best@3000 306s
+  step  3500 loss 0.0524 valNMSE 0.0773 best@3500 324s
+  step  3750 loss 0.0540 valNMSE 0.0874 best@3500 341s
+  step  4000 loss 0.0477 valNMSE 0.0738 best@4000 356s
+  step  4250 loss 0.0398 valNMSE 0.0775 best@4000 370s
+  step  4500 loss 0.0343 valNMSE 0.0746 best@4000 385s
+  step  4750 loss 0.0313 valNMSE 0.0747 best@4000 403s
+  step  5000 loss 0.0288 valNMSE 0.0816 best@4000 420s
+  step  5250 loss 0.0237 valNMSE 0.0801 best@4000 436s
+  step  5500 loss 0.0232 valNMSE 0.0796 best@4000 454s
+  step  5750 loss 0.0196 valNMSE 0.0777 best@4000 470s
+  step  6000 loss 0.0166 valNMSE 0.0758 best@4000 488s
+[BUD16000_A_4500_1] steps 6000 best@4000 | test30 NMSE 0.0728 SSIM 0.9766 | test20 0.0798 | test10 0.1370 | 487.8s | 2.56M
+RC=0 2026-12-11T20:57:54+08:00
+=== BUD16000 cond=B seed=1 2026-12-11T20:57:54+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.5808 valNMSE 0.4709 best@250 8s
+  step   500 loss 0.3651 valNMSE 0.3535 best@500 15s
+  step   750 loss 0.2067 valNMSE 0.1946 best@750 23s
+  step  1000 loss 0.1553 valNMSE 0.1532 best@1000 30s
+  step  1250 loss 0.1340 valNMSE 0.1595 best@1000 38s
+  step  1500 loss 0.1182 valNMSE 0.1228 best@1500 45s
+  step  1750 loss 0.0979 valNMSE 0.1008 best@1750 53s
+  step  2000 loss 0.0866 valNMSE 0.0939 best@2000 61s
+  step  2250 loss 0.0899 valNMSE 0.0993 best@2000 68s
+  step  2500 loss 0.0750 valNMSE 0.0824 best@2500 76s
+  step  2750 loss 0.0703 valNMSE 0.0806 best@2750 83s
+  step  3000 loss 0.0623 valNMSE 0.0774 best@3000 91s
+  step  3250 loss 0.0515 valNMSE 0.0729 best@3250 98s
+  step  3500 loss 0.0461 valNMSE 0.0700 best@3500 105s
+  step  3750 loss 0.0463 valNMSE 0.0736 best@3500 113s
+  step  4000 loss 0.0415 valNMSE 0.0681 best@4000 121s
+  step  4250 loss 0.0388 valNMSE 0.0687 best@4000 128s
+  step  4500 loss 0.0335 valNMSE 0.0705 best@4000 136s
+  step  4750 loss 0.0289 valNMSE 0.0698 best@4000 143s
+  step  5000 loss 0.0265 valNMSE 0.0751 best@4000 151s
+  step  5250 loss 0.0228 valNMSE 0.0730 best@4000 158s
+  step  5500 loss 0.0193 valNMSE 0.0732 best@4000 166s
+  step  5750 loss 0.0166 valNMSE 0.0701 best@4000 173s
+  step  6000 loss 0.0212 valNMSE 0.0706 best@4000 181s
+[BUD16000_B_4500_1] steps 6000 best@4000 | test30 NMSE 0.0671 SSIM 0.9670 | test20 0.0725 | test10 0.1171 | 180.9s | 2.56M
+RC=0 2026-12-11T21:01:10+08:00
+=== BUD16000 cond=A seed=2 2026-12-11T21:01:10+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.7821 valNMSE 0.8193 best@250 8s
+  step   500 loss 0.2955 valNMSE 0.2892 best@500 16s
+  step   750 loss 0.1618 valNMSE 0.2048 best@750 23s
+  step  1000 loss 0.1380 valNMSE 0.1448 best@1000 31s
+  step  1250 loss 0.1252 valNMSE 0.1202 best@1250 39s
+  step  1500 loss 0.1101 valNMSE 0.1080 best@1500 46s
+  step  1750 loss 0.0950 valNMSE 0.0922 best@1750 54s
+  step  2000 loss 0.0949 valNMSE 0.0915 best@2000 61s
+  step  2250 loss 0.0786 valNMSE 0.0861 best@2250 69s
+  step  2500 loss 0.0768 valNMSE 0.0846 best@2500 77s
+  step  2750 loss 0.0714 valNMSE 0.0830 best@2750 84s
+  step  3000 loss 0.0746 valNMSE 0.0848 best@2750 92s
+  step  3250 loss 0.0593 valNMSE 0.0857 best@2750 100s
+  step  3500 loss 0.0485 valNMSE 0.0802 best@3500 107s
+  step  3750 loss 0.0500 valNMSE 0.0846 best@3500 115s
+  step  4000 loss 0.0460 valNMSE 0.0748 best@4000 123s
+  step  4250 loss 0.0388 valNMSE 0.0758 best@4000 130s
+  step  4500 loss 0.0327 valNMSE 0.0771 best@4000 138s
+  step  4750 loss 0.0285 valNMSE 0.0787 best@4000 145s
+  step  5000 loss 0.0272 valNMSE 0.0781 best@4000 153s
+  step  5250 loss 0.0242 valNMSE 0.0836 best@4000 160s
+  step  5500 loss 0.0208 valNMSE 0.0782 best@4000 168s
+  step  5750 loss 0.0184 valNMSE 0.0781 best@4000 176s
+  step  6000 loss 0.0166 valNMSE 0.0752 best@4000 183s
+[BUD16000_A_4500_2] steps 6000 best@4000 | test30 NMSE 0.0718 SSIM 0.9776 | test20 0.0797 | test10 0.1385 | 183.1s | 2.56M
+RC=0 2026-12-11T21:04:28+08:00
+=== BUD16000 cond=B seed=2 2026-12-11T21:04:28+08:00 ===
+  PCA fitted on 4450 pretraining captions
+  held out 50 ids -> 4450 training samples
+  step   250 loss 0.6271 valNMSE 0.4705 best@250 8s
+  step   500 loss 0.2648 valNMSE 0.2284 best@500 16s
+  step   750 loss 0.1657 valNMSE 0.1709 best@750 23s
+  step  1000 loss 0.1352 valNMSE 0.1277 best@1000 31s
+  step  1250 loss 0.1142 valNMSE 0.1479 best@1000 38s
+  step  1500 loss 0.0995 valNMSE 0.1258 best@1500 46s
+  step  1750 loss 0.0921 valNMSE 0.1192 best@1750 54s
+  step  2000 loss 0.0864 valNMSE 0.0957 best@2000 61s
+  step  2250 loss 0.0782 valNMSE 0.0898 best@2250 69s
+  step  2500 loss 0.0666 valNMSE 0.0928 best@2250 77s
+  step  2750 loss 0.0613 valNMSE 0.0735 best@2750 84s
+  step  3000 loss 0.0547 valNMSE 0.0746 best@2750 92s
+  step  3250 loss 0.0477 valNMSE 0.0735 best@2750 99s
+  step  3500 loss 0.0395 valNMSE 0.0714 best@3500 107s
+  step  3750 loss 0.0417 valNMSE 0.0717 best@3500 115s
+  step  4000 loss 0.0360 valNMSE 0.0719 best@3500 122s
+  step  4250 loss 0.0302 valNMSE 0.0705 best@4250 130s
+  step  4500 loss 0.0297 valNMSE 0.0712 best@4250 137s
+  step  4750 loss 0.0284 valNMSE 0.0732 best@4250 145s
+  step  5000 loss 0.0221 valNMSE 0.0687 best@5000 153s
+  step  5250 loss 0.0196 valNMSE 0.0712 best@5000 161s
+  step  5500 loss 0.0165 valNMSE 0.0711 best@5000 169s
+  step  5750 loss 0.0148 valNMSE 0.0738 best@5000 176s
+  step  6000 loss 0.0138 valNMSE 0.0713 best@5000 184s
+  step  6250 loss 0.0130 valNMSE 0.0703 best@5000 192s
+  step  6500 loss 0.0117 valNMSE 0.0722 best@5000 200s
+  step  6750 loss 0.0110 valNMSE 0.0720 best@5000 207s
+  step  7000 loss 0.0092 valNMSE 0.0716 best@5000 215s
+[BUD16000_B_4500_2] steps 7000 best@5000 | test30 NMSE 0.0679 SSIM 0.9777 | test20 0.0738 | test10 0.1169 | 214.9s | 2.56M
+RC=0 2026-12-11T21:08:19+08:00
+ALL_DONE 2026-12-11T21:08:19+08:00

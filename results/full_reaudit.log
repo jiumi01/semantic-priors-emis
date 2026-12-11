@@ -72,5 +72,19 @@
   [PASS] paper :: CVAE Holm primary p 0.000128 1.277e-04
   [PASS] paper :: printed Holm 2.5e-3 anchored to archive 2.498e-03
 
+== Layer 4b: provenance identity of Table V ==
+  [PASS] provenance :: Table V source R6swA_100 mean 0.0674 0.067385
+  [PASS] provenance :: R6sw runs start from a backbone checkpoint init=checkpoint.pt
+  [PASS] provenance :: R6sw trains the conditioner only 91008 params
+  [PASS] provenance :: fsN is a full-model tag, not the frozen conditioner 2564962 params, NMSE 0.0773
+  [PASS] provenance :: provenance table cites R6sw and not fsN Label sweep (Table~V) & \texttt{train/train\_run.py} & \texttt{R6sw\{A
+  [PASS] provenance :: row predicate accepts R6sw and rejects fsN good=True bad=False
+
+== Layer 4c: budget extension ==
+  [PASS] budget :: gain survives the 8000-step budget 7.09% over 3 seeds
+  [PASS] budget :: 8000-step runs stop by early stopping steps_run [6250, 6500, 7000, 7250]
+  [PASS] budget :: gain survives the 16000-step budget 6.61% over 3 seeds
+  [PASS] budget :: 16000-step runs stop by early stopping steps_run [5750, 6000, 6500, 7000]
+
 ==== TOTAL FAILURES: 0 ====
 RC=0

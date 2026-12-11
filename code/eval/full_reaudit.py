@@ -386,10 +386,105 @@ def layer4_paper(table, recomputed):
     ph = holm(prim)
     check("paper", "CVAE Holm primary p 0.000128",
           abs(ph[0] - 1.28e-4) < 5e-6, f"{ph[0]:.3e}")
-    # The printed Holm value in Sec. V-A is the backbone text contrast, the
-    # second-smallest raw p in this four-contrast family (1.25e-3 x 2).
+    # The printed Holm value in Sec. V-A is the backbone text contrast. Its raw
+    # p (1.25e-3) is the third-smallest of the four, so m - rank = 2 and the
+    # adjusted value is 2 x 1.25e-3. Calling it "second-smallest" would be wrong:
+    # the second-smallest raw p is CU4 text (5.44e-4), which adjusts to 2.18e-3.
     check("paper", "printed Holm 2.5e-3 anchored to archive",
           abs(ph[1] - 2.5e-3) < 5e-5, f"{ph[1]:.3e}")
+    layer4_provenance()
+
+
+def _run_jsons(pat):
+    out = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "results", pat))):
+        if "config" in os.path.basename(f):
+            continue
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        if "test30" in d:
+            out.append(d)
+    return out
+
+
+def layer4_provenance():
+    """Table V must be backed by conditioner-only runs, not full-model ones.
+
+    Class-level check: any table that claims to sweep a *frozen conditioner* has
+    to point at runs whose `init` is the backbone checkpoint and whose parameter
+    count matches the conditioner alone. The earlier draft pointed at `fsN*`,
+    which retrains 2.56M parameters from `preN*`; that tag reaches 0.0792, so a
+    reader following the provenance table could not reproduce Table V.
+    """
+    print("\n== Layer 4b: provenance identity of Table V ==")
+    sw = _run_jsons("R6swA_100_*.json")
+    if not sw:
+        check("provenance", "Table V source R6swA_100 present", False, "no runs")
+        return
+    m = float(np.mean([d["test30"]["nmse"] for d in sw]))
+    check("provenance", "Table V source R6swA_100 mean 0.0674",
+          abs(m - 0.0674) < 5e-5, f"{m:.6f}")
+    check("provenance", "R6sw runs start from a backbone checkpoint",
+          all(str(d.get("init", "")).endswith("checkpoint.pt") for d in sw),
+          f"init={sw[0].get('init')}")
+    n_cond = int(sw[0].get("params", -1))
+    check("provenance", "R6sw trains the conditioner only",
+          0 < n_cond < 200_000, f"{n_cond} params")
+    full = _run_jsons("fsN250_*.json")
+    if full:
+        n_full = int(full[0].get("params", -1))
+        fv = float(np.mean([d["test30"]["nmse"] for d in full]))
+        check("provenance", "fsN is a full-model tag, not the frozen conditioner",
+              n_full > n_cond * 5 and abs(fv - 0.0674) > 0.005,
+              f"{n_full} params, NMSE {fv:.4f}")
+    src = os.path.join(ROOT, "paper", "LongPaper", "supplementary.tex")
+    with open(src, encoding="utf-8") as fh:
+        tex = fh.read()
+    row = [ln for ln in tex.splitlines() if "Label sweep" in ln]
+    check("provenance", "provenance table cites R6sw and not fsN",
+          bool(row) and _prov_row_ok(row[0]),
+          row[0][:70] if row else "row not found")
+    # Falsification probe for the row predicate itself: the predicate has to
+    # reject the row that the earlier draft carried, otherwise "pass" is not
+    # evidence. Both directions are asserted here.
+    good = r"Label sweep (Table~V) & \texttt{train/train\_run.py} & \texttt{R6sw\{A,B\}\_\{100\}} \\"
+    bad = r"Label sweep & \texttt{train/train\_run.py} & \texttt{fsN\{50..1000\}} \\"
+    check("provenance", "row predicate accepts R6sw and rejects fsN",
+          _prov_row_ok(good) and not _prov_row_ok(bad),
+          f"good={_prov_row_ok(good)} bad={_prov_row_ok(bad)}")
+    layer4_budget()
+
+
+def layer4_budget():
+    """The 6.4% must survive an extension of the training budget.
+
+    Class-level check: a claim whose comparison is cut by a step budget has to
+    hold when the budget is raised, otherwise it is a truncation artefact. The
+    three extended runs per budget are also required to stop by early stopping
+    rather than at the last step, which is what makes the budget non-binding.
+    """
+    print("\n== Layer 4c: budget extension ==")
+    base = 6.36
+    for steps in (8000, 16000):
+        a = _run_jsons(f"BUD{steps}_A_4500_*.json")
+        b = _run_jsons(f"BUD{steps}_B_4500_*.json")
+        if not a or not b:
+            check("budget", f"{steps}-step arms present", False, "runs not found")
+            continue
+        ca = {d["seed"]: d["test30"]["nmse"] for d in a}
+        cb = {d["seed"]: d["test30"]["nmse"] for d in b}
+        seeds = sorted(set(ca) & set(cb))
+        g = np.mean([(ca[s] - cb[s]) / ca[s] * 100 for s in seeds])
+        check("budget", f"gain survives the {steps}-step budget",
+              g > 0.5 * base, f"{g:.2f}% over {len(seeds)} seeds")
+        stopped = all(int(d.get("steps_run", 0)) < steps for d in a + b)
+        check("budget", f"{steps}-step runs stop by early stopping",
+              stopped, f"steps_run {sorted({int(d.get('steps_run', 0)) for d in a + b})}")
+
+
+def _prov_row_ok(row):
+    """A provenance row for the label sweep must cite R6sw and must not cite fsN."""
+    return bool(row) and "R6sw" in row and "fsN" not in row
 
 
 def holm_val(p):
