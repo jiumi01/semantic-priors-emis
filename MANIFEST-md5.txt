@@ -38,9 +38,9 @@ a6ee29184db08f541a5e5031dbb7452f *./code/eval/closure_check.py
 0040b2b20bd49b1cee17beca177608cb *./code/eval/cu_stats.py
 5ffda16185fa00d0cfd656694f0a046d *./code/eval/deployment_bootstrap.py
 49ed692cb6742b6c39506e640a63358c *./code/eval/fig_recon.py
-a0692388826e72e25f3f1941ec9dba12 *./code/eval/final_audit.py
+6355337c3bac1e16812f28ad8e8f8f36 *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
-00b72209421c1a02a9f9b9169a755e7a *./code/eval/full_reaudit.py
+caefd660d08622a60d9df7de91e3fefe *./code/eval/full_reaudit.py
 adc9c373afabb00032bbabcc141b6105 *./code/eval/inference_cost_probe.py
 e1f5dacd91ea778b40153e58963fccfd *./code/eval/metrics.py
 c8cacfbdf16dd16ab062f58a5cad1b3c *./code/eval/mie_check.py

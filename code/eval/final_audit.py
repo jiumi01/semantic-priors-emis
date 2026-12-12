@@ -120,7 +120,17 @@ bib = read(os.path.join(SECT, "11_bib.tex"))
 bib_keys = set(re.findall(r"\\bibitem\{([^}]+)\}", bib))
 check("all cites defined", cite_keys <= bib_keys, ",".join(sorted(cite_keys - bib_keys)))
 check("no unused bibitem", bib_keys <= cite_keys, ",".join(sorted(bib_keys - cite_keys)))
-check("reference count 29", len(bib_keys) == 29, str(len(bib_keys)))
+# Structural form of the count assertion: the declared thebibliography width
+# must match the number of bibitems, and the list must not silently shrink.
+# A hard-coded "29" would go stale on the first added reference (class-level
+# gate rather than instance-level).
+_declared = re.search(r"\\begin\{thebibliography\}\{(\d+)\}", bib)
+check("thebibliography declares its width", _declared is not None,
+      "no thebibliography width argument")
+check("reference count matches declared width",
+      _declared is not None and len(bib_keys) == int(_declared.group(1)),
+      "%d items, %s declared" % (len(bib_keys), _declared.group(1) if _declared else "?"))
+check("reference count >= 29", len(bib_keys) >= 29, str(len(bib_keys)))
 
 # ---------- D. banned claim shapes (human reading required) ----------
 banned = [

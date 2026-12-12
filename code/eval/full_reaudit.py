@@ -459,6 +459,58 @@ def layer4_provenance():
     layer4_grid_convergence()
     layer4_preproc_leak()
     layer4_multiset()
+    layer4_figmap()
+
+
+def layer4_figmap():
+    """Figure numbers vs deposited file names must be documented and consistent.
+
+    Class (review MINOR #7): PDF figure numbers are assigned by LaTeX, while
+    the vector files keep the numerals under which archived generator scripts
+    wrote them. Physical renaming would break those scripts, so the paper
+    documents the pairing instead. The gate asserts the documented pairs match
+    the actual includegraphics order, that the files exist, and that the
+    predicate rejects a deliberately wrong mapping (falsification probe).
+    """
+    print("\n== Layer 4i: figure number / file name mapping ==")
+    sec = os.path.join(ROOT, "paper", "LongPaper", "sections")
+    order = ["03_framework.tex", "05_attribution.tex", "06_adaptation.tex",
+             "07_reliability.tex", "08_generalization.tex"]
+    actual = []
+    for fn in order:
+        with open(os.path.join(sec, fn), encoding="utf-8") as fh:
+            m = re.search(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", fh.read())
+            actual.append(m.group(1) if m else "")
+    expected = {1: "fig1_framework.pdf", 2: "fig6_recon.pdf",
+                3: "fig5_training.pdf", 4: "fig3_slot_ablation.pdf",
+                5: "fig4_resolution.pdf"}
+    check("figmap", "includegraphics order matches declared mapping",
+          actual == [expected[i] for i in range(1, 6)], ",".join(actual))
+    figs = os.path.join(ROOT, "paper", "LongPaper", "figs")
+    check("figmap", "all five mapped vector files exist",
+          all(os.path.exists(os.path.join(figs, f)) for f in expected.values()),
+          ",".join(f for f in expected.values()
+                   if not os.path.exists(os.path.join(figs, f))) or "all present")
+
+    def predicate(text):
+        pairs = re.findall(r"\|\s*Fig\.\s*(\d)\s*\|\s*`([^`]+\.pdf)`", text)
+        return dict((int(n), f) for n, f in pairs)
+
+    # The mapping lives in the delivery/maintenance README, so that adding it
+    # does not push the supplementary material onto an orphan ninth page.
+    rd = os.path.join(ROOT, "submission", "IEEE-OJAP", "README.md")
+    with open(rd, encoding="utf-8") as fh:
+        doc = fh.read()
+    seg = doc[doc.find("### 图号"):doc.find("## 2026-12-11 第七轮")]
+    ok = predicate(seg) == expected
+    check("figmap", "delivery README documents the five pairings", ok,
+          str(predicate(seg)))
+    # Falsification probe: a table row that renames Fig. 2 to a sequential
+    # name (the change a naive "fix" would make) must be rejected.
+    bad = seg.replace("| `fig6_recon.pdf` |", "| `fig2_recon.pdf` |")
+    check("figmap", "predicate rejects a sequential-renaming regression",
+          predicate(bad) != expected and predicate(seg) == expected,
+          "wrong map rejected" if predicate(bad) != expected else "predicate is blind")
 
 
 def layer4_grid_convergence():
