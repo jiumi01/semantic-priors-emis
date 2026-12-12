@@ -206,6 +206,33 @@ which sign of the imaginary contrast attenuates the field under the kernel the
 solver actually uses (`-j/4 H0^(1)`, scaled by `k0^2 h^2`). Both print JSON and
 are deterministic.
 
+Two gates tie the manuscript to this code rather than checking the code alone.
+`eq_code_check.py` walks the twelve equations in order of appearance and tests
+each against the implementation that produced the reported numbers: the contrast
+definition, the Lippmann–Schwinger equation, the free-space kernel, the MoM
+system, the measurement equation and its 30 dB noise level, the back-projection
+of Sec. II-D, the complex and real-part NMSEs, the PCA rank, the adapter weight
+counts and the loss. Every item is paired with a mutated convention (flipped
+sign, wrong kernel, wrong normalisation) that the item must reject, so a check
+that cannot fail is itself reported as a failure. It imports only `mom.mom2d`,
+so it runs on a fresh clone:
+
+```
+python code/eval/eq_code_check.py   # Eqs. (1)-(12) against the code; 12/12
+```
+
+`si_xref_check.py` verifies the 28 pointers that the supplementary document
+types by hand into the main text, because a separate PDF cannot use `\ref`. It
+reconstructs the main-text numbering from the `.tex` sources under the LaTeX
+rule that only `\section` advances the numeral while `\subsection` letters
+accumulate across files. The sources are not part of this deposit, so in a fresh
+clone the gate prints `SKIPPED` and exits 2 instead of reporting a pass it did
+not earn; point it at a manuscript tree instead:
+
+```
+SPEMIS_PAPER=/path/to/LongPaper python code/eval/si_xref_check.py   # 28 pointers, 0 failures
+```
+
 Two further scripts support the structural metric and the reconstruction figure:
 
 ```

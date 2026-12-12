@@ -19,13 +19,22 @@ Two falsification probes run on mutated copies of the manuscript and must
 FAIL, otherwise the gate carries no evidence.
 
 Run:  python code/eval/si_xref_check.py
+
+Scope note.  This gate reads the LaTeX sources of the manuscript
+(paper/LongPaper/main.tex and supplementary.tex).  The public code release
+ships code, data and figures but not the sources, so in a fresh clone the gate
+has nothing to read.  It then exits with code 2 and the word SKIPPED instead of
+reporting PASS: a gate that returns PASS when it never opened the file would be
+indistinguishable from a green result, and green-with-no-evidence is the exact
+failure this gate exists to prevent.  Point it at a manuscript tree with
+SPEMIS_PAPER=/path/to/LongPaper or by checking out the sources alongside it.
 """
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAPER = os.path.join(ROOT, "paper", "LongPaper")
+PAPER = os.environ.get("SPEMIS_PAPER") or os.path.join(ROOT, "paper", "LongPaper")
 OUT = os.path.join(ROOT, "results", "si_xref_status.txt")
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
@@ -102,6 +111,12 @@ def audit(text, table, verbose=True):
 
 
 def main():
+    if not os.path.exists(os.path.join(PAPER, "main.tex")):
+        print("SKIPPED: no manuscript sources at %s" % PAPER)
+        print("  this gate needs paper/LongPaper/{main,supplementary}.tex;")
+        print("  set SPEMIS_PAPER to the directory that holds them.")
+        print("  exit code 2 = not applicable here, NOT a pass.")
+        return 2
     table = structure()
     print("main-text structure reconstructed: %d entries" % len(table))
     text = read(os.path.join(PAPER, "supplementary.tex"))
