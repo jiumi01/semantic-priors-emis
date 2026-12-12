@@ -3,7 +3,7 @@
 8b9922c54bc46bf76fbac48801b5040a *./.zenodo.json
 5105e014e58220bb83b47a723ea08c15 *./CITATION.cff
 0be16afd0332c89d32a179a3c8968ccc *./LICENSE
-468183b470556e14cd734a4ec8eeab55 *./README.md
+415cdddf6d3b1fdf7682c7ec5f539a99 *./README.md
 f1fcb12558342835b9790a8c274808b4 *./code/data/ablate_slots.py
 aeeb14d60dab405ca04867bf1f60ac64 *./code/data/bp.py
 a4a95cc9c223ebf1d9447611858b3365 *./code/data/dataset.py
@@ -41,7 +41,7 @@ d54cb8e788f168dafe644d607166f223 *./code/eval/eq_code_check.py
 7171d52f322297208bf693301e57d59d *./code/eval/fig_recon.py
 9a2cf69e3f7277e5782373db286871e1 *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
-66a558baab174a6d5816e635b22e4369 *./code/eval/full_reaudit.py
+f470ee7a2a39129b2e7c50597cf99732 *./code/eval/full_reaudit.py
 adc9c373afabb00032bbabcc141b6105 *./code/eval/inference_cost_probe.py
 e1f5dacd91ea778b40153e58963fccfd *./code/eval/metrics.py
 c8cacfbdf16dd16ab062f58a5cad1b3c *./code/eval/mie_check.py
@@ -62,6 +62,7 @@ bef817362a582d8c5fc4fb506acb227d *./code/eval/si_xref_check.py
 2a903d116216954d35e7104e60d61c48 *./code/eval/sign_probe.py
 a22c4cbbea665a1322ceeb2937713ace *./code/eval/ssim_probe.py
 ad7b4ae048a726791965e0299a236525 *./code/eval/summarise_runs.py
+4441bc705bc765d02ea8eed0ce6902d4 *./code/eval/word_budget.py
 ffbbde65e47d429cf5fc4e56065e92aa *./code/figs/fig2_complex_nmse.py
 006ed92a22f544841bf35a2403442dcc *./code/figs/ieee_style.py
 947e0ad7a9a48a200aec225e695bfc8a *./code/figs/make_curves.py

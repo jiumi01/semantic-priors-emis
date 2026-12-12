@@ -233,6 +233,28 @@ not earn; point it at a manuscript tree instead:
 SPEMIS_PAPER=/path/to/LongPaper python code/eval/si_xref_check.py   # 28 pointers, 0 failures
 ```
 
+`word_budget.py` fixes the denominator of a prose cut and protects the numbers a
+cut is most likely to take with it. It counts prose under one protocol (floats,
+equations and captions excluded) and collects every numeric literal in the main
+text and the supplementary as a multiset. `--check` fails if any token loses an
+occurrence, so a rewritten number cannot pass as a deletion of a duplicate. The
+only route that may remove an occurrence is `--write --reason "..."`, which
+appends what it removed, and why, to `results/word_budget_drops.json`. The two
+jobs are separated on purpose: a guard that accepts "the count fell" cannot tell
+a duplicate from an edit.
+
+```
+python code/eval/word_budget.py --check    # strict; SKIPPED+2 without sources
+```
+
+`full_reaudit.py` keeps this gate in Layer 4l, and Layer 0 asserts something the
+other layers cannot: that no two top-level functions share a name. Two functions
+named `layer4_budget` once existed in that file, and the later one silently
+replaced the earlier, so the budget-extension layer had stopped running while the
+summary still read `TOTAL FAILURES: 0`. A duplicate-name check with an AST parse,
+plus a planted duplicate as its falsification probe, is what makes the rest of
+the output mean anything.
+
 Two further scripts support the structural metric and the reconstruction figure:
 
 ```

@@ -453,7 +453,7 @@ def layer4_provenance():
     check("provenance", "row predicate accepts R6sw and rejects fsN",
           _prov_row_ok(good) and not _prov_row_ok(bad),
           f"good={_prov_row_ok(good)} bad={_prov_row_ok(bad)}")
-    layer4_budget()
+    layer4_budget_extension()
     layer4_claims()
     layer4_figaxes()
     layer4_grid_convergence()
@@ -616,7 +616,7 @@ def layer4_multiset():
         check("multiset", "analysis archived", False, "no mset_analysis.json")
 
 
-def layer4_budget():
+def layer4_budget_extension():
     """The 6.4% must survive an extension of the training budget.
 
     Class-level check: a claim whose comparison is cut by a step budget has to
@@ -794,13 +794,89 @@ def layer4_pointers():
           bad != si and len(X.audit(bad, table, False)) > len(errs), "wrong title caught")
 
 
+def layer4_word_budget():
+    """Word budget: the prose denominator is fixed, and no number may vanish.
+
+    A prose cut is only auditable if two things hold: the word count uses one
+    documented protocol (earlier rounds argued about a 5--8% target against a
+    denominator nobody could reproduce), and a cut may *relocate* a number but
+    never delete it.  The second half is the one that matters, so the layer
+    re-runs the guard on a copy whose unique number has been altered and
+    requires it to fail there.
+    """
+    import shutil
+    import subprocess
+    import tempfile
+    print("\n== Layer 4l: word budget and protected numbers ==")
+    p = os.path.join(ROOT, "code", "eval", "word_budget.py")
+    r = subprocess.run([sys.executable, p, "--check"], capture_output=True, text=True)
+    tail = [ln for ln in r.stdout.splitlines() if ln.startswith("word delta")]
+    check("budget", "manuscript prose counted under one protocol", r.returncode == 0,
+          tail[-1] if tail else "no summary line")
+    check("budget", "every numeric token in the baseline survives",
+          "PASS: every numeric token" in r.stdout, "guard reported PASS")
+
+    # Falsification: a copy with one number rewritten must be rejected.
+    src = os.path.join(ROOT, "paper", "LongPaper")
+    tmp = tempfile.mkdtemp(prefix="wbudget_")
+    try:
+        shutil.copytree(os.path.join(src, "sections"), os.path.join(tmp, "sections"))
+        shutil.copy(os.path.join(src, "supplementary.tex"), tmp)
+        f = os.path.join(tmp, "sections", "08_generalization.tex")
+        t = open(f, encoding="utf-8").read()
+        t2 = t.replace("0.0199", "0.0200", 1)
+        open(f, "w", encoding="utf-8", newline="\n").write(t2)
+        env = dict(os.environ, SPEMIS_PAPER=tmp)
+        r2 = subprocess.run([sys.executable, p, "--check"], capture_output=True,
+                            text=True, env=env)
+        check("budget", "guard rejects a manuscript whose number was rewritten",
+              t2 != t and r2.returncode == 1, "rewritten number caught")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def layer0_structure():
+    """No two gate layers may share a function name.
+
+    A later definition silently replaces an earlier one, so a layer that was
+    written stops running while its siblings keep printing PASS.  That is the
+    failure asserted here, and it happened in this file: two functions named
+    layer4_budget, so the budget-extension layer had not run since the second
+    was added, and its absence left no trace in the output.
+    """
+    import ast
+    src = open(os.path.abspath(__file__), encoding="utf-8").read()
+    print("\n== Layer 0: gate structure ==")
+
+    def dups(text):
+        names = [n.name for n in ast.parse(text).body
+                 if isinstance(n, ast.FunctionDef)]
+        return sorted({n for n in names if names.count(n) > 1})
+
+    d = dups(src)
+    check("structure", "no two gate layers share a function name", not d, str(d))
+    planted = dups(src + "\n\ndef layer1_formula():\n    pass\n")
+    check("structure", "the duplicate detector reports a planted duplicate",
+          planted == ["layer1_formula"], str(planted))
+    called = sorted({n.func.id for n in ast.walk(ast.parse(src))
+                     if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)
+                     and n.func.id.startswith("layer")})
+    defined = {n.name for n in ast.parse(src).body
+               if isinstance(n, ast.FunctionDef)}
+    missing = [c for c in called if c not in defined]
+    check("structure", "every layer that main calls is defined", not missing,
+          str(missing))
+
+
 def main():
+    layer0_structure()
     layer1_formula()
     fresh = layer2_raw()
     table, rec = layer3_stats(fresh)
     layer4_paper(table, rec)
     layer4_equations()
     layer4_pointers()
+    layer4_word_budget()
     print(f"\n==== TOTAL FAILURES: {len(fails)} ====")
     for f in fails[:20]:
         print("  FAIL", f)
