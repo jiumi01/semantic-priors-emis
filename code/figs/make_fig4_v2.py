@@ -99,9 +99,14 @@ def main():
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.tick_params(top=False, right=False, length=2.0, width=0.6, pad=1.5)
-    ax.axvspan(4.05, 4.95, color="#D55E00", alpha=0.07, lw=0)
-    ax.text(4.50, 0.0035, "observed\ntransition", fontsize=6.4, color="#8a3b00",
-            ha="center", va="bottom", linespacing=1.0)
+    ax.axvspan(4.05, 4.95, color="#D55E00", alpha=0.10, lw=0)
+    # labelled by an arrow into open space, so no text sits on the curve
+    ax.annotate("3.4-fold drop\nat $\\lambda/16$", xy=(5.0, 0.0205),
+                xytext=(5.28, 0.0330), fontsize=6.6, color="#8a3b00",
+                ha="left", va="bottom", linespacing=1.02,
+                arrowprops=dict(arrowstyle="-|>", lw=0.6, color="#8a3b00",
+                                shrinkA=1, shrinkB=3,
+                                connectionstyle="arc3,rad=-0.3"))
     for i, v in enumerate(vv):
         ax.annotate("%.4f" % v, xy=(xx[i], v), xytext=(0, 4.5),
                     textcoords="offset points", ha="center", va="bottom",

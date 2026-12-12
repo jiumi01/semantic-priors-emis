@@ -7,9 +7,11 @@ are shown.  The top four rows are the real part and the bottom four rows are
 the imaginary part.  Each part uses one colour scale that is fixed across all
 four conditions and all three scenes; the real part is non-negative and the
 imaginary part non-positive under the released (absorptive) sign, so the two
-scales have different limits and are labelled separately.  The number in each
-panel is the per-scene complex NMSE (identical for the real and imaginary
-panels of a condition).
+scales have different limits and are labelled separately.
+
+The number in each real-part panel is the per-scene real-part NMSE of Eq. (9),
+which is the metric a real-part panel can be read against; the complex NMSE of
+Eq. (8) is the metric of every table and of the selection rule below.
 """
 import os
 
@@ -39,6 +41,13 @@ def per_scene_nmse(pred, true):
         np.sum(np.abs(t) ** 2, axis=(1, 2)), 1e-12)
 
 
+def per_scene_nmse_re(pred, true):
+    """Real-part NMSE, Eq. (9) of the manuscript."""
+    num = np.sum((pred[:, 0] - true[:, 0]) ** 2, axis=(1, 2))
+    den = np.sum(true[:, 0] ** 2, axis=(1, 2))
+    return num / np.maximum(den, 1e-12)
+
+
 def main():
     c_pred, true = load("R6_s0_A")
     t_pred, _ = load("R6_s0_clip")
@@ -47,6 +56,9 @@ def main():
     n_c = per_scene_nmse(c_pred, true)
     n_t = per_scene_nmse(t_pred, true)
     n_h = per_scene_nmse(h_pred, true)
+    r_c = per_scene_nmse_re(c_pred, true)
+    r_t = per_scene_nmse_re(t_pred, true)
+    r_h = per_scene_nmse_re(h_pred, true)
     rel = (n_c - n_t) / np.maximum(n_c, 1e-12)
     counts = np.array([ndimage.label(true[i, 0] > 0.05)[1] for i in range(len(true))])
 
@@ -58,8 +70,8 @@ def main():
         med = np.median(rel[idx])
         picks.append(int(idx[np.argmin(np.abs(rel[idx] - med))]))
 
-    rows = [("constant", c_pred, n_c), ("text cond.", t_pred, n_t),
-            ("hand-coded", h_pred, n_h)]
+    rows = [("const", c_pred, r_c), ("text", t_pred, r_t),
+            ("hand", h_pred, r_h)]
     labels = [("truth", true, None)] + rows
     ncond = len(labels)
     nrow = 2 * ncond  # real+imag per condition
@@ -72,7 +84,7 @@ def main():
     gs = fig.add_gridspec(nrow + 1, len(picks),
                           height_ratios=[1] * nrow + [0.05],
                           hspace=0.09, wspace=0.07,
-                          left=0.135, right=0.985, top=0.965, bottom=0.045)
+                          left=0.105, right=0.985, top=0.965, bottom=0.045)
     axes = np.array([[fig.add_subplot(gs[r, c]) for c in range(len(picks))]
                      for r in range(nrow)])
 
@@ -96,11 +108,11 @@ def main():
                 show_nm = nm[i] if nm is not None else None
                 if show_nm is not None and part == 0:
                     ax.text(0.05, 0.09, f"{show_nm:.3f}", transform=ax.transAxes,
-                            fontsize=6.6, color="white", ha="left", va="bottom")
+                            fontsize=7.2, color="white", ha="left", va="bottom")
                 if c == 0:
                     tag = label + (" Re" if part == 0 else " Im")
-                    ax.set_ylabel(tag, fontsize=6.4, labelpad=1)
-                if r == 0:
+                    ax.set_ylabel(tag, fontsize=7.0, labelpad=1.0)
+                if r == 0 and part == 0:
                     ax.set_title(f"{counts[i]} target" + ("s" if counts[i] > 1 else ""),
                                  fontsize=7.2, pad=2)
 
@@ -119,8 +131,9 @@ def main():
     fig.savefig(OUT, dpi=400)
     print("wrote", OUT, "scenes", picks)
     for i in picks:
-        print(i, "const", round(n_c[i], 4), "text", round(n_t[i], 4),
-              "hand", round(n_h[i], 4), "rel", round(rel[i] * 100, 1))
+        print(i, "complex const/text/hand", round(n_c[i], 4), round(n_t[i], 4),
+              round(n_h[i], 4), "| real-part", round(r_c[i], 4),
+              round(r_t[i], 4), round(r_h[i], 4), "| rel", round(rel[i] * 100, 1))
 
 
 if __name__ == "__main__":

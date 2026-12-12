@@ -335,6 +335,7 @@ EXPECT_SEC = {
     ("VI", "A"): "Three Adaptation Protocols",
     ("VI", "D"): "Captions Recovered",
     ("VI", "E"): "Cross-Fitted",
+    ("VI", "F"): "The Shape Slot",
     ("VII", "B"): "Withheld Shapes",
     ("VII", "D"): "Spatial-Resolution",
     ("VIII", "C"): "Limitations",

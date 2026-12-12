@@ -751,11 +751,56 @@ def layer4_figaxes():
           not _axis_ok(bad), f"rejected={not _axis_ok(bad)}")
 
 
+def layer4_equations():
+    """Eq. (1)--(12) against the code that produced every number.
+
+    The checker is executed as a separate process so that a missing optional
+    dependency cannot silently skip the layer, and its exit status is the
+    verdict.  It carries its own falsification probes (flipped kernel sign,
+    wrong noise level, non-conjugate adjoint, wrong loss normalisation).
+    """
+    import subprocess
+    print("\n== Layer 4j: equations (1)--(12) against the implementation ==")
+    p = os.path.join(ROOT, "code", "eval", "eq_code_check.py")
+    r = subprocess.run([sys.executable, p], capture_output=True, text=True)
+    tail = [ln for ln in r.stdout.splitlines() if "equation-level checks" in ln]
+    check("eqcode", "twelve equations reproduced from the code", r.returncode == 0,
+          tail[-1] if tail else "no summary line")
+    fails_seen = [ln for ln in r.stdout.splitlines() if ln.startswith("[FAIL]")]
+    check("eqcode", "no equation-level check failed", not fails_seen,
+          "; ".join(fails_seen[:3]) or "none")
+
+
+def layer4_pointers():
+    """Hand-typed Section~N-M pointers in the SI against the LaTeX numbering."""
+    print("\n== Layer 4k: supplementary cross-references ==")
+    sys.path.insert(0, os.path.join(ROOT, "code", "eval"))
+    import si_xref_check as X
+    table = X.structure()
+    si = open(os.path.join(ROOT, "paper", "LongPaper", "supplementary.tex"),
+              encoding="utf-8").read()
+    errs = X.audit(si, table, verbose=False)
+    check("sipoint", "every SI pointer names an existing section and title", not errs,
+          "; ".join(errs[:3]) or "none")
+    # Falsification: the numbering rule must not be "one section per file".
+    # sections/07_reliability.tex carries D--F of Section VI and no \section,
+    # so a per-file reading would claim VI has three subsections.
+    vi = [k for k in table if k.startswith("VI-")]
+    check("sipoint", "Section VI is read as six subsections, not three",
+          len(vi) == 6, "%d subsections" % len(vi))
+    bad = si.replace("Section~VI-E (Cross-Fitted Deployment)",
+                     "Section~VI-B (Cross-Fitted Deployment)", 1)
+    check("sipoint", "gate rejects a pointer with the wrong title",
+          bad != si and len(X.audit(bad, table, False)) > len(errs), "wrong title caught")
+
+
 def main():
     layer1_formula()
     fresh = layer2_raw()
     table, rec = layer3_stats(fresh)
     layer4_paper(table, rec)
+    layer4_equations()
+    layer4_pointers()
     print(f"\n==== TOTAL FAILURES: {len(fails)} ====")
     for f in fails[:20]:
         print("  FAIL", f)

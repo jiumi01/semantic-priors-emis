@@ -72,8 +72,8 @@ def main():
     for yi, v in zip(y, val_d):
         ax.annotate(f"{v:+.1f}", xy=(v, yi), xytext=(3.0, -2.6), textcoords="offset points",
                     ha="left", va="top", fontsize=6.8, color="#8a3b00", zorder=6,
-                    bbox=dict(boxstyle="square,pad=0.04", fc="white", ec="none", alpha=0.9))
-    ax.axvline(0, color="0.30", lw=1.0, zorder=2)
+                    bbox=dict(boxstyle="square,pad=0.04", fc="white", ec="none", alpha=1.0))
+    ax.axvline(0, color="0.25", lw=1.3, zorder=2)
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=9.0)
     ax.set_ylim(-0.66, len(slots) - 0.30)
