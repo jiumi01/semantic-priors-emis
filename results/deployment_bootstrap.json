@@ -1,0 +1,14 @@
+{
+  "check": "predictor_clustered_deployment_bound",
+  "oracle_gain_pct": 6.371,
+  "n_predictor_clusters": 3,
+  "n_crossfit_runs": 5,
+  "n_oracle_pairs": 6,
+  "retained_fraction_pct": -9.29,
+  "ci95": [
+    -49.17,
+    15.75
+  ],
+  "one_sided_95_upper_pct": 12.72,
+  "pass": true
+}

@@ -208,6 +208,21 @@ def holm(pvals):
     return out
 
 
+def repair_gain():
+    """Paired gain of the retrained shape-repair arm over its matched constant.
+
+    The fifth primary contrast (Section VI-G) is read from the archived per-seed
+    record and goes through the same `paired` routine as the other four, on the
+    same scale (absolute NMSE difference).
+    """
+    with open(os.path.join(ROOT, "results", "repair_r6_summary.json"),
+              encoding="utf-8") as fh:
+        rows = json.load(fh)
+    rep = np.array([r["rep"] for r in rows], float)
+    con = np.array([r["con"] for r in rows], float)
+    return paired(rep, con)
+
+
 def tost(d, delta):
     """Two one-sided tests on a paired difference, via the 90% interval."""
     n = len(d)
@@ -280,18 +295,21 @@ def layer3_stats(fresh):
             check("stats", f"{arch} {name} matches stored table", ok,
                   f"worst {worst} rel {rel:.1e}; p {p:.6g} vs {s['p_value']}")
 
-    # -- Holm on the primary family
+    # -- Holm on the primary family: the four attribution contrasts plus the
+    #    retrained shape-repair arm, which is the fifth declared primary
+    #    contrast (Section IV-C and Section VI-G)
     prim = [("CVAE", "Hand-coded vs Constant"), ("CVAE", "Text vs Constant"),
             ("CU4", "Text vs Constant"), ("CU4", "Hand-coded vs Constant")]
-    pvals = np.array([recomputed[k]["p_value"] for k in prim])
+    names = [f"{k[0]}: {k[1]}" for k in prim] + ["CVAE: Repair vs Constant"]
+    pvals = np.array([recomputed[k]["p_value"] for k in prim] +
+                     [repair_gain()[5]])
     adj = holm(pvals)
     holm_stored = {}
     with open(os.path.join(ANA, "holm_adjusted_results.csv"), newline="",
               encoding="utf-8") as f:
         for r in csv.DictReader(f):
             holm_stored[r["test"]] = r
-    for (k, pa) in zip(prim, adj):
-        name = f"{k[0]}: {k[1]}"
+    for name, pa in zip(names, adj):
         s = holm_stored.get(name)
         ok = s is not None and (
             abs(float(s["p_holm"]) - pa) < 1e-9 or
@@ -384,15 +402,19 @@ def layer4_paper(table, recomputed):
             [("CVAE", "Hand-coded vs Constant"), ("CVAE", "Text vs Constant"),
              ("CU4", "Text vs Constant"),
              ("CU4", "Hand-coded vs Constant")]]
+    prim.append(repair_gain()[5])
     ph = holm(prim)
-    check("paper", "CVAE Holm primary p 0.000128",
-          abs(ph[0] - 1.28e-4) < 5e-6, f"{ph[0]:.3e}")
-    # The printed Holm value in Sec. V-A is the backbone text contrast. Its raw
-    # p (1.25e-3) is the third-smallest of the four, so m - rank = 2 and the
-    # adjusted value is 2 x 1.25e-3. Calling it "second-smallest" would be wrong:
-    # the second-smallest raw p is CU4 text (5.44e-4), which adjusts to 2.18e-3.
-    check("paper", "printed Holm 2.5e-3 anchored to archive",
-          abs(ph[1] - 2.5e-3) < 5e-5, f"{ph[1]:.3e}")
+    check("paper", "CVAE Holm primary p 0.00016",
+          abs(ph[0] - 1.60e-4) < 5e-6, f"{ph[0]:.3e}")
+    # The printed Holm value in Sec. V-A is the backbone text contrast. In the
+    # five-contrast family its raw p (1.25e-3) is the third-smallest, so
+    # m - rank = 3 and the adjusted value is 3 x 1.25e-3. The repair arm's raw
+    # p (2.37e-3) is the fourth-smallest, so m - rank = 2, adjusted 4.74e-3,
+    # which equals the CU4 hand-coded adjusted value.
+    check("paper", "printed Holm 3.7e-3 anchored to archive",
+          abs(ph[1] - 3.7e-3) < 5e-5, f"{ph[1]:.3e}")
+    check("paper", "printed Holm 4.7e-3 anchored to archive (repair arm)",
+          abs(ph[4] - 4.7e-3) < 5e-5, f"{ph[4]:.3e}")
     layer4_provenance()
 
 
@@ -479,15 +501,14 @@ def layer4_figmap():
     actual = []
     for fn in order:
         with open(os.path.join(sec, fn), encoding="utf-8") as fh:
-            m = re.search(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", fh.read())
-            actual.append(m.group(1) if m else "")
+            actual += re.findall(r"\\includegraphics\[[^]]*\]\{([^}]+)\}", fh.read())
     expected = {1: "fig1_framework.pdf", 2: "fig6_recon.pdf",
                 3: "fig5_training.pdf", 4: "fig3_slot_ablation.pdf",
-                5: "fig4_resolution.pdf"}
+                5: "fig6_fidelity.pdf", 6: "fig4_resolution.pdf"}
     check("figmap", "includegraphics order matches declared mapping",
-          actual == [expected[i] for i in range(1, 6)], ",".join(actual))
+          actual == [expected[i] for i in range(1, 7)], ",".join(actual))
     figs = os.path.join(ROOT, "paper", "LongPaper", "figs")
-    check("figmap", "all five mapped vector files exist",
+    check("figmap", "all six mapped vector files exist",
           all(os.path.exists(os.path.join(figs, f)) for f in expected.values()),
           ",".join(f for f in expected.values()
                    if not os.path.exists(os.path.join(figs, f))) or "all present")
@@ -503,7 +524,7 @@ def layer4_figmap():
         doc = fh.read()
     seg = doc[doc.find("### 图号"):doc.find("## 2026-12-11 第七轮")]
     ok = predicate(seg) == expected
-    check("figmap", "delivery README documents the five pairings", ok,
+    check("figmap", "delivery README documents the six pairings", ok,
           str(predicate(seg)))
     # Falsification probe: a table row that renames Fig. 2 to a sequential
     # name (the change a naive "fix" would make) must be rejected.
@@ -786,8 +807,8 @@ def layer4_pointers():
     # sections/07_reliability.tex carries D--F of Section VI and no \section,
     # so a per-file reading would claim VI has three subsections.
     vi = [k for k in table if k.startswith("VI-")]
-    check("sipoint", "Section VI is read as six subsections, not three",
-          len(vi) == 6, "%d subsections" % len(vi))
+    check("sipoint", "Section VI is read as seven subsections, not three",
+          len(vi) == 7, "%d subsections" % len(vi))
     bad = si.replace("Section~VI-E (Cross-Fitted Deployment)",
                      "Section~VI-B (Cross-Fitted Deployment)", 1)
     check("sipoint", "gate rejects a pointer with the wrong title",

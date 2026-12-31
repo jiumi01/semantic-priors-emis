@@ -11,8 +11,10 @@ Three outcomes: PASS, REVIEW (a hit that needs a human reading, e.g. the word
 "equivalent" inside a denial) and FAIL (a structural or numeric defect).
 """
 
+import json
 import os
 import re
+import statistics
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -52,8 +54,9 @@ disc = secs["09_discussion.tex"]
 for token in ["0.0666", "0.0623", "6.4\\%", "16\\%", "10.5\\%", "7.0\\%", "7.2\\%"]:
     check("abstract carries %s" % token, token in abstract)
 check("abstract does not claim the independence-based 30% bound", "30\\%" not in abstract)
-check("abstract scopes the 82.9% recovery to ground-truth-text checkpoints",
-      "82.9\\% on ground-truth-text checkpoints" in abstract)
+check("abstract carries the fixed-checkpoint recovery range",
+      "76--79\\% of the sentence penalty" in abstract)
+check("abstract carries the retraining share", "68\\% of the oracle gain" in abstract)
 check("abstract bounds the contrast by the band",
       "a contrast beyond the training band" in abstract)
 check("abstract says every run", "every run" in abstract)
@@ -85,6 +88,40 @@ cnums = set(re.findall(r"0\.\d{3,4}", concl))
 missing = sorted(v for v in cnums if v not in body)
 check("conclusion numbers all appear in body", not missing, ",".join(missing))
 
+# ---------- B2. shape-fidelity arm, recomputed from the per-seed record ----------
+_rep_path = os.path.join(ROOT, "results", "repair_r6_summary.json")
+_rep_rows = json.load(open(_rep_path, encoding="utf-8")) if os.path.exists(_rep_path) else []
+_repv = [r["rep"] for r in _rep_rows]
+_conv = [r["con"] for r in _rep_rows]
+_txtv = [r["txt"] for r in _rep_rows]
+if _rep_rows:
+    _rep_mean = statistics.mean(_repv)
+    _rep_pop = statistics.pstdev(_repv)
+    _rep_sd = statistics.stdev(_repv)
+    _gain = statistics.mean([(1 - a / b) * 100 for a, b in zip(_repv, _conv)])
+    _oracle = statistics.mean([(1 - a / b) * 100 for a, b in zip(_txtv, _conv)])
+    _share = _gain / _oracle * 100
+    check("repair arm: printed mean is the archive mean",
+          abs(round(_rep_mean, 4) - 0.0637) < 5e-5, "%.6f" % _rep_mean)
+    check("repair arm: printed +- is the population sd, not the sample sd",
+          "0.0637 $\\pm$ 0.0013" in body and
+          abs(round(_rep_pop, 4) - 0.0013) < 5e-5 and
+          abs(round(_rep_sd, 4) - 0.0013) > 5e-5,
+          "pop %.6f, sample %.6f" % (_rep_pop, _rep_sd))
+    check("repair arm: gain 4.3% is the archive gain",
+          abs(round(_gain, 1) - 4.3) < 0.05 and "4.3\\%" in body,
+          "%.3f" % _gain)
+    check("repair arm: oracle share 68%",
+          abs(round(_share) - 68) < 1 and "68\\%" in body, "%.2f" % _share)
+    check("repair arm: five primary contrasts declared in the rule and the report",
+          "five primary contrasts" in body and "five-contrast" in body)
+    check("repair arm: SI repeats the mean and the gain",
+          "0.0637" in si and "4.3\\%" in si)
+    check("repair arm: scene counts 797 and 3490 in the body",
+          "797" in body and "3490" in body)
+else:
+    check("repair arm: per-seed record present", False, _rep_path)
+
 # ---------- C. labels, refs, floats, citations ----------
 labels = set(re.findall(r"\\label\{([^}]+)\}", alltex))
 refs = set(re.findall(r"\\ref\{([^}]+)\}", alltex))
@@ -92,7 +129,7 @@ check("every ref has a label", refs <= labels, ",".join(sorted(refs - labels)))
 fl = {l for l in labels if l.startswith(("fig:", "tab:"))}
 check("every float is referenced", fl <= refs, ",".join(sorted(fl - refs)))
 
-check("figure count 5", len(re.findall(r"\\begin\{figure\*?\}", body)) == 5,
+check("figure count 6", len(re.findall(r"\\begin\{figure\*?\}", body)) == 6,
       str(len(re.findall(r"\\begin\{figure\*?\}", body))))
 # The sign of Im(chi) is a measured fact, not a stated convention.  Two readings
 # were retracted: the mean-field-magnitude probe (a smaller mean field is not
@@ -110,7 +147,7 @@ for bad in ["negative imaginary contrast is the loss term",
     check("the retracted sign claim is absent: %s" % bad[:28], bad not in body + si)
 for good in ["+0.329", "0.171", "1-\\chi", "8.1\\%", "6.4\\%"]:
     check("the sign probe reports %s" % good, good in body)
-check("table count 6", len(re.findall(r"\\begin\{table\*?\}", body)) == 6,
+check("table count 7", len(re.findall(r"\\begin\{table\*?\}", body)) == 7,
       str(len(re.findall(r"\\begin\{table\*?\}", body))))
 
 cite_keys = set()
@@ -402,7 +439,7 @@ check("no compatibility note in the bibliography", "for compatibility" not in al
 # The archive log is the evidence that the statistical gate was actually run.
 _log = os.path.join(ROOT, "results", "full_reaudit.log")
 _log_txt = read(_log) if os.path.exists(_log) else ""
-_anchor = "printed Holm 2.5e-3 anchored to archive"
+_anchor = "printed Holm 3.7e-3 anchored to archive"
 check("full_reaudit.log records the printed-Holm anchor",
       _anchor in _log_txt,
       "" if _anchor in _log_txt else ("log not found" if not _log_txt else "anchor line absent"))

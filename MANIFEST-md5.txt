@@ -42,9 +42,9 @@ a6ee29184db08f541a5e5031dbb7452f *./code/eval/closure_check.py
 5ffda16185fa00d0cfd656694f0a046d *./code/eval/deployment_bootstrap.py
 d54cb8e788f168dafe644d607166f223 *./code/eval/eq_code_check.py
 7171d52f322297208bf693301e57d59d *./code/eval/fig_recon.py
-9a2cf69e3f7277e5782373db286871e1 *./code/eval/final_audit.py
+0fea454ec35364837d84864e18cb2f3c *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
-f470ee7a2a39129b2e7c50597cf99732 *./code/eval/full_reaudit.py
+d63bcc4639057afc39d1c8a35a5c81cf *./code/eval/full_reaudit.py
 adc9c373afabb00032bbabcc141b6105 *./code/eval/inference_cost_probe.py
 e1f5dacd91ea778b40153e58963fccfd *./code/eval/metrics.py
 c8cacfbdf16dd16ab062f58a5cad1b3c *./code/eval/mie_check.py
@@ -738,6 +738,7 @@ b740ee9cf94fb257ac04f7d4998d6510 *./results/ctrl_struct_B_B_4500_0_config.json
 b0aaa162f68e7337e1ad7e220dc241f3 *./results/cu2_extra.log
 0672593ff4f43c8f424b91042e86dc98 *./results/cu4_extra.log
 5f256bc31a8d67560088b997fa0cb1b7 *./results/cu4c16.log
+a34622c51f39f06f34f5ce8fd81b3f73 *./results/deployment_bootstrap.json
 94640c3589f9f0987c63a5ddde79603c *./results/e2e20k_0.json
 da4b91112d03dba543278d2b550941b3 *./results/e2e20k_0_train_log.csv
 e9f025ca1b5e7c59273602a5d275abed *./results/e2e20k_1.json
@@ -940,7 +941,7 @@ aa9c42a6edcaa6bb6576be4f67e3ebda *./results/fsx_B_50_1.json
 7d3c2a5d2e76af9588a18f006634f8a6 *./results/fsx_B_50_2.json
 4eadbd38142b06a25a3cc4127c759b35 *./results/fsx_B_50_2_config.json
 8f67d2ddfa68ac385153ac125326b5d2 *./results/fsx_B_50_2_train_log.csv
-fd60ac9634bc1c2e582f2cfe9f0c4502 *./results/full_reaudit.log
+dd64bce3528cc8afc4f95ce4330a8b13 *./results/full_reaudit.log
 5bbe7997967e81b82ca98cd152f0c0dd *./results/inference_cost.json
 8eec6cbc6ec8cdded969d559dd5bcaff *./results/logs/ablate_slots.log
 6d9c3e3f596a250cc209c24da790fcfe *./results/logs/caption_est.log
@@ -1500,3 +1501,4 @@ b78fa81e3bc3998c4d6a8118f07cdf9d *./results/v7_C_50_1.json
 f7e2e6f15eeb6c91bf1621ab23475a80 *./results/v7_C_50_2_config.json
 406cb63e260e61a0261ca71bb24895df *./results/v7_C_50_2_train_log.csv
 d6019ce71daffd2c2faf58df02f585be *./results/v7_D_50_0.json
+485efca35011a352cebbdab5283942b2 *./results/word_budget_baseline.json
