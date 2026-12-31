@@ -20,8 +20,12 @@ architectures, shapes and contrast levels.
 code/       the pipeline, exactly as it was run
 data/       dataset builders and split metadata (bulk arrays are rebuilt, not stored)
 results/    every JSON and CSV the paper cites
-figs/       the six front figures of the paper and the SI figure, as PDF
 ```
+
+The figure PDFs are not archived here. `code/figs/*.py` regenerates every
+figure from `results/` into a local `figs/` directory, which `.gitignore`
+keeps out of the repository, so the manuscripts and their figures stay with
+the manuscripts rather than with this deposit.
 
 Directory names match the working tree on purpose. Every module resolves its
 paths relative to its own file, so the scripts run unmodified from wherever the
@@ -350,5 +354,6 @@ for the exact code state.
 
 ## Licence
 
-MIT for the code -- see `LICENSE`. The generated arrays and the figure PDFs are
-released under CC BY 4.0.
+MIT for the code -- see `LICENSE`. The generated arrays and the archived result records are
+released under CC BY 4.0. The figure PDFs are not part of this deposit and are
+regenerated locally by `code/figs/*.py`.

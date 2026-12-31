@@ -1,9 +1,9 @@
 5ebe58da74c64d6a7309dcfb265d1fb9 *./.gitattributes
-3aa14ede09bbff8bbcfe416d6017ef10 *./.gitignore
+80cc2a21b9a145669eaca00f3afbe758 *./.gitignore
 8b9922c54bc46bf76fbac48801b5040a *./.zenodo.json
 5105e014e58220bb83b47a723ea08c15 *./CITATION.cff
 0be16afd0332c89d32a179a3c8968ccc *./LICENSE
-3e090daf0b846f750b05de6fb8b530c4 *./README.md
+232ec913263fb5a131d1c702b80de132 *./README.md
 f1fcb12558342835b9790a8c274808b4 *./code/data/ablate_slots.py
 aeeb14d60dab405ca04867bf1f60ac64 *./code/data/bp.py
 a4a95cc9c223ebf1d9447611858b3365 *./code/data/dataset.py
@@ -106,13 +106,6 @@ dfd121e18ceab7ae8ea9a1e7d14c6ed7 *./code/train/run_pilot.py
 abc8b86225095c373189695aaadef5d7 *./code/train/train_run.py
 48fce38900e5dd5cb19cd93f35a14db5 *./code/train/train_unet_cond.py
 597996b85255af7ba1db45fe7ee5844d *./data/README.md
-9bc237e3cd6fe58e7ab441b239e6d62f *./figs/fig1_framework.pdf
-b40a70af8e69917c5e98281d283a3b0a *./figs/fig2_label_efficiency.pdf
-fb21449f09f56e3e82e10b743e67ef63 *./figs/fig3_slot_ablation.pdf
-7c68f69c20ac2e6ecb9245339e1e2f1c *./figs/fig4_resolution.pdf
-b283d27f55311d13594b82baf548e029 *./figs/fig5_training.pdf
-a16ff0432780427ac050eba2ab0eaa60 *./figs/fig6_fidelity.pdf
-e0dd25d3fdc134337d1ae2165b9a895c *./figs/fig6_recon.pdf
 38c9e5cd46d92f6c0338fed469f1b56c *./requirements.txt
 4a6a8fa4dc55d96b17d08cd3b968439d *./results/BUD16000_A_4500_0.json
 e26b567715ab86d42ce7f71cf6d1493b *./results/BUD16000_A_4500_0_config.json
