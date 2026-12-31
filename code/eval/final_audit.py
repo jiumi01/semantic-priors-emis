@@ -153,6 +153,8 @@ check("Section III-B defines the constant condition",
       "per-run constant computed by the adapters from zero input" in secs["03_framework.tex"])
 check("Table III note says the constant condition is the zero embedding",
       "zero embedding passed through the adapters" in secs["05_attribution.tex"])
+check("the first mention of the reference points at its definition",
+      "the zero-input reference defined in Section~\\ref{sec:framework}" in secs["01_intro.tex"])
 # P2: an absolute blank claim is weakened to the claim the study supports.
 check("abstract does not claim the question is untouched",
       "have not been examined separately" in abstract and "remain unexamined" not in abstract)

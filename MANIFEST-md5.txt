@@ -42,7 +42,7 @@ a6ee29184db08f541a5e5031dbb7452f *./code/eval/closure_check.py
 5ffda16185fa00d0cfd656694f0a046d *./code/eval/deployment_bootstrap.py
 d54cb8e788f168dafe644d607166f223 *./code/eval/eq_code_check.py
 7171d52f322297208bf693301e57d59d *./code/eval/fig_recon.py
-8345b21e07b2de5e8281610a5a95766a *./code/eval/final_audit.py
+4ac73813ea67813020c9f36172b6b9d9 *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
 d63bcc4639057afc39d1c8a35a5c81cf *./code/eval/full_reaudit.py
 adc9c373afabb00032bbabcc141b6105 *./code/eval/inference_cost_probe.py
