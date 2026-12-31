@@ -1,0 +1,13 @@
+{
+ "device": "cuda",
+ "snr": 30.0,
+ "lam": 4.0,
+ "cg_steps": 40,
+ "n_scenes": 1000,
+ "cscale": 2160.080078125,
+ "total_s": 95.05902139982209,
+ "ms_per_scene": 95.05902139982209,
+ "preconditioned": false,
+ "multigrid": false,
+ "note": "single-sample CG loop as implemented in eval/classical.py; wall clock includes the host copies of the per-scene solution"
+}

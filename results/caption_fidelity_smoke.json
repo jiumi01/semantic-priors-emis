@@ -1,0 +1,34 @@
+{
+ "n": 1000,
+ "aligned": 898,
+ "pool": 797,
+ "cos_gt": 0.9947696328163147,
+ "arms": {
+  "gt": {
+   "q": 1.0,
+   "mean": 0.06247439607977867,
+   "std": 0.04767826944589615,
+   "shape_per_target": 1.0,
+   "shape_scene_exact": 1.0,
+   "improved_vs_est": 0.686
+  },
+  "est": {
+   "q": 0.0,
+   "mean": 0.07486296445131302,
+   "std": 0.05187259241938591,
+   "shape_per_target": 0.2323682256867112,
+   "shape_scene_exact": 0.11247216035634744,
+   "improved_vs_est": 0.0
+  },
+  "q1.00": {
+   "q": 1.0,
+   "mean": 0.06544455140829086,
+   "std": 0.05119165778160095,
+   "shape_per_target": 1.0,
+   "shape_scene_exact": 1.0,
+   "improved_vs_est": 0.607
+  }
+ },
+ "constant_seed0": 0.0675,
+ "break_even_q": 0.6752850668637815
+}
