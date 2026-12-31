@@ -1,7 +1,7 @@
 {
   "protocol": "prose in sections/*.tex (no 11_bib) + supplementary; tables, figures, equations, captions and $...$ excluded",
   "per_file": {
-    "01_intro.tex": 949,
+    "01_intro.tex": 955,
     "02_problem.tex": 1379,
     "03_framework.tex": 1445,
     "04_protocol.tex": 1696,
@@ -12,9 +12,9 @@
     "09_discussion.tex": 1259,
     "10_conclusion.tex": 449
   },
-  "main": 13953,
+  "main": 13959,
   "supp": 5928,
-  "total": 19881,
+  "total": 19887,
   "numbers": {
     "0": 79,
     "0.0": 3,

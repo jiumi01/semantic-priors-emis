@@ -105,7 +105,7 @@ def fig_curve(tiers, data, back):
     x = np.array(tiers, dtype=float)
     for cond, color, marker, lab in (
         ("A", CA, "o", "Constant condition"),
-        ("B", CB, "s", "Frozen text prior"),
+        ("B", CB, "s", "Text condition"),
     ):
         m, s, _ = data[cond]
         ax.errorbar(

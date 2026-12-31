@@ -68,7 +68,7 @@ ad7b4ae048a726791965e0299a236525 *./code/eval/summarise_runs.py
 4441bc705bc765d02ea8eed0ce6902d4 *./code/eval/word_budget.py
 ffbbde65e47d429cf5fc4e56065e92aa *./code/figs/fig2_complex_nmse.py
 006ed92a22f544841bf35a2403442dcc *./code/figs/ieee_style.py
-947e0ad7a9a48a200aec225e695bfc8a *./code/figs/make_curves.py
+277847d06db0e444bfcf729c3f43a3ff *./code/figs/make_curves.py
 ddce15bb6c496ddf12cfbcf9d31dca3e *./code/figs/make_fig3_slot.py
 962f423ea55981bc438f9e8bb41ee782 *./code/figs/make_fig4_v2.py
 304a8e0eeed36151a391e7c1eb7c35e8 *./code/figs/make_fig5_training.py
@@ -107,7 +107,7 @@ abc8b86225095c373189695aaadef5d7 *./code/train/train_run.py
 48fce38900e5dd5cb19cd93f35a14db5 *./code/train/train_unet_cond.py
 597996b85255af7ba1db45fe7ee5844d *./data/README.md
 9bc237e3cd6fe58e7ab441b239e6d62f *./figs/fig1_framework.pdf
-d5c5d1dc1b57e826faab5304ce56610a *./figs/fig2_label_efficiency.pdf
+b40a70af8e69917c5e98281d283a3b0a *./figs/fig2_label_efficiency.pdf
 fb21449f09f56e3e82e10b743e67ef63 *./figs/fig3_slot_ablation.pdf
 7c68f69c20ac2e6ecb9245339e1e2f1c *./figs/fig4_resolution.pdf
 b283d27f55311d13594b82baf548e029 *./figs/fig5_training.pdf
@@ -1502,5 +1502,5 @@ b78fa81e3bc3998c4d6a8118f07cdf9d *./results/v7_C_50_1.json
 f7e2e6f15eeb6c91bf1621ab23475a80 *./results/v7_C_50_2_config.json
 406cb63e260e61a0261ca71bb24895df *./results/v7_C_50_2_train_log.csv
 d6019ce71daffd2c2faf58df02f585be *./results/v7_D_50_0.json
-94b5eead4cd46ac823e0be168dd13b61 *./results/word_budget_baseline.json
+19f1514d0228fb43ba15f9e17984ff7e *./results/word_budget_baseline.json
 d325fa3d7f9dc21954a768ead5d5bc43 *./results/word_budget_drops.json
