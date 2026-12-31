@@ -942,7 +942,7 @@ aa9c42a6edcaa6bb6576be4f67e3ebda *./results/fsx_B_50_1.json
 4eadbd38142b06a25a3cc4127c759b35 *./results/fsx_B_50_2_config.json
 8f67d2ddfa68ac385153ac125326b5d2 *./results/fsx_B_50_2_train_log.csv
 dd64bce3528cc8afc4f95ce4330a8b13 *./results/full_reaudit.log
-bb4c81508e3661557f8c601366be3b71 *./results/holm_adjusted_results.csv
+0710602ead1b09fbcea0c76ccac12bc0 *./results/holm_adjusted_results.csv
 5bbe7997967e81b82ca98cd152f0c0dd *./results/inference_cost.json
 8eec6cbc6ec8cdded969d559dd5bcaff *./results/logs/ablate_slots.log
 6d9c3e3f596a250cc209c24da790fcfe *./results/logs/caption_est.log
@@ -1502,5 +1502,5 @@ b78fa81e3bc3998c4d6a8118f07cdf9d *./results/v7_C_50_1.json
 f7e2e6f15eeb6c91bf1621ab23475a80 *./results/v7_C_50_2_config.json
 406cb63e260e61a0261ca71bb24895df *./results/v7_C_50_2_train_log.csv
 d6019ce71daffd2c2faf58df02f585be *./results/v7_D_50_0.json
-a2673097593643992b1d35469cb6d23c *./results/word_budget_baseline.json
-1df53cf4bc32dbd515552c4b4bfbd6a2 *./results/word_budget_drops.json
+94b5eead4cd46ac823e0be168dd13b61 *./results/word_budget_baseline.json
+d325fa3d7f9dc21954a768ead5d5bc43 *./results/word_budget_drops.json
