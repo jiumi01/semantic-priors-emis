@@ -1,9 +1,9 @@
 5ebe58da74c64d6a7309dcfb265d1fb9 *./.gitattributes
-80cc2a21b9a145669eaca00f3afbe758 *./.gitignore
+a666e2d740e9a047e1bf24e8c9d38fb1 *./.gitignore
 8b9922c54bc46bf76fbac48801b5040a *./.zenodo.json
 5105e014e58220bb83b47a723ea08c15 *./CITATION.cff
 0be16afd0332c89d32a179a3c8968ccc *./LICENSE
-232ec913263fb5a131d1c702b80de132 *./README.md
+0dc8e5812406192ad9cb880ac389ecd6 *./README.md
 f1fcb12558342835b9790a8c274808b4 *./code/data/ablate_slots.py
 aeeb14d60dab405ca04867bf1f60ac64 *./code/data/bp.py
 a4a95cc9c223ebf1d9447611858b3365 *./code/data/dataset.py
@@ -41,7 +41,7 @@ a6ee29184db08f541a5e5031dbb7452f *./code/eval/closure_check.py
 0040b2b20bd49b1cee17beca177608cb *./code/eval/cu_stats.py
 5ffda16185fa00d0cfd656694f0a046d *./code/eval/deployment_bootstrap.py
 d54cb8e788f168dafe644d607166f223 *./code/eval/eq_code_check.py
-7171d52f322297208bf693301e57d59d *./code/eval/fig_recon.py
+64184f6b9db9dda35c77d3e1b6066331 *./code/eval/fig_recon.py
 4ac73813ea67813020c9f36172b6b9d9 *./code/eval/final_audit.py
 472308ae7607a0bd98743934a6a76cf4 *./code/eval/fresnel_zero_shot.py
 d63bcc4639057afc39d1c8a35a5c81cf *./code/eval/full_reaudit.py
@@ -69,9 +69,10 @@ ad7b4ae048a726791965e0299a236525 *./code/eval/summarise_runs.py
 ffbbde65e47d429cf5fc4e56065e92aa *./code/figs/fig2_complex_nmse.py
 006ed92a22f544841bf35a2403442dcc *./code/figs/ieee_style.py
 277847d06db0e444bfcf729c3f43a3ff *./code/figs/make_curves.py
-ddce15bb6c496ddf12cfbcf9d31dca3e *./code/figs/make_fig3_slot.py
-962f423ea55981bc438f9e8bb41ee782 *./code/figs/make_fig4_v2.py
-304a8e0eeed36151a391e7c1eb7c35e8 *./code/figs/make_fig5_training.py
+d5c74dc018f9b3f9df25c82f72fa3c5f *./code/figs/make_fig3_slot.py
+baf48c83780eb0039ad48253db9c469f *./code/figs/make_fig4_v2.py
+2becfb3c9dfa285346460d758a0579b3 *./code/figs/make_fig5_training.py
+77ecc68669ea690ccec88d278d72ca35 *./code/figs/make_fig6_fidelity.py
 5b8f31fbe980197555c8e3ea8cd86800 *./code/models/cond_unet.py
 8f6699d76b047ac6939c126bc92dd23f *./code/models/condvae.py
 cf054e31b56e8ec484f7dda4d514457b *./code/models/cu_vae.py
