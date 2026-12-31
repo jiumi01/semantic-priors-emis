@@ -75,7 +75,7 @@ for token in ["0.0666", "0.0623", "7.0\\%", "7.2\\%", "6.4\\%", "6.9\\%", "2.6 p
     check("conclusion carries %s" % token, token in concl)
 check("conclusion says indistinguishable", "indistinguishable" in concl)
 check("conclusion says predictor-clustered retention bound",
-      "predictor-clustered bound limits any retention to about 16\\%" in concl)
+      "predictor-clustered bound limits any retention to about 13\\%" in concl)
 check("conclusion does not claim the independence-based 30% bound", "30\\%" not in concl)
 # the support factor is derived from the ladder, not asserted as a phrase
 _r16 = 0.0675 / 0.0199
@@ -121,6 +121,29 @@ if _rep_rows:
           "797" in body and "3490" in body)
 else:
     check("repair arm: per-seed record present", False, _rep_path)
+
+# ---------- B3. wording fixes from the pre-submission review ----------
+_fig4 = read(os.path.join(ROOT, "code", "figs", "make_fig4_v2.py"))
+check("abstract quotes the one-sided 13% bound with the two-sided 16%",
+      "13\\% (one-sided 95\\% bound; two-sided 16\\%)" in abstract)
+check("Section VI-E gives 13% one-sided and 16% two-sided",
+      "bound any retention at about 13\\% on the one-sided 95\\% bound" in secs["07_reliability.tex"])
+check("discussion and conclusion repeat the 13% bound",
+      "about 13\\% on the one-sided 95\\% bound" in disc and
+      "limits any retention to about 13\\%" in concl)
+check("Section VII-D compares the vocabulary with lambda/16",
+      "more than ten times coarser than the $\\lambda/16$ cell" in secs["08_generalization.tex"])
+check("residual is attributed to count, contrast and location",
+      "count, contrast-band and location slots" in body and
+      "count on the 102 scenes" in secs["07_reliability.tex"])
+check("data availability scopes the checkpoints to the primary runs",
+      "twenty-four checkpoints of the primary runs" in main)
+check("environment is stated with the cost measurement",
+      "RTX 3080 Ti" in body and "CUDA 12.6" in body)
+check("Figure 6 source labels the axis and the colour bar",
+      "Test complex" in _fig4 and 'set_ylabel(r"$|\\chi|$"' in _fig4)
+check("secondary contrasts are declared exploratory",
+      "are exploratory and carry no family correction" in disc)
 
 # ---------- C. labels, refs, floats, citations ----------
 labels = set(re.findall(r"\\label\{([^}]+)\}", alltex))
@@ -262,11 +285,11 @@ check("Fig. 2 backbones are the table backbones",
       'back = {"A": 0.0675, "B": 0.0625}' in lab)
 
 # C1 class: every "1.0 point" must name the difference it belongs to.
-# The lookbehind keeps 91.0 and 11.0 out of the match: a bare "1.0" inside a
-# larger number is not a claim about a point, and matching it produced a false
-# failure on the cross-fitting paragraph.
+# The lookbehind keeps 91.0, 11.0 and version tags such as v1.0.0 out of the
+# match: a bare "1.0" inside a larger number or a release tag is not a claim
+# about a point, and matching it produced false failures.
 bad_ref = []
-for m in re.finditer(r"(?<![\d.])1\.0\b", alltex):
+for m in re.finditer(r"(?<![\d.vV])1\.0\b", alltex):
     win = alltex[max(0, m.start() - 170):m.end() + 90]
     if not ("4.8" in win and ("hand-coded" in win or "decoder" in win)):
         bad_ref.append(win[150:230].replace("\n", " "))

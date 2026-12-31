@@ -92,7 +92,7 @@ def main():
                         r"$\lambda/8$", r"$\lambda/16$", r"$\lambda/32$"],
                        fontsize=7.0)
     ax.set_xlim(-0.62, 6.62)
-    ax.set_ylabel("NMSE", fontsize=9.0, labelpad=1.5)
+    ax.set_ylabel("Test complex\nNMSE", fontsize=7.8, labelpad=1.2, linespacing=1.05)
     ax.minorticks_off()
     ax.grid(True, axis="y", color="0.93", lw=0.4)
     ax.set_axisbelow(True)
@@ -102,7 +102,7 @@ def main():
     ax.axvspan(4.05, 4.95, color="#D55E00", alpha=0.10, lw=0)
     # labelled by an arrow into open space, so no text sits on the curve
     ax.annotate("3.4-fold drop\nat $\\lambda/16$", xy=(5.0, 0.0205),
-                xytext=(5.28, 0.0330), fontsize=6.6, color="#8a3b00",
+                xytext=(5.22, 0.0410), fontsize=6.6, color="#8a3b00",
                 ha="left", va="bottom", linespacing=1.02,
                 arrowprops=dict(arrowstyle="-|>", lw=0.6, color="#8a3b00",
                                 shrinkA=1, shrinkB=3,
@@ -121,7 +121,7 @@ def main():
     vmax = max(gt.max(), max(recon[k][0].max() for k in K)) * 1.02
     vmax = float(np.ceil(vmax * 10) / 10)
 
-    x0, pw, gap = 0.068, 0.158, 0.011
+    x0, pw, gap = 0.068, 0.150, 0.011
     ph = pw * 3.5 / H
     y1 = (1.45 - ph * H) / H
     y2 = y1 - ph - 0.10 / H
@@ -175,10 +175,11 @@ def main():
              ha="center", va="center", color="0.15")
     fig.text(0.028, y2 + ph / 2, "recon.", rotation=90, fontsize=7.0,
              ha="center", va="center", color="0.15")
-    cb = fig.add_axes([x0 + 5 * (pw + gap) + 0.006, y2, 0.013, ph])
+    cb = fig.add_axes([x0 + 5 * (pw + gap) + 0.006, y2, 0.012, ph])
     fig.colorbar(im, cax=cb, ticks=[0, vmax / 2, vmax])
     cb.set_yticklabels(["0", "%.1f" % (vmax / 2), "%.1f" % vmax], fontsize=6.4)
     cb.tick_params(length=1.4, width=0.5, pad=1.2)
+    cb.set_ylabel(r"$|\chi|$", fontsize=6.8, labelpad=1.4)
 
     save_fig(fig, os.path.join(ROOT, "figs", os.environ.get("OUT", "fig4_resolution")))
 

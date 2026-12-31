@@ -20,7 +20,7 @@ architectures, shapes and contrast levels.
 code/       the pipeline, exactly as it was run
 data/       dataset builders and split metadata (bulk arrays are rebuilt, not stored)
 results/    every JSON and CSV the paper cites
-figs/       the five paper figures as PDF
+figs/       the six front figures of the paper and the SI figure, as PDF
 ```
 
 Directory names match the working tree on purpose. Every module resolves its
@@ -240,6 +240,8 @@ in Sec. II-D; reciprocity alone does not establish it. `sign_probe.py` records
 which sign of the imaginary contrast attenuates the field under the kernel the
 solver actually uses (`-j/4 H0^(1)`, scaled by `k0^2 h^2`). Both print JSON and
 are deterministic.
+
+The numbers in the manuscript are not hand-copied. `eval/full_reaudit.py` recomputes them from the archived JSON and CSV records and asserts each printed value against the typeset source, and `eval/final_audit.py` repeats that for the claims whose wording could drift; both fail rather than warn when a value departs from its record. The tokens are frozen in `results/word_budget_baseline.json`, so a number that disappears from the text is also caught.
 
 Two gates tie the manuscript to this code rather than checking the code alone.
 `eq_code_check.py` walks the twelve equations in order of appearance and tests
