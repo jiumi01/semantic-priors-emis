@@ -23,7 +23,7 @@ import matplotlib.patheffects as pe
 
 CODE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(CODE)
-sys.path.insert(0, r"C:\Users\up\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\matplotlib\scripts")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from ieee_style import apply_ieee_style, save_fig
 

@@ -11,4 +11,4 @@ dist/
 .DS_Store
 Thumbs.db
 checkpoints_primary.zip
-figs/
+/figs/

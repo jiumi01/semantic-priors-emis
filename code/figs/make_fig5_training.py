@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-ROOT = r"D:\workbudd成果\冻结语义先验辅助的小样本复介质电磁逆散射条件生成方法"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "figs")
 
 PRE = os.path.join(ROOT, "results", "robust_R6", "runs", "R6_s0_A", "metrics.csv")

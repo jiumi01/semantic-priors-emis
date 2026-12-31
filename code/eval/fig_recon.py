@@ -26,7 +26,7 @@ from scipy import ndimage  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 RUNS = os.path.join(ROOT, "results", "robust_R6", "runs")
-OUT = os.path.join(ROOT, "paper", "LongPaper", "figs", "fig6_recon.pdf")
+OUT = os.path.join(ROOT, "figs", "fig6_recon.pdf")
 
 
 def load(run):
@@ -128,6 +128,7 @@ def main():
         cb_i.ax.tick_params(labelsize=5.6, length=2, pad=1)
         cb_i.set_ticks([vmin_im, 0.0]); cb_i.ax.set_xticklabels([f"{vmin_im:.2f}", "0"])
 
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fig.savefig(OUT, dpi=400)
     print("wrote", OUT, "scenes", picks)
     for i in picks:

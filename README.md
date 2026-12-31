@@ -22,10 +22,17 @@ data/       dataset builders and split metadata (bulk arrays are rebuilt, not st
 results/    every JSON and CSV the paper cites
 ```
 
-The figure PDFs are not archived here. `code/figs/*.py` regenerates every
-figure from `results/` into a local `figs/` directory, which `.gitignore`
-keeps out of the repository, so the manuscripts and their figures stay with
-the manuscripts rather than with this deposit.
+The figure PDFs are not archived here. `figs/` is kept out of the repository by
+`.gitignore`, so the manuscripts and their figures stay with the manuscripts
+rather than with this deposit. Five of the six main-text figures and the
+supplementary label-efficiency figure are drawn from `results/` by the scripts
+in `code/figs/` and by `code/eval/fig_recon.py`, which are listed under
+*Reproducing the paper*. Fig. 1 is a block diagram drawn by hand, whose editable
+source stays with the manuscript, so it is the one figure that is not
+regenerated from the results. Two of the drawing scripts need an input beyond
+`results/`: `fig_recon.py` reads the `pred.npz` archives attached to the
+release, and `make_fig4_v2.py` reads the test split, which
+`code/data/gen_dataset.py` rebuilds.
 
 Directory names match the working tree on purpose. Every module resolves its
 paths relative to its own file, so the scripts run unmodified from wherever the
@@ -118,10 +125,13 @@ python code/eval/mie_check.py               # closed-form cylinder vs MoM
 python code/eval/deployment_bootstrap.py     # predictor-clustered deployment bound
 python code/eval/final_audit.py              # final cross-document audit
 
-python code/figs/fig2_complex_nmse.py
-python code/figs/make_fig3_slot.py
-python code/figs/make_fig4_v2.py
-python code/figs/make_fig5_training.py
+python code/eval/fig_recon.py             # Fig. 2, needs pred.npz of the seed-0 runs
+python code/figs/make_fig5_training.py    # Fig. 3, training curves
+python code/figs/make_fig3_slot.py        # Fig. 4, slot ablation
+python code/figs/make_fig6_fidelity.py    # Fig. 5, shape-fidelity sweep
+python code/figs/make_fig4_v2.py          # Fig. 6, support ladder, needs data/test.npz
+python code/figs/make_curves.py           # supplementary label-efficiency figure
+python code/figs/fig2_complex_nmse.py     # auxiliary check of the Fig. 2 panel labels
 ```
 
 `run_r6.py` is serial by default and accepts `--jobs N`; the full six-seed grid
@@ -134,7 +144,7 @@ carries the bulk of the compute. Every run lands in its own directory with
 | paper element | file |
 |---------------|------|
 | six-seed main table | `results/robust_R6/runs/R6_s{0..5}_{A,clip,rand,struct}/test_results.json` |
-| support ladder, Fig. 3 | `results/R6po{2,4,8,16,32,64}_A_4500_*.json` |
+| support ladder, Fig. 6 | `results/R6po{2,4,8,16,32,64}_A_4500_*.json` |
 | shuffled-caption control | `results/SHUF_B_4500_*.json` |
 | adaptation arms | `results/R6{fc,fs}_{A,B}_50_*.json` |
 | predicted-caption condition | `results/R6est_B_4500_*.json`, `results/caption_est*.json` |
@@ -152,7 +162,7 @@ carries the bulk of the compute. Every run lands in its own directory with
 | shape-repair retraining, Table VII | `results/R6rep100_B_4500_*.json`, `results/repair_r6_summary.json` |
 | reference solver cost | `results/classical_cost.json` |
 | Holm adjustment of the five primary contrasts | `results/holm_adjusted_results.csv` (written by `code/eval/audit_batch2.py`) |
-| training curves, Fig. 2 | `results/*_train_log.csv` |
+| training curves, Fig. 3 | `results/*_train_log.csv` |
 
 Every `*_config.json` records the full argument vector of the run that produced
 the neighbouring result file, so a reported number can be traced back to the
@@ -355,5 +365,7 @@ for the exact code state.
 ## Licence
 
 MIT for the code -- see `LICENSE`. The generated arrays and the archived result records are
-released under CC BY 4.0. The figure PDFs are not part of this deposit and are
-regenerated locally by `code/figs/*.py`.
+released under CC BY 4.0. The figure PDFs are not part of this deposit: the
+data figures are regenerated locally by the scripts listed under *Reproducing
+the paper*, and Fig. 1 is a hand-drawn diagram whose editable source is kept
+with the manuscript.
