@@ -62,6 +62,10 @@ for ax, path, title in (
     ax2.plot(s, val, color=C_VAL, ls="--", marker="s", ms=2.0, lw=1.0)
     ax2.set_ylabel("validation NMSE", color=C_VAL, fontsize=6.5)
     ax2.tick_params(axis="y", colors=C_VAL)
+    if title.startswith("(b)"):
+        # the adapted run starts at 0.0688 and its first evaluation is 0.0779;
+        # both have to sit inside the axis if the caption quotes them
+        ax2.set_ylim(bottom=0.065, top=max(val) * 1.02)
 
     for a in (ax, ax2):
         a.spines["top"].set_visible(False)

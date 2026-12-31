@@ -145,6 +145,62 @@ check("Figure 6 source labels the axis and the colour bar",
 check("secondary contrasts are declared exploratory",
       "are exploratory and carry no family correction" in disc)
 
+# ---------- B4. fixes from the full-dimensional pre-submission audit ----------
+# P1-01: the reference arm of every comparison has to be defined, and the
+# definition has to say that it is a per-run constant, not a free parameter.
+check("Section III-B defines the constant condition",
+      "called the constant condition throughout" in secs["03_framework.tex"] and
+      "per-run constant computed by the adapters from zero input" in secs["03_framework.tex"])
+check("Table III note says the constant condition is the zero embedding",
+      "zero embedding passed through the adapters" in secs["05_attribution.tex"])
+# P2: an absolute blank claim is weakened to the claim the study supports.
+check("abstract does not claim the question is untouched",
+      "have not been examined separately" in abstract and "remain unexamined" not in abstract)
+check("abstract names the unit of the clustered bound",
+      "three-predictor clustered resampling" in abstract)
+# P2: the Kramers-Kronig sentence may not claim that n<1 needs an active medium.
+check("discussion states the low-index condition as dispersive",
+      "realisable only if it is dispersive" in disc and
+      "active or resonant" not in body + si)
+# P2: the closing pointer has to name the extensions it points at.
+check("conclusion lists the three extensions it points to",
+      "lists the extensions that would change that assessment" in concl and
+      "names the three tests" not in body)
+# P2: the pairing of a seed-level pair has to be stated.
+check("Section IV-C states what a seed-level pair shares",
+      "share the initial weights and the data order" in secs["04_protocol.tex"])
+# P2: no undated pre-registration claim survives in the manuscript.
+check("the pre-analysis wording is the design wording",
+      "declared before the attribution" not in body + si and
+      "fixed when the attribution design was set" in body)
+# P2: the adjustment file is named with the path it is shipped under.
+check("the Holm file is named with its released path",
+      "results/holm\\_adjusted\\_results.csv" in secs["04_protocol.tex"])
+# P2: one word, one meaning: a single checkpoint is a seed-0 checkpoint.
+check("a single checkpoint is not called a backbone",
+      "the backbone row" not in body and "its own backbone" not in body and
+      "seed-0 checkpoint" in body)
+# P3: the figure that quotes its start value has to show it.
+check("the adaptation curve axis includes its start value",
+      "set_ylim(bottom=0.065" in read(os.path.join(ROOT, "code", "figs", "make_fig5_training.py")))
+# P3: pointer, rounding, descriptive label and SI list.
+check("SI S-XX points at the predicted-sentence subsection",
+      "predicted-sentence error of Section~VI-D" in si)
+check("SI table rounds the gain spread like the main text",
+      "6.36\\%\\pm2.16" in si and "6.36\\%\\pm2.15" not in si)
+check("SI marks the multiset contrast descriptive",
+      "that contrast is descriptive and lies outside the five-contrast primary family" in si)
+check("SI front list covers the later analyses",
+      "sign, closed-form, Fresnel, multiset and shape-fidelity analyses" in si)
+check("no section number is hardcoded in the main text",
+      "Section~IV-C" not in body and "Section~IV-C" not in main)
+check("the back-projection scale is fixed on the training pool",
+      "fixed once on the training pool" in body)
+check("the half-cell offset is stated for what it does",
+      "keeps no receiver coincident with a source" in body)
+check("AI use is disclosed",
+      "Use of AI Tools" in main)
+
 # ---------- C. labels, refs, floats, citations ----------
 labels = set(re.findall(r"\\label\{([^}]+)\}", alltex))
 refs = set(re.findall(r"\\ref\{([^}]+)\}", alltex))

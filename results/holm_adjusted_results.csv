@@ -1,0 +1,16 @@
+family,test,p_raw,p_holm,reject_0_05,effect_size_dz
+primary,CVAE: Text vs Constant,0.001249031273,0.003747093819,True,-2.670987415
+primary,CVAE: Hand-coded vs Constant,3.193430678e-05,0.0001596715339,True,-5.769383556
+primary,CU4: Text vs Constant,0.0005439327684,0.002175731074,True,-2.120227465
+primary,CU4: Hand-coded vs Constant,0.003047161353,0.004735313562,True,-1.565961837
+primary,CVAE: Repair vs Constant,0.002367656781,0.004735313562,True,-2.316251351
+secondary,CVAE: Text vs Hand-coded,0.5470294877,1,False,0.2635401211
+secondary,CU4: Text vs Hand-coded,0.8950818832,1,False,0.04834681125
+secondary,CU4 minus CVAE: Text gain,0.6847064439,1,False,0.2006170727
+secondary,CU4 minus CVAE: Hand-coded gain,0.8889477991,1,False,0.06361380889
+secondary,CU4 minus CVAE: Interaction,0.8411592585,1,False,0.0940843904
+exploratory,CU2: Text vs Constant,3.378224513e-05,,False,-3.297873874
+exploratory,CU2: Hand-coded vs Constant,1.445541593e-06,,False,-5.281292182
+exploratory,CU2: Text vs Hand-coded,0.06527510003,,False,0.7720839959
+exploratory,CU2 minus CVAE: Text gain,0.04790642157,,False,1.088261699
+exploratory,CU2 minus CVAE: Interaction,0.195722518,,False,-0.6494405688

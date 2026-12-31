@@ -1,0 +1,86 @@
+[
+  {
+    "when": "2026-12-12T18:58:12",
+    "reason": "compression round 10: removed the DINOv2 image path (null token in every arm, in no table), the instrument recap in Discussion A, the future-test list in Discussion E, the ranking disclaimer in Sec. IV-B, and six verbatim duplications of Sec. S-XIV",
+    "main_before": 13006,
+    "main_after": 12643,
+    "removed": {
+      "0.0675": [
+        19,
+        18
+      ],
+      "16": [
+        50,
+        49
+      ],
+      "2": [
+        92,
+        89
+      ],
+      "32": [
+        38,
+        37
+      ],
+      "384": [
+        1,
+        0
+      ],
+      "5": [
+        35,
+        34
+      ],
+      "8": [
+        18,
+        17
+      ]
+    }
+  },
+  {
+    "when": "2026-12-31T10:12:02",
+    "reason": "",
+    "main_before": 12643,
+    "main_after": 13642,
+    "removed": {
+      "2.5": [
+        5,
+        4
+      ]
+    }
+  },
+  {
+    "when": "2026-12-31T10:56:40",
+    "reason": "",
+    "main_before": 13642,
+    "main_after": 13801,
+    "removed": {
+      "1": [
+        60,
+        59
+      ],
+      "16": [
+        51,
+        50
+      ],
+      "2025": [
+        3,
+        0
+      ],
+      "8": [
+        19,
+        18
+      ]
+    }
+  },
+  {
+    "when": "2026-12-31T11:26:26",
+    "reason": "P3-02: SI already gave 6.36%\u00b12.15 for a spread of 2.157 which rounds to 2.16, the value the main text uses; the SI cell is corrected to \u00b12.16 and the two texts agree. No other number is removed; the prose grows by the audit-level definitions only.",
+    "main_before": 13801,
+    "main_after": 13953,
+    "removed": {
+      "2.15": [
+        1,
+        0
+      ]
+    }
+  }
+]

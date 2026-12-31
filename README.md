@@ -147,6 +147,7 @@ carries the bulk of the compute. Every run lands in its own directory with
 | shape-fidelity sweep, Fig. 5 | `results/caption_fidelity*.json`, `results/caption_fidelity_curve.csv` |
 | shape-repair retraining, Table VII | `results/R6rep100_B_4500_*.json`, `results/repair_r6_summary.json` |
 | reference solver cost | `results/classical_cost.json` |
+| Holm adjustment of the five primary contrasts | `results/holm_adjusted_results.csv` (written by `code/eval/audit_batch2.py`) |
 | training curves, Fig. 2 | `results/*_train_log.csv` |
 
 Every `*_config.json` records the full argument vector of the run that produced
